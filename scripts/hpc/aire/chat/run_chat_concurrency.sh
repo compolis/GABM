@@ -48,7 +48,7 @@ source "${SCRIPT_DIR}/../variables.sh"
 UNSUPPORTED_LAUNCHER_FLAGS=()
 for arg in "$@"; do
   case "$arg" in
-    --conda-env|--conda-env=*|--working-dir|--working-dir=*|--sif|--sif=*|--model|--model=*)
+    --conda-env|--conda-env=*|--working-dir|--working-dir=*|--sif|--sif=*|--model|--model=*|--shared-working-dir|--shared-working-dir=*)
       UNSUPPORTED_LAUNCHER_FLAGS+=("$arg")
       ;;
   esac
@@ -56,18 +56,18 @@ done
 if [[ ${#UNSUPPORTED_LAUNCHER_FLAGS[@]} -gt 0 ]]; then
   echo "ERROR: unsupported launcher flag(s) for scripts/hpc/aire/chat/run_chat_concurrency.sh: ${UNSUPPORTED_LAUNCHER_FLAGS[*]}" >&2
   echo "       Use environment variables instead:" >&2
-  echo "         CONDA_ENV_NAME=<env>   (preferred; CAG_ENV_NAME also supported)" >&2
+  echo "         CONDA_ENV_NAME=<env>" >&2
   echo "         HF_MODEL=<hf/model>" >&2
   echo "         SIF_IMAGE=/path/to/<image>.sif" >&2
-  echo "         CAG_WORKING_DIR=/path/to/workdir  (optional)" >&2
+  echo "         WORKING_DIR=/path/to/working/dir  (optional)" >&2
   echo "         OUTDIR=/path/to/output            (optional)" >&2
   exit 2
 fi
 
-SHARED_WORKING_DIR="${CAG_WORKING_DIR:-${SHARED_WORKING_DIR:-${DEFAULT_WORKING_DIR}}}"
+WORKING_DIR="${WORKING_DIR:-${DEFAULT_WORKING_DIR}}"
 MODEL_NAME="${HF_MODEL:-Qwen/Qwen3-14B}"
 SIF_IMAGE="${SIF_IMAGE:-}"
-CONDA_ENV="${CAG_CONDA_ENV:-${CONDA_ENV_NAME:-${CAG_ENV_NAME:-${DEFAULT_CONDA_ENV}}}}"
+CONDA_ENV="${CONDA_ENV_NAME:-${DEFAULT_CONDA_ENV}}"
 
 EXAMPLE_MODE="chat"
 YEAR="2026"
@@ -83,11 +83,6 @@ EXTRA_SIM_ARGS=()
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --shared-working-dir)
-      [[ -z "${2:-}" ]] && { echo "Missing value for --shared-working-dir"; exit 1; }
-      SHARED_WORKING_DIR="$2"
-      shift 2
-      ;;
     --year)
       [[ -z "${2:-}" ]] && { echo "Missing value for --year"; exit 1; }
       YEAR="$2"
@@ -175,13 +170,13 @@ export APPTAINERENV_CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 
 REPO_DIR="${SLURM_SUBMIT_DIR:-$PWD}"
 if [[ -z "${SIF_IMAGE}" ]]; then
-  SIF_IMAGE="${SHARED_WORKING_DIR}/${VLLM_SIF}"
+  SIF_IMAGE="${WORKING_DIR}/${VLLM_SIF}"
 fi
-MODEL_DIR="${MODEL_DIR:-${SHARED_WORKING_DIR}/huggingface/hub/${MODEL_NAME##*/}}"
+MODEL_DIR="${MODEL_DIR:-${WORKING_DIR}/huggingface/hub/${MODEL_NAME##*/}}"
 PORT=$((10000 + SLURM_JOB_ID % 50000))
 BASE_URL="http://localhost:${PORT}/v1"
 
-OUTDIR="${OUTDIR:-${SHARED_WORKING_DIR}/gabm_runs/run_${SLURM_JOB_ID}}"
+OUTDIR="${OUTDIR:-${WORKING_DIR}/gabm_runs/run_${SLURM_JOB_ID}}"
 LOCAL_ROOT="${TMPDIR:-/tmp}/${USER}/gabm_${SLURM_JOB_ID}"
 LOCAL_REPO="${LOCAL_ROOT}/repo"
 LOCAL_OUT="${LOCAL_ROOT}/run"
@@ -243,7 +238,7 @@ echo "=== Start vLLM server ===" | tee -a "$LAUNCHER_LOG"
 apptainer exec \
   --cleanenv \
   --nv \
-  -B "${SHARED_WORKING_DIR}:${SHARED_WORKING_DIR}" \
+  -B "${WORKING_DIR}:${WORKING_DIR}" \
   --env VLLM_ENABLE_V1_MULTIPROCESSING=0 \
   --env VLLM_BATCH_INVARIANT=1 \
   "${SIF_IMAGE}" \

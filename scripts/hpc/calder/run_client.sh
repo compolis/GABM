@@ -24,18 +24,18 @@
 # 
 # On login node
 # CONDA_ENV_NAME=gabm-calder HF_MODEL=Qwen/Qwen3-14B \
-# CAG_WORKING_DIR=/flash-calder/users/$USER/gabm \
+# WORKING_DIR=/flash-calder/users/$USER/gabm \
 # bash scripts/hpc/calder/run_client.sh --node calder-h200-05 --port 15882 --prompt "What is gravity?" --n 2 --seed 42 > 1.out
 # CONDA_ENV_NAME=gabm-calder HF_MODEL=Qwen/Qwen3-14B \
-# CAG_WORKING_DIR=/flash-calder/users/$USER/gabm \
+# WORKING_DIR=/flash-calder/users/$USER/gabm \
 # bash scripts/hpc/calder/run_client.sh --node calder-h200-05 --port 15882 --prompt "What is gravity?" --n 2 --seed 42 > 2.out
 # diff 1.out 2.out
 # Via slurm
 # CONDA_ENV_NAME=gabm-calder HF_MODEL=Qwen/Qwen3-14B \
-# CAG_WORKING_DIR=/flash-calder/users/$USER/gabm \
+# WORKING_DIR=/flash-calder/users/$USER/gabm \
 # sbatch scripts/hpc/calder/run_client.sh --node calder-h200-05 --port 15882 --prompt "What is gravity?" --n 2 --seed 42
 # CONDA_ENV_NAME=gabm-calder HF_MODEL=Qwen/Qwen3-14B \
-# CAG_WORKING_DIR=/flash-calder/users/$USER/gabm \
+# WORKING_DIR=/flash-calder/users/$USER/gabm \
 # sbatch scripts/hpc/calder/run_client.sh --node calder-h200-05 --port 15882 --prompt "What is gravity?" --n 2 --seed 42
 #     
 # --node 	The node on which the server is running 
@@ -44,7 +44,7 @@
 # --n           The number of times the prompt is used to get a response and weights.
 # --seed	Used to start the seed.
 # Launcher controls are set through environment variables:
-#   CONDA_ENV_NAME (preferred), HF_MODEL, CAG_WORKING_DIR, OUTDIR.
+#   CONDA_ENV_NAME (preferred), HF_MODEL, WORKING_DIR, OUTDIR.
 #
 # The following is if this is submitted as a CPU job rather than run on a login node.
 # "LLM-" job-name prefix is wanted for LLM jobs (Research Computing policy).
@@ -89,9 +89,9 @@ done
 if [[ ${#UNSUPPORTED_LAUNCHER_FLAGS[@]} -gt 0 ]]; then
   echo "ERROR: unsupported launcher flag(s) for scripts/hpc/calder/run_client.sh: ${UNSUPPORTED_LAUNCHER_FLAGS[*]}" >&2
   echo "       Use environment variables instead:" >&2
-  echo "         CONDA_ENV_NAME=<env>   (preferred; CAG_ENV_NAME also supported)" >&2
+  echo "         CONDA_ENV_NAME=<env>" >&2
   echo "         HF_MODEL=<hf/model>" >&2
-  echo "         CAG_WORKING_DIR=/path/to/workdir  (optional)" >&2
+  echo "         WORKING_DIR=/path/to/working/dir  (optional)" >&2
   echo "         OUTDIR=/path/to/output            (optional)" >&2
   exit 2
 fi
@@ -101,8 +101,8 @@ NODE="calder-h200-05"
 #PORT="8000"
 PORT="15882"
 MODEL="${HF_MODEL:-Qwen/Qwen3-14B}"
-WORKING_DIR="${CAG_WORKING_DIR:-${WORKING_DIR:-${DEFAULT_WORKING_DIR}}}"
-CONDA_ENV="${CAG_CONDA_ENV:-${CONDA_ENV_NAME:-${CAG_ENV_NAME:-${DEFAULT_CONDA_ENV}}}}"
+WORKING_DIR="${WORKING_DIR:-${DEFAULT_WORKING_DIR}}"
+CONDA_ENV="${CONDA_ENV_NAME:-${DEFAULT_CONDA_ENV}}"
 PROMPT=""
 N=""
 SEED=""

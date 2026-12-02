@@ -25,7 +25,7 @@
 # sbatch scripts/hpc/calder/run.sh --example chat --year 2026 --seed 42
 #
 # Launcher controls are set through environment variables:
-#   CONDA_ENV_NAME (preferred), HF_MODEL, SIF_IMAGE, CAG_WORKING_DIR, OUTDIR.
+#   CONDA_ENV_NAME (preferred), HF_MODEL, SIF_IMAGE, WORKING_DIR, OUTDIR.
 # --example is one of: chat, chat_opinion, chat_ensemble, chat_opinion_ensemble
 # Other parameters are passed in the selected example command.
 #
@@ -64,10 +64,10 @@ done
 if [[ ${#UNSUPPORTED_LAUNCHER_FLAGS[@]} -gt 0 ]]; then
   echo "ERROR: unsupported launcher flag(s) for scripts/hpc/calder/run.sh: ${UNSUPPORTED_LAUNCHER_FLAGS[*]}" >&2
   echo "       Use environment variables instead:" >&2
-  echo "         CONDA_ENV_NAME=<env>   (preferred; CAG_ENV_NAME also supported)" >&2
+  echo "         CONDA_ENV_NAME=<env>" >&2
   echo "         HF_MODEL=<hf/model>" >&2
   echo "         SIF_IMAGE=/path/to/<image>.sif" >&2
-  echo "         CAG_WORKING_DIR=/path/to/workdir  (optional)" >&2
+  echo "         WORKING_DIR=/path/to/working/dir  (optional)" >&2
   echo "         OUTDIR=/path/to/output            (optional)" >&2
   exit 2
 fi
@@ -85,11 +85,11 @@ source "${SCRIPT_DIR}/variables.sh"
 
 # Obtain sif file:
 # apptainer pull "${VLLM_SIF}" "docker://vllm/vllm-openai:v${VLLM_VERSION}"
-WORKING_DIR="${CAG_WORKING_DIR:-${WORKING_DIR:-${DEFAULT_WORKING_DIR}}}"
+WORKING_DIR="${WORKING_DIR:-${DEFAULT_WORKING_DIR}}"
 MODEL_NAME="${HF_MODEL:-Qwen/Qwen3-14B}"
 SIF_IMAGE="${SIF_IMAGE:-}"
 SEED="42"
-CONDA_ENV="${CAG_CONDA_ENV:-${CONDA_ENV_NAME:-${CAG_ENV_NAME:-${DEFAULT_CONDA_ENV}}}}"
+CONDA_ENV="${CONDA_ENV_NAME:-${DEFAULT_CONDA_ENV}}"
 EXAMPLE_MODE="chat"
 YEAR="2026"
 ROUNDS="8"
@@ -165,7 +165,7 @@ echo "=== REPO_DIR ==="
 echo ${REPO_DIR}
 
 # Default
-OUTDIR="${WORKING_DIR}/gabm_runs/run_${SLURM_JOB_ID}"
+OUTDIR="${OUTDIR:-${WORKING_DIR}/gabm_runs/run_${SLURM_JOB_ID}}"
 OUTDIR_PASSED=false
 # Look for --outdir argument without mutating positional parameters.
 for ((i=0; i<${#CLI_ARGS[@]}; i++)); do
