@@ -87,6 +87,15 @@ Calder data can be stored more persistently on NVMe storage under `/flash-calder
 | Calder | `scripts/hpc/calder/run_server.sh` | You want to start only the vLLM server job | Server-only launcher |
 | Calder | `scripts/hpc/calder/run_client.sh` | You already have a running server and want to send reproducibility/client requests | Client-only launcher |
 
+### Launcher reliability notes
+
+- Wrapper entrypoints (`run_concurrency.sh` on Aire/Calder) include Slurm GPU
+  defaults and fail fast if no GPU allocation is detected.
+- Aire chat launchers continue when `nvidia-smi` is unavailable by skipping GPU
+  telemetry/memory polling (with a warning in launcher logs).
+- Aire launchers resolve `variables.sh` via `SLURM_SUBMIT_DIR` fallback when
+  Slurm executes a spool copy path.
+
 ## Per-HPC vLLM variables file
 
 Each HPC directory keeps its own variables file so scripts can use the same
