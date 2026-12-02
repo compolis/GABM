@@ -7,6 +7,10 @@ concurrency entrypoint:
 For shared launcher-contract terminology, see
 [HPC_Launcher_Contract.md](HPC_Launcher_Contract.md).
 
+`scripts/hpc/aire/run_concurrency.sh` includes Slurm GPU defaults and fails
+fast if no GPU allocation is detected, so wrapper submissions avoid accidental
+CPU-context runs.
+
 ---
 
 ## One-time setup
@@ -25,6 +29,7 @@ platform notes and setup background.
 
 ```bash
 CONDA_ENV_NAME=gabm-aire \
+WORKING_DIR=/mnt/scratch/$USER/gabm \
 HF_MODEL=Qwen/Qwen3-14B \
 SIF_IMAGE=/mnt/scratch/$USER/gabm/vllm-openai_v0.11.0.sif \
 sbatch scripts/hpc/aire/run_concurrency.sh \
@@ -40,6 +45,7 @@ sbatch scripts/hpc/aire/run_concurrency.sh \
 
 ```bash
 CONDA_ENV_NAME=gabm-aire \
+WORKING_DIR=/mnt/scratch/$USER/gabm \
 HF_MODEL=Qwen/Qwen3-14B \
 SIF_IMAGE=/mnt/scratch/$USER/gabm/vllm-openai_v0.11.0.sif \
 sbatch scripts/hpc/aire/chat_opinion/run_chat_opinion_concurrency.sh \
@@ -57,7 +63,8 @@ sbatch scripts/hpc/aire/chat_opinion/run_chat_opinion_concurrency.sh \
 
 ```bash
 squeue --me
-sacct -j <jobid> --format=JobID,State,Elapsed,ExitCode
+JOBID=<jobid>
+sacct -j "$JOBID" --format=JobID,State,Elapsed,ExitCode
 ```
 
 Default logs:

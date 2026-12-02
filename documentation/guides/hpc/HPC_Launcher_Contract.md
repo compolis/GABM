@@ -19,6 +19,8 @@ The launchers and helper scripts are now aligned to this contract:
 - Canonical entrypoint wrappers exist:
   [scripts/hpc/aire/run_concurrency.sh](../../../scripts/hpc/aire/run_concurrency.sh) and
   [scripts/hpc/calder/run_concurrency.sh](../../../scripts/hpc/calder/run_concurrency.sh).
+- Wrapper entrypoints include Slurm defaults and fail fast when no GPU
+  allocation is detected, to avoid accidental CPU-context submissions.
 - Launchers and Calder helper scripts reject deprecated launcher flags with
   fail-fast errors and require launcher controls via environment variables.
 

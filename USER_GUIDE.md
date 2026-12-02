@@ -216,7 +216,7 @@ What to expect from a normal run:
 - You will usually see LLM cache/log lines in console output (for example cache updates and JSONL append confirmations).
 - Run artifacts are written under `data/output/examples/chat/<run-directory>/` by default.
 
-If you set `OUTPUT_ROOT=...`, run artifacts are written under the path you provide.
+If you set `OUTPUT_ROOT=<output-directory>`, run artifacts are written under the `<output-directory>` path you provide.
 
 ### Running the Chat + Opinion Example
 
@@ -330,7 +330,7 @@ Recommended practice for mixed-quality data:
 - For random population generation, trait and interest generation use independent deterministic seeds so each can remain reproducible without introducing accidental coupling.
 
 
-When you run GABM (e.g., with `python3 -m gabm`), the default behavior is to execute an Agent-Based Model (ABM) simulation. Here’s what happens:
+When you run GABM (e.g., with `python3 -m gabm`), the default behavior is to execute an Agent-Based Model (ABM) simulation. Here's what happens:
 
 ### Agent Groups and Opinions
 
@@ -357,7 +357,7 @@ When you run GABM (e.g., with `python3 -m gabm`), the default behavior is to exe
 - You can change the number of agents in each group, the number of rounds, and other parameters by editing the main script.
 - The random seed is set for reproducibility, so results are consistent across runs unless you change the seed.
 
-This ABM demonstration is a starting point, it does not show how LLMs can be used in an ABM yet!
+This ABM demonstration is very basic and does not use LLMs.
 
 
 ## Trait State Modeling
