@@ -61,18 +61,18 @@ done
 if [[ ${#UNSUPPORTED_LAUNCHER_FLAGS[@]} -gt 0 ]]; then
   echo "ERROR: unsupported launcher flag(s) for scripts/hpc/calder/chat/run_chat_concurrency.sh: ${UNSUPPORTED_LAUNCHER_FLAGS[*]}" >&2
   echo "       Use environment variables instead:" >&2
-  echo "         CONDA_ENV_NAME=<env>   (preferred; CAG_ENV_NAME also supported)" >&2
+  echo "         CONDA_ENV_NAME=<env>" >&2
   echo "         HF_MODEL=<hf/model>" >&2
   echo "         SIF_IMAGE=/path/to/<image>.sif" >&2
-  echo "         CAG_WORKING_DIR=/path/to/workdir  (optional)" >&2
+  echo "         WORKING_DIR=/path/to/working/dir  (optional)" >&2
   echo "         OUTDIR=/path/to/output            (optional)" >&2
   exit 2
 fi
 
-WORKING_DIR="${CAG_WORKING_DIR:-${WORKING_DIR:-${DEFAULT_WORKING_DIR}}}"
+WORKING_DIR="${WORKING_DIR:-${DEFAULT_WORKING_DIR}}"
 MODEL_NAME="${HF_MODEL:-Qwen/Qwen3-14B}"
 SIF_IMAGE="${SIF_IMAGE:-}"
-CONDA_ENV="${CAG_CONDA_ENV:-${CONDA_ENV_NAME:-${CAG_ENV_NAME:-${DEFAULT_CONDA_ENV}}}}"
+CONDA_ENV="${CONDA_ENV_NAME:-${DEFAULT_CONDA_ENV}}"
 
 EXAMPLE_MODE="chat"
 YEAR="2026"

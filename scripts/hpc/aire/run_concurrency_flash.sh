@@ -45,7 +45,7 @@ KEEP_FLASH_WORKDIR="${KEEP_FLASH_WORKDIR:-false}"
 UNSUPPORTED_LAUNCHER_FLAGS=()
 for arg in "$@"; do
   case "$arg" in
-    --conda-env|--conda-env=*|--working-dir|--working-dir=*|--sif|--sif=*|--model|--model=*)
+    --conda-env|--conda-env=*|--working-dir|--working-dir=*|--sif|--sif=*|--model|--model=*|--shared-working-dir|--shared-working-dir=*)
       UNSUPPORTED_LAUNCHER_FLAGS+=("$arg")
       ;;
   esac
@@ -53,26 +53,21 @@ done
 if [[ ${#UNSUPPORTED_LAUNCHER_FLAGS[@]} -gt 0 ]]; then
   echo "ERROR: unsupported launcher flag(s) for scripts/hpc/aire/run_concurrency_flash.sh: ${UNSUPPORTED_LAUNCHER_FLAGS[*]}" >&2
   echo "       Use environment variables instead:" >&2
-  echo "         CONDA_ENV_NAME=<env>   (preferred; CAG_ENV_NAME also supported)" >&2
+  echo "         CONDA_ENV_NAME=<env>" >&2
   echo "         HF_MODEL=<hf/model>" >&2
   echo "         SIF_IMAGE=/path/to/<image>.sif" >&2
-  echo "         CAG_WORKING_DIR=/path/to/workdir  (optional)" >&2
+  echo "         WORKING_DIR=/path/to/working/dir  (optional)" >&2
   echo "         OUTDIR=/path/to/output            (optional)" >&2
   exit 2
 fi
 
-PERSIST_WORKING_DIR="${CAG_WORKING_DIR:-${PERSIST_WORKING_DIR}}"
+PERSIST_WORKING_DIR="${PERSIST_WORKING_DIR:-${WORKING_DIR:-${DEFAULT_WORKING_DIR}}}"
 MODEL_NAME="${HF_MODEL:-${MODEL_NAME}}"
 
 FORWARD_ARGS=()
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --shared-working-dir)
-      [[ -z "${2:-}" ]] && { echo "Missing value for --shared-working-dir"; exit 1; }
-      PERSIST_WORKING_DIR="$2"
-      shift 2
-      ;;
     *)
       FORWARD_ARGS+=("$1")
       shift
@@ -184,11 +179,11 @@ cleanup() {
 }
 trap cleanup EXIT
 
-echo "[flash-stage] Running from flash working dir: $FLASH_WORKING_DIR"
+echo "[flash-stage] Running with flash WORKING_DIR: $FLASH_WORKING_DIR"
 echo "[flash-stage] Persistent output root: $PERSIST_OUT_ROOT"
 
 stage_start_ts="$(date +%s)"
-SHARED_WORKING_DIR="$FLASH_WORKING_DIR" \
+WORKING_DIR="$FLASH_WORKING_DIR" \
 HF_MODEL="$MODEL_NAME" \
 MODEL_DIR="$FLASH_MODEL_DIR" \
 SIF_IMAGE="$FLASH_SIF_IMAGE" \

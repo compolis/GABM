@@ -17,7 +17,7 @@
 # sbatch scripts/hpc/calder/run_server.sh
 #
 # Launcher controls are set through environment variables:
-#   CONDA_ENV_NAME (preferred), HF_MODEL, SIF_IMAGE, CAG_WORKING_DIR, OUTDIR.
+#   CONDA_ENV_NAME (preferred), HF_MODEL, SIF_IMAGE, WORKING_DIR, OUTDIR.
 # --seed is the seed to use to initilise the LLM
 #
 # The following are Slurm parameters to request resources and direct output
@@ -50,10 +50,10 @@ done
 if [[ ${#UNSUPPORTED_LAUNCHER_FLAGS[@]} -gt 0 ]]; then
   echo "ERROR: unsupported launcher flag(s) for scripts/hpc/calder/run_server.sh: ${UNSUPPORTED_LAUNCHER_FLAGS[*]}" >&2
   echo "       Use environment variables instead:" >&2
-  echo "         CONDA_ENV_NAME=<env>   (preferred; CAG_ENV_NAME also supported)" >&2
+  echo "         CONDA_ENV_NAME=<env>" >&2
   echo "         HF_MODEL=<hf/model>" >&2
   echo "         SIF_IMAGE=/path/to/<image>.sif" >&2
-  echo "         CAG_WORKING_DIR=/path/to/workdir  (optional)" >&2
+  echo "         WORKING_DIR=/path/to/working/dir  (optional)" >&2
   echo "         OUTDIR=/path/to/output            (optional)" >&2
   exit 2
 fi
@@ -69,7 +69,7 @@ source "${SCRIPT_DIR}/variables.sh"
 # hf download swiss-ai/Apertus-v1.5-70B --local-dir ~/.cache/huggingface/hub/Apertus-v1.5-70B
 # hf download Qwen/Qwen3-14B --local-dir /scratch-calder/calder-uat/geoagdt/gabm/huggingface/hub/Qwen3-14B
 
-WORKING_DIR="${CAG_WORKING_DIR:-${WORKING_DIR:-${DEFAULT_WORKING_DIR}}}"
+WORKING_DIR="${WORKING_DIR:-${DEFAULT_WORKING_DIR}}"
 MODEL_NAME="${HF_MODEL:-Qwen/Qwen3-14B}"
 SIF_IMAGE="${SIF_IMAGE:-}"
 SEED="42"

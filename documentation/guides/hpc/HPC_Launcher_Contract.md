@@ -28,14 +28,14 @@ The launchers and helper scripts are now aligned to this contract:
 
 ### Launcher controls (environment variables)
 
-- `CONDA_ENV_NAME` (preferred; compatibility alias `CAG_ENV_NAME` if needed)
+- `CONDA_ENV_NAME`
 - `HF_MODEL`
 - `SIF_IMAGE`
 - `OUTDIR` (optional)
 
 Optional cluster-specific variable:
 
-- `CAG_WORKING_DIR` (or repository-equivalent working dir variable)
+- `WORKING_DIR` (optional)
 
 ### Simulation controls (CLI flags after script path)
 
