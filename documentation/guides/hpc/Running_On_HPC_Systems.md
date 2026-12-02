@@ -1,5 +1,20 @@
 # Running On HPC Systems
 
+This page is the GABM HPC routing and reference index.
+
+## Which page should I use?
+
+- **Run recipe (Aire):**
+  [Aire_Quickstart.md](Aire_Quickstart.md)
+- **Run recipe (Calder):**
+  [Calder_Quickstart.md](Calder_Quickstart.md)
+- **Shared launcher interface target:**
+  [HPC_Launcher_Contract.md](HPC_Launcher_Contract.md)
+
+For detailed Leeds platform context and script inventory, continue below.
+All maintained launcher/helper scripts follow the shared interface described in
+[HPC_Launcher_Contract.md](HPC_Launcher_Contract.md).
+
 Some LLM workloads need more compute than a typical laptop or desktop can provide. This guide outlines a general approach for running GABM-related model serving and experiments on High Performance Computing (HPC) systems.
 
 Whilst Graphics Processing Units (GPUs) are not necessarily needed to use smaller Large Language Models (LLMs) like Apertus 1.5 8B with around 8 billion parameters, they are effectively needed for the larger models like Apertus 1.5 70B with 70 billion parameters.

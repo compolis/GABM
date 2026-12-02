@@ -20,17 +20,19 @@
 #   3. Download GABM and set up a virtual environment as per the User Guide
 # 
 # Here is an example command:
-# sbatch scripts/hpc/calder/run.sh --model Qwen3-14B --working-dir /scratch-calder/calder-uat/geoagdt/gabm --sif "${VLLM_SIF}" --conda-env gabm --example chat --year 2026 --seed 42
+# CONDA_ENV_NAME=gabm-calder HF_MODEL=Qwen/Qwen3-14B \
+# SIF_IMAGE=/flash-calder/users/${USER}/gabm/${VLLM_SIF} \
+# sbatch scripts/hpc/calder/run.sh --example chat --year 2026 --seed 42
 #
-# --model if not specified is the Qwen3-14B model
-# --working-dir is a directory location where the sif file is located and where results will be written in a gabm_runs folder
-# --sif is the name of the sif file to use
-# --conda-env is the name of the conda enviornment to activate
+# Launcher controls are set through environment variables:
+#   CONDA_ENV_NAME (preferred), HF_MODEL, SIF_IMAGE, CAG_WORKING_DIR, OUTDIR.
 # --example is one of: chat, chat_opinion, chat_ensemble, chat_opinion_ensemble
 # Other parameters are passed in the selected example command.
 #
 # To restart a run, pass a previous --outdir value, for example:
-# sbatch scripts/hpc/calder/run.sh --model Qwen3-14B --working-dir /scratch-calder/calder-uat/geoagdt/gabm --sif "${VLLM_SIF}" --conda-env gabm --example chat --year 2026 --seed 42 --outdir /scratch-calder/calder-uat/geoagdt/gabm/gabm_runs/run_4751
+# CONDA_ENV_NAME=gabm-calder HF_MODEL=Qwen/Qwen3-14B \
+# SIF_IMAGE=/flash-calder/users/${USER}/gabm/${VLLM_SIF} \
+# sbatch scripts/hpc/calder/run.sh --example chat --year 2026 --seed 42 --outdir /flash-calder/users/${USER}/gabm/gabm_runs/run_4751
 #
 # The following are Slurm parameters to request resources and direct output
 # "LLM-" job-name prefix is wanted for LLM jobs (Research Computing policy).
@@ -50,14 +52,31 @@ set -euo pipefail
 # set -x causes every command to be echoed into the Slurm output file as it's executed.
 set -x
 
+# Strict fail-fast guard for deprecated launcher flags.
+UNSUPPORTED_LAUNCHER_FLAGS=()
+for arg in "$@"; do
+  case "$arg" in
+    --conda-env|--conda-env=*|--working-dir|--working-dir=*|--sif|--sif=*|--model|--model=*)
+      UNSUPPORTED_LAUNCHER_FLAGS+=("$arg")
+      ;;
+  esac
+done
+if [[ ${#UNSUPPORTED_LAUNCHER_FLAGS[@]} -gt 0 ]]; then
+  echo "ERROR: unsupported launcher flag(s) for scripts/hpc/calder/run.sh: ${UNSUPPORTED_LAUNCHER_FLAGS[*]}" >&2
+  echo "       Use environment variables instead:" >&2
+  echo "         CONDA_ENV_NAME=<env>   (preferred; CAG_ENV_NAME also supported)" >&2
+  echo "         HF_MODEL=<hf/model>" >&2
+  echo "         SIF_IMAGE=/path/to/<image>.sif" >&2
+  echo "         CAG_WORKING_DIR=/path/to/workdir  (optional)" >&2
+  echo "         OUTDIR=/path/to/output            (optional)" >&2
+  exit 2
+fi
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=/dev/null
 source "${SCRIPT_DIR}/variables.sh"
 
-# Default MODEL_NAME, SIF_FILE, WORKING_DIR, SEED
-MODEL_NAME="Apertus-v1.5-70B"
-#MODEL_NAME="Apertus-v1.5-8B"
-#MODEL_NAME="Qwen3-14B"
+# Default launch settings (override with environment variables).
 # Install hf if necessary the download a model
 # curl -LsSf https://hf.co/cli/install.sh | bash
 # hf download swiss-ai/Apertus-v1.5-8B --local-dir ~/.cache/huggingface/hub/Apertus-v1.5-8B
@@ -65,15 +84,12 @@ MODEL_NAME="Apertus-v1.5-70B"
 # hf download Qwen/Qwen3-14B --local-dir /scratch-calder/calder-uat/geoagdt/gabm/huggingface/hub/Qwen3-14B
 
 # Obtain sif file:
-# apptainer pull apertus15.sif docker://ghcr.io/swiss-ai/vllm_apertus_1.5_release:latest-amd64
 # apptainer pull "${VLLM_SIF}" "docker://vllm/vllm-openai:v${VLLM_VERSION}"
-SIF_FILE="apertus15.sif"
-#SIF_FILE="${VLLM_SIF}"
-WORKING_DIR="${DEFAULT_WORKING_DIR}"
-#WORKING_DIR="/users/geoagdt/gabm"
+WORKING_DIR="${CAG_WORKING_DIR:-${WORKING_DIR:-${DEFAULT_WORKING_DIR}}}"
+MODEL_NAME="${HF_MODEL:-Qwen/Qwen3-14B}"
+SIF_IMAGE="${SIF_IMAGE:-}"
 SEED="42"
-#CONDA_ENV="test-cag"
-CONDA_ENV="${DEFAULT_CONDA_ENV}"
+CONDA_ENV="${CAG_CONDA_ENV:-${CONDA_ENV_NAME:-${CAG_ENV_NAME:-${DEFAULT_CONDA_ENV}}}}"
 EXAMPLE_MODE="chat"
 YEAR="2026"
 ROUNDS="8"
@@ -85,26 +101,6 @@ CLI_ARGS=()
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --model)
-      [[ -z "$2" ]] && { echo "Missing value for --model"; exit 1; }
-      MODEL_NAME="$2"
-      shift 2
-      ;;
-    --sif)
-      [[ -z "$2" ]] && { echo "Missing value for --sif"; exit 1; }
-      SIF_FILE="$2"
-      shift 2
-      ;;
-    --working-dir)
-      [[ -z "$2" ]] && { echo "Missing value for --working-dir"; exit 1; }
-      WORKING_DIR="$2"
-      shift 2
-      ;;
-    --conda-env)
-      [[ -z "$2" ]] && { echo "Missing value for --conda-env"; exit 1; }
-      CONDA_ENV="$2"
-      shift 2
-      ;;
     --example)
       [[ -z "$2" ]] && { echo "Missing value for --example"; exit 1; }
       EXAMPLE_MODE="$2"
@@ -150,13 +146,12 @@ module load miniforge3
 echo "=== WORKING_DIR ==="
 echo ${WORKING_DIR}
 
-MODEL_DIR="${WORKING_DIR}/huggingface/hub/${MODEL_NAME}"
+if [[ -z "${SIF_IMAGE}" ]]; then
+  SIF_IMAGE="${WORKING_DIR}/${VLLM_SIF}"
+fi
+MODEL_DIR="${HF_MODEL_DIR:-${WORKING_DIR}/huggingface/hub/${MODEL_NAME##*/}}"
 echo "=== MODEL_DIR ==="
 echo ${MODEL_DIR}
-
-# Obtain sif file:
-# apptainer pull apertus15.sif docker://ghcr.io/swiss-ai/vllm_apertus_1.5_release:latest-amd64
-SIF_IMAGE="${WORKING_DIR}/${SIF_FILE}"
 
 # Avoid PORT collisions rather than setting PORT=8000
 PORT=$((10000 + SLURM_JOB_ID % 50000))

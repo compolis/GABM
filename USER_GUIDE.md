@@ -77,6 +77,11 @@ Local: --provider local --model qwen3:8b --base-url http://localhost:11434/v1
 HPC: --provider local --base-url http://localhost:8000/v1 (or the endpoint your launcher exposes)
 
 For runtime planning, benchmarking, and guidance on when to use local vs HPC/cloud execution, see [documentation/guides/experiments/Runtime_Planning_and_Benchmarking.md](documentation/guides/experiments/Runtime_Planning_and_Benchmarking.md). For Hugging Face model download/authentication workflows, see [HUGGING_FACE.md](HUGGING_FACE.md).
+For Aire/Calder operational run paths, see:
+- [documentation/guides/hpc/Running_On_HPC_Systems.md](documentation/guides/hpc/Running_On_HPC_Systems.md)
+- [documentation/guides/hpc/Aire_Quickstart.md](documentation/guides/hpc/Aire_Quickstart.md)
+- [documentation/guides/hpc/Calder_Quickstart.md](documentation/guides/hpc/Calder_Quickstart.md)
+- [documentation/guides/hpc/HPC_Launcher_Contract.md](documentation/guides/hpc/HPC_Launcher_Contract.md)
 
 
 ### Set Up API Keys
