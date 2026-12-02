@@ -9,6 +9,7 @@ For shared launcher-contract terminology, see
 
 `scripts/hpc/aire/chat/run_chat_concurrency.sh` includes Slurm GPU defaults and
 is the recommended direct submission path for reproducible Aire runs.
+Use `CONDA_ENV_NAME` as the conda-environment selector.
 
 ---
 
@@ -25,6 +26,14 @@ platform notes and setup background.
 ---
 
 ## Smoke-style concurrent run
+
+If your site profile restricts exported variables, pass launcher controls via
+`--export`, for example:
+
+```bash
+sbatch --export=ALL,CONDA_ENV_NAME=gabm-aire,SIF_IMAGE=/mnt/scratch/$USER/gabm/vllm-openai_v0.11.0.sif \
+  scripts/hpc/aire/chat/run_chat_concurrency.sh --n-runs 4 --concurrency 2 --seed-mode increment --seed 42
+```
 
 ```bash
 CONDA_ENV_NAME=gabm-aire \

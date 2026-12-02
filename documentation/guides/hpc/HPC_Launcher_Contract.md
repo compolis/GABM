@@ -37,6 +37,9 @@ The launchers and helper scripts are now aligned to this contract:
 - `SIF_IMAGE`
 - `OUTDIR` (optional)
 
+`CONDA_ENV_NAME` is the only supported conda-environment selector for launcher
+execution.
+
 Optional cluster-specific variable:
 
 - `WORKING_DIR` (optional)
