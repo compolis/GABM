@@ -23,21 +23,28 @@
 #      sha256sum run1/*.out
 # 
 # On login node
-# bash scripts/calder/run_client.sh --node calder-h200-05 --port 15882 --working-dir /scratch-calder/calder-uat/geoagdt/gabm --conda-env test-cag --prompt "What is gravity?" --model Qwen3-14B --n 2 --seed 42 > 1.out
-# bash scripts/calder/run_client.sh --node calder-h200-05 --port 15882 --working-dir /scratch-calder/calder-uat/geoagdt/gabm --conda-env test-cag --prompt "What is gravity?" --model Qwen3-14B --n 2 --seed 42 > 2.out
+# CONDA_ENV_NAME=gabm-calder HF_MODEL=Qwen/Qwen3-14B \
+# CAG_WORKING_DIR=/flash-calder/users/$USER/gabm \
+# bash scripts/hpc/calder/run_client.sh --node calder-h200-05 --port 15882 --prompt "What is gravity?" --n 2 --seed 42 > 1.out
+# CONDA_ENV_NAME=gabm-calder HF_MODEL=Qwen/Qwen3-14B \
+# CAG_WORKING_DIR=/flash-calder/users/$USER/gabm \
+# bash scripts/hpc/calder/run_client.sh --node calder-h200-05 --port 15882 --prompt "What is gravity?" --n 2 --seed 42 > 2.out
 # diff 1.out 2.out
 # Via slurm
-# sbatch scripts/calder/run_client.sh --node calder-h200-05 --port 15882 --working-dir /scratch-calder/calder-uat/geoagdt/gabm --conda-env test-cag --prompt "What is gravity?" --model Qwen3-14B --n 2 --seed 42
-# sbatch scripts/calder/run_client.sh --node calder-h200-05 --port 15882 --working-dir /scratch-calder/calder-uat/geoagdt/gabm --conda-env test-cag --prompt "What is gravity?" --model Qwen3-14B --n 2 --seed 42
+# CONDA_ENV_NAME=gabm-calder HF_MODEL=Qwen/Qwen3-14B \
+# CAG_WORKING_DIR=/flash-calder/users/$USER/gabm \
+# sbatch scripts/hpc/calder/run_client.sh --node calder-h200-05 --port 15882 --prompt "What is gravity?" --n 2 --seed 42
+# CONDA_ENV_NAME=gabm-calder HF_MODEL=Qwen/Qwen3-14B \
+# CAG_WORKING_DIR=/flash-calder/users/$USER/gabm \
+# sbatch scripts/hpc/calder/run_client.sh --node calder-h200-05 --port 15882 --prompt "What is gravity?" --n 2 --seed 42
 #     
 # --node 	The node on which the server is running 
 # --port	The port over which the server communicates
-# --working-dir The working directory.
-# --conda-env   The conda enviornment with python and jq
 # --prompt      The prompt to test.
-# --model	The LLM model to test
 # --n           The number of times the prompt is used to get a response and weights.
 # --seed	Used to start the seed.
+# Launcher controls are set through environment variables:
+#   CONDA_ENV_NAME (preferred), HF_MODEL, CAG_WORKING_DIR, OUTDIR.
 #
 # The following is if this is submitted as a CPU job rather than run on a login node.
 # "LLM-" job-name prefix is wanted for LLM jobs (Research Computing policy).
@@ -53,6 +60,7 @@
 #SBATCH --output=%x_%j.out
 #SBATCH --error=%x_%j.err
 
+set -euo pipefail
 set -x
 
 #ls ~/scratch-calder
@@ -60,10 +68,6 @@ set -x
 
 echo "HOSTNAME=$(hostname)"
 echo "PWD=$(pwd)"
-
-python --version
-jq --version
-
 
 # Load modules
 module load calder/cpu
@@ -73,14 +77,35 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=/dev/null
 source "${SCRIPT_DIR}/variables.sh"
 
+# Strict fail-fast guard for deprecated launcher flags.
+UNSUPPORTED_LAUNCHER_FLAGS=()
+for arg in "$@"; do
+  case "$arg" in
+    --conda-env|--conda-env=*|--working-dir|--working-dir=*|--model|--model=*)
+      UNSUPPORTED_LAUNCHER_FLAGS+=("$arg")
+      ;;
+  esac
+done
+if [[ ${#UNSUPPORTED_LAUNCHER_FLAGS[@]} -gt 0 ]]; then
+  echo "ERROR: unsupported launcher flag(s) for scripts/hpc/calder/run_client.sh: ${UNSUPPORTED_LAUNCHER_FLAGS[*]}" >&2
+  echo "       Use environment variables instead:" >&2
+  echo "         CONDA_ENV_NAME=<env>   (preferred; CAG_ENV_NAME also supported)" >&2
+  echo "         HF_MODEL=<hf/model>" >&2
+  echo "         CAG_WORKING_DIR=/path/to/workdir  (optional)" >&2
+  echo "         OUTDIR=/path/to/output            (optional)" >&2
+  exit 2
+fi
+
 # Defaults
 NODE="calder-h200-05"
 #PORT="8000"
 PORT="15882"
-#MODEL="Apertus-v1.5-70B"
-MODEL="Qwen3-14B"
-WORKING_DIR="${DEFAULT_WORKING_DIR}"
-CONDA_ENV="${DEFAULT_CONDA_ENV}"
+MODEL="${HF_MODEL:-Qwen/Qwen3-14B}"
+WORKING_DIR="${CAG_WORKING_DIR:-${WORKING_DIR:-${DEFAULT_WORKING_DIR}}}"
+CONDA_ENV="${CAG_CONDA_ENV:-${CONDA_ENV_NAME:-${CAG_ENV_NAME:-${DEFAULT_CONDA_ENV}}}}"
+PROMPT=""
+N=""
+SEED=""
 
 # Check Arguments
 CLI_ARGS=()
@@ -97,24 +122,9 @@ while [[ $# -gt 0 ]]; do
       PORT="$2"
       shift 2
       ;;
-    --working-dir)
-      [[ -z "$2" ]] && { echo "Missing value for --working-dir"; exit 1; }
-      WORKING_DIR="$2"
-      shift 2
-      ;;
-    --conda-env)
-      [[ -z "$2" ]] && { echo "Missing value for --conda-env"; exit 1; }
-      CONDA_ENV="$2"
-      shift 2
-      ;;
     --prompt)
       [[ -z "$2" ]] && { echo "Missing value for --prompt"; exit 1; }
       PROMPT="$2"
-      shift 2
-      ;;
-    --model)
-      [[ -z "$2" ]] && { echo "Missing value for --model"; exit 1; }
-      MODEL="$2"
       shift 2
       ;;
     --n)
@@ -135,20 +145,32 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+if [[ -z "${PROMPT}" ]]; then
+  echo "Missing required --prompt value"
+  exit 1
+fi
+if [[ -z "${N}" ]]; then
+  echo "Missing required --n value"
+  exit 1
+fi
+if [[ -z "${SEED}" ]]; then
+  echo "Missing required --seed value"
+  exit 1
+fi
+
 # Set OUTDIR
 if [[ -n "${SLURM_JOB_ID:-}" ]]; then
   RUN_ID="$SLURM_JOB_ID"
 else
   RUN_ID=$(date +%Y%m%d_%H%M%S)
 fi
-OUTDIR="${WORKING_DIR}/cag_runs/run_${RUN_ID}"
+OUTDIR="${OUTDIR:-${WORKING_DIR}/gabm_runs/run_${RUN_ID}}"
 mkdir -p "${OUTDIR}"
 echo "Using OUTDIR ${OUTDIR}"
 
 echo "CONDA_ENV=$CONDA_ENV"
 conda info --envs
-#conda activate $CONDA_ENV 
-conda activate $HOME/.conda/envs/$CONDA_ENV
+conda activate "$CONDA_ENV"
 which python
 which jq
 which curl
@@ -168,7 +190,7 @@ do
   #set -x
   payload=$(jq -n \
     --arg prompt "$PROMPT" \
-    --arg model $MODEL \
+    --arg model "$MODEL" \
     --argjson seed $SEED2 \
     '{
       model: $model,

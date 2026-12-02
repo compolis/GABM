@@ -12,12 +12,18 @@
 #   5. Copies run artifacts from local scratch back to shared storage.
 #
 # Typical use:
+#   HF_MODEL=Qwen/Qwen3-14B \
+#   SIF_IMAGE=/mnt/scratch/${USER}/gabm/${VLLM_SIF} \
+#   CONDA_ENV_NAME=gabm-aire \
 #   sbatch scripts/hpc/aire/chat/run_chat_concurrency.sh \
-#     --model Qwen3-14B --n-runs 8 --concurrency 2 --seed-mode increment --seed 42
+#     --n-runs 8 --concurrency 2 --seed-mode increment --seed 42
 #
 # chat_opinion fixed-seed determinism:
+#   HF_MODEL=Qwen/Qwen3-14B \
+#   SIF_IMAGE=/mnt/scratch/${USER}/gabm/${VLLM_SIF} \
+#   CONDA_ENV_NAME=gabm-aire \
 #   sbatch scripts/hpc/aire/chat/run_chat_concurrency.sh \
-#     --example chat_opinion --rounds 8 --model Qwen3-14B \
+#     --example chat_opinion --rounds 8 \
 #     --n-runs 8 --concurrency 2 --seed-mode fixed --seed 42 --llm-seed 42
 
 #SBATCH --job-name=LLM-gabm-chat-conc
@@ -38,10 +44,30 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=/dev/null
 source "${SCRIPT_DIR}/../variables.sh"
 
-MODEL_NAME="Qwen3-14B"
-SIF_FILE="${VLLM_SIF}"
-SHARED_WORKING_DIR="${SHARED_WORKING_DIR:-${DEFAULT_WORKING_DIR}}"
-CONDA_ENV="${DEFAULT_CONDA_ENV}"
+# Strict fail-fast guard for deprecated launcher flags.
+UNSUPPORTED_LAUNCHER_FLAGS=()
+for arg in "$@"; do
+  case "$arg" in
+    --conda-env|--conda-env=*|--working-dir|--working-dir=*|--sif|--sif=*|--model|--model=*)
+      UNSUPPORTED_LAUNCHER_FLAGS+=("$arg")
+      ;;
+  esac
+done
+if [[ ${#UNSUPPORTED_LAUNCHER_FLAGS[@]} -gt 0 ]]; then
+  echo "ERROR: unsupported launcher flag(s) for scripts/hpc/aire/chat/run_chat_concurrency.sh: ${UNSUPPORTED_LAUNCHER_FLAGS[*]}" >&2
+  echo "       Use environment variables instead:" >&2
+  echo "         CONDA_ENV_NAME=<env>   (preferred; CAG_ENV_NAME also supported)" >&2
+  echo "         HF_MODEL=<hf/model>" >&2
+  echo "         SIF_IMAGE=/path/to/<image>.sif" >&2
+  echo "         CAG_WORKING_DIR=/path/to/workdir  (optional)" >&2
+  echo "         OUTDIR=/path/to/output            (optional)" >&2
+  exit 2
+fi
+
+SHARED_WORKING_DIR="${CAG_WORKING_DIR:-${SHARED_WORKING_DIR:-${DEFAULT_WORKING_DIR}}}"
+MODEL_NAME="${HF_MODEL:-Qwen/Qwen3-14B}"
+SIF_IMAGE="${SIF_IMAGE:-}"
+CONDA_ENV="${CAG_CONDA_ENV:-${CONDA_ENV_NAME:-${CAG_ENV_NAME:-${DEFAULT_CONDA_ENV}}}}"
 
 EXAMPLE_MODE="chat"
 YEAR="2026"
@@ -57,24 +83,9 @@ EXTRA_SIM_ARGS=()
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --model)
-      [[ -z "${2:-}" ]] && { echo "Missing value for --model"; exit 1; }
-      MODEL_NAME="$2"
-      shift 2
-      ;;
-    --sif)
-      [[ -z "${2:-}" ]] && { echo "Missing value for --sif"; exit 1; }
-      SIF_FILE="$2"
-      shift 2
-      ;;
     --shared-working-dir)
       [[ -z "${2:-}" ]] && { echo "Missing value for --shared-working-dir"; exit 1; }
       SHARED_WORKING_DIR="$2"
-      shift 2
-      ;;
-    --conda-env)
-      [[ -z "${2:-}" ]] && { echo "Missing value for --conda-env"; exit 1; }
-      CONDA_ENV="$2"
       shift 2
       ;;
     --year)
@@ -163,12 +174,14 @@ export APPTAINERENV_PYTHONUNBUFFERED=1
 export APPTAINERENV_CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 
 REPO_DIR="${SLURM_SUBMIT_DIR:-$PWD}"
-MODEL_DIR="${MODEL_DIR:-${SHARED_WORKING_DIR}/huggingface/hub/${MODEL_NAME}}"
-SIF_IMAGE="${SIF_IMAGE:-${SHARED_WORKING_DIR}/${SIF_FILE}}"
+if [[ -z "${SIF_IMAGE}" ]]; then
+  SIF_IMAGE="${SHARED_WORKING_DIR}/${VLLM_SIF}"
+fi
+MODEL_DIR="${MODEL_DIR:-${SHARED_WORKING_DIR}/huggingface/hub/${MODEL_NAME##*/}}"
 PORT=$((10000 + SLURM_JOB_ID % 50000))
 BASE_URL="http://localhost:${PORT}/v1"
 
-OUTDIR="${SHARED_WORKING_DIR}/gabm_runs/run_${SLURM_JOB_ID}"
+OUTDIR="${OUTDIR:-${SHARED_WORKING_DIR}/gabm_runs/run_${SLURM_JOB_ID}}"
 LOCAL_ROOT="${TMPDIR:-/tmp}/${USER}/gabm_${SLURM_JOB_ID}"
 LOCAL_REPO="${LOCAL_ROOT}/repo"
 LOCAL_OUT="${LOCAL_ROOT}/run"
