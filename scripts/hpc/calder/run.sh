@@ -25,7 +25,7 @@
 # sbatch scripts/hpc/calder/run.sh --example chat --year 2026 --seed 42
 #
 # Launcher controls are set through environment variables:
-#   CONDA_ENV_NAME (preferred), HF_MODEL, SIF_IMAGE, WORKING_DIR, OUTDIR.
+#   CONDA_ENV_NAME, HF_MODEL, SIF_IMAGE, WORKING_DIR, OUTDIR.
 # --example is one of: chat, chat_opinion, chat_ensemble, chat_opinion_ensemble
 # Other parameters are passed in the selected example command.
 #
