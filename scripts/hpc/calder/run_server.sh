@@ -17,7 +17,7 @@
 # sbatch scripts/hpc/calder/run_server.sh
 #
 # Launcher controls are set through environment variables:
-#   CONDA_ENV_NAME (preferred), HF_MODEL, SIF_IMAGE, WORKING_DIR, OUTDIR.
+#   CONDA_ENV_NAME, HF_MODEL, SIF_IMAGE, WORKING_DIR, OUTDIR.
 # --seed is the seed to use to initilise the LLM
 #
 # The following are Slurm parameters to request resources and direct output

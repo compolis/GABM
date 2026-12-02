@@ -44,7 +44,7 @@
 # --n           The number of times the prompt is used to get a response and weights.
 # --seed	Used to start the seed.
 # Launcher controls are set through environment variables:
-#   CONDA_ENV_NAME (preferred), HF_MODEL, WORKING_DIR, OUTDIR.
+#   CONDA_ENV_NAME, HF_MODEL, WORKING_DIR, OUTDIR.
 #
 # The following is if this is submitted as a CPU job rather than run on a login node.
 # "LLM-" job-name prefix is wanted for LLM jobs (Research Computing policy).
