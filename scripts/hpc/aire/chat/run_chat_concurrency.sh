@@ -206,23 +206,32 @@ echo "USE_CACHE=${USE_CACHE}" | tee -a "$LAUNCHER_LOG"
 echo "BASE_URL=${BASE_URL}" | tee -a "$LAUNCHER_LOG"
 
 echo "=== Node information ===" | tee -a "$LAUNCHER_LOG"
-nvidia-smi -L | tee -a "$LAUNCHER_LOG"
+if command -v nvidia-smi >/dev/null 2>&1; then
+  nvidia-smi -L | tee -a "$LAUNCHER_LOG"
+else
+  echo "WARNING: nvidia-smi not found; skipping GPU inventory and memory logging." | tee -a "$LAUNCHER_LOG"
+fi
 lscpu | grep "^CPU(s):" | tee -a "$LAUNCHER_LOG"
 free -h | tee -a "$LAUNCHER_LOG"
 
 echo "=== Start memory logging ===" | tee -a "$LAUNCHER_LOG"
 MEMORY_LOG="${OUTDIR}/gpu_memory.log"
-echo "# driver_version,gpu_name" > "$MEMORY_LOG"
-nvidia-smi --query-gpu=driver_version,name --format=csv,noheader >> "$MEMORY_LOG"
-echo "# timestamp,index,memory.used,utilization.gpu" >> "$MEMORY_LOG"
-(
-  while true; do
-    date --iso-8601=seconds
-    nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader
-    sleep 30
-  done
-) >> "$MEMORY_LOG" &
-MONITOR_PID=$!
+MONITOR_PID=""
+if command -v nvidia-smi >/dev/null 2>&1; then
+  echo "# driver_version,gpu_name" > "$MEMORY_LOG"
+  nvidia-smi --query-gpu=driver_version,name --format=csv,noheader >> "$MEMORY_LOG"
+  echo "# timestamp,index,memory.used,utilization.gpu" >> "$MEMORY_LOG"
+  (
+    while true; do
+      date --iso-8601=seconds
+      nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader
+      sleep 30
+    done
+  ) >> "$MEMORY_LOG" &
+  MONITOR_PID=$!
+else
+  echo "# nvidia-smi not available on this node; GPU memory logging skipped." > "$MEMORY_LOG"
+fi
 
 if [[ ! -d "$MODEL_DIR" ]]; then
   echo "Model directory not found: $MODEL_DIR" | tee -a "$LAUNCHER_LOG"
@@ -260,7 +269,9 @@ stage_out() {
 }
 
 cleanup() {
-  kill "${MONITOR_PID}" 2>/dev/null || true
+  if [[ -n "${MONITOR_PID}" ]]; then
+    kill "${MONITOR_PID}" 2>/dev/null || true
+  fi
   kill "${SERVER_PID}" 2>/dev/null || true
   wait "${SERVER_PID}" 2>/dev/null || true
   stage_out
