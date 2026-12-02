@@ -29,7 +29,7 @@ DOC_FILES = [
     "requirements-dev.txt",
     "requirements-local-llm.txt",
     "API_KEYS.md",
-    "HUGGING_FACE.md",
+    "documentation/guides/Hugging_Face.md",
     "CHANGE_LOG.md",
 ]
 

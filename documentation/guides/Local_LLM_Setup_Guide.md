@@ -91,4 +91,4 @@ locally, on hosted APIs, on HPC, or on cloud infrastructure, see:
 - In typical local setups, Ollama runs as a single daemon process. If another
   long-running Ollama workload is active, wait for it to complete before
   starting a new one in the same user/session environment.
-- For Hugging Face-hosted local model workflows, see [HUGGING_FACE.md](../../HUGGING_FACE.md).
+- For Hugging Face-hosted local model workflows, see [Hugging_Face.md](./Hugging_Face.md).

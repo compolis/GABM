@@ -75,7 +75,7 @@ pip install -r requirements-dev.txt
 
 **Warning about LLM model downloads:**
 
-To use a local LLM, see [HUGGING_FACE.md](HUGGING_FACE.md) for full instructions, including authentication and troubleshooting. Downloading the model weights from Hugging Face can require a significant amount of disk space (10–20 GB or more per model) and a fast, stable internet connection. To use Web-based LLM Services, you do not need to download LLMs.
+To use a local LLM, see [Hugging_Face.md](documentation/guides/Hugging_Face.md) for full instructions, including authentication and troubleshooting. Downloading the model weights from Hugging Face can require a significant amount of disk space (10–20 GB or more per model) and a fast, stable internet connection. To use Web-based LLM Services, you do not need to download LLMs.
 
 
 ## 3. Set Up LLM API Keys

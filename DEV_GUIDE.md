@@ -646,4 +646,4 @@ class MyLLMService(LLMService):
 
 ## Additional Resources
 
-- [HUGGING_FACE.md](HUGGING_FACE.md) — for details on obtaining and using local Apertus and other Hugging Face models
+- [Hugging_Face.md](documentation/guides/Hugging_Face.md) — for details on obtaining and using local Apertus and other Hugging Face models

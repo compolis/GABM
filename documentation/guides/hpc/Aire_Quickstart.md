@@ -2,14 +2,13 @@
 
 This is the copy/paste path for running GABM on Leeds Aire with the canonical
 concurrency entrypoint:
-[scripts/hpc/aire/run_concurrency.sh](../../../scripts/hpc/aire/run_concurrency.sh).
+[scripts/hpc/aire/chat/run_chat_concurrency.sh](../../../scripts/hpc/aire/chat/run_chat_concurrency.sh).
 
 For shared launcher-contract terminology, see
 [HPC_Launcher_Contract.md](HPC_Launcher_Contract.md).
 
-`scripts/hpc/aire/run_concurrency.sh` includes Slurm GPU defaults and fails
-fast if no GPU allocation is detected, so wrapper submissions avoid accidental
-CPU-context runs.
+`scripts/hpc/aire/chat/run_chat_concurrency.sh` includes Slurm GPU defaults and
+is the recommended direct submission path for reproducible Aire runs.
 
 ---
 
@@ -26,6 +25,20 @@ platform notes and setup background.
 ---
 
 ## Smoke-style concurrent run
+
+```bash
+CONDA_ENV_NAME=gabm-aire \
+WORKING_DIR=/mnt/scratch/$USER/gabm \
+HF_MODEL=Qwen/Qwen3-14B \
+SIF_IMAGE=/mnt/scratch/$USER/gabm/vllm-openai_v0.11.0.sif \
+sbatch scripts/hpc/aire/chat/run_chat_concurrency.sh \
+  --n-runs 4 \
+  --concurrency 2 \
+  --seed-mode increment \
+  --seed 42
+```
+
+Equivalent wrapper submission (backward-compatible):
 
 ```bash
 CONDA_ENV_NAME=gabm-aire \

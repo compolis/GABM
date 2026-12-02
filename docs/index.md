@@ -26,7 +26,7 @@ requirements-dev.md
 requirements.md
 requirements-local-llm.md
 API_KEYS.md
-HUGGING_FACE.md
+documentation/guides/Hugging_Face.md
 documentation/planning/ROADMAP.md
 CHANGE_LOG.md
 documentation/history/DEVELOPMENT_HISTORY.md

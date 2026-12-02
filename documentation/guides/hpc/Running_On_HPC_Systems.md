@@ -59,9 +59,9 @@ Calder data can be stored more persistently on NVMe storage under `/flash-calder
 ## Example scripts for running on Leeds HPC
 
 ### Aire Examples
-- `scripts/hpc/aire/run_concurrency.sh` (preferred generic entrypoint)
+- `scripts/hpc/aire/chat/run_chat_concurrency.sh` (preferred direct entrypoint)
 - `scripts/hpc/aire/run_concurrency_flash.sh` (preferred for heavier runs using `/flash` staging)
-- `scripts/hpc/aire/chat/run_chat_concurrency.sh`
+- `scripts/hpc/aire/run_concurrency.sh` (compatibility wrapper)
 - `scripts/hpc/aire/chat_opinion/run_chat_opinion_concurrency.sh`
 
 ### Calder Examples
@@ -76,9 +76,9 @@ Calder data can be stored more persistently on NVMe storage under `/flash-calder
 
 | System | Script | Use when | Type |
 |---|---|---|---|
-| Aire | `scripts/hpc/aire/run_concurrency.sh` | You want the standard Aire entrypoint for concurrent simulation runs | Primary entrypoint (delegates to `chat/run_chat_concurrency.sh`) |
+| Aire | `scripts/hpc/aire/chat/run_chat_concurrency.sh` | You want the recommended direct Aire entrypoint for concurrent simulation runs | Base launcher (recommended direct submission path) |
+| Aire | `scripts/hpc/aire/run_concurrency.sh` | You need backward-compatible wrapper behavior for existing job tooling | Compatibility wrapper (delegates to `chat/run_chat_concurrency.sh`) |
 | Aire | `scripts/hpc/aire/run_concurrency_flash.sh` | You want to stage model + SIF to node-local flash for heavier runs | Primary entrypoint (flash-staging wrapper) |
-| Aire | `scripts/hpc/aire/chat/run_chat_concurrency.sh` | You want direct control of chat concurrency launcher options | Base launcher used by wrappers |
 | Aire | `scripts/hpc/aire/chat_opinion/run_chat_opinion_concurrency.sh` | You want chat_opinion mode using the same concurrency framework | Mode wrapper around chat concurrency launcher |
 | Calder | `scripts/hpc/calder/run_concurrency.sh` | You want the standard Calder entrypoint for concurrent simulation runs | Primary entrypoint (delegates to `chat/run_chat_concurrency.sh`) |
 | Calder | `scripts/hpc/calder/chat/run_chat_concurrency.sh` | You want direct control of chat concurrency launcher options | Base launcher used by wrappers |
@@ -89,8 +89,8 @@ Calder data can be stored more persistently on NVMe storage under `/flash-calder
 
 ### Launcher reliability notes
 
-- Wrapper entrypoints (`run_concurrency.sh` on Aire/Calder) include Slurm GPU
-  defaults and fail fast if no GPU allocation is detected.
+- Wrapper launchers include Slurm GPU defaults and explicit fail-fast checks
+  for missing GPU allocation; base launchers include GPU-focused Slurm defaults.
 - Aire chat launchers continue when `nvidia-smi` is unavailable by skipping GPU
   telemetry/memory polling (with a warning in launcher logs).
 - Aire launchers resolve `variables.sh` via `SLURM_SUBMIT_DIR` fallback when

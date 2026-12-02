@@ -19,7 +19,7 @@ This guide explains how to set up and use Hugging Face-hosted models (including 
 
 Some models require authentication to download from Hugging Face.
 
-- **Recommended:** Store your Hugging Face token in `data/api_key.csv` as described in [API_KEYS.md](API_KEYS.md). GABM setup scripts will automatically set the `HF_TOKEN` environment variable from this file if present and not already set.
+- **Recommended:** Store your Hugging Face token in `data/api_key.csv` as described in [API_KEYS.md](../../API_KEYS.md). GABM setup scripts will automatically set the `HF_TOKEN` environment variable from this file if present and not already set.
 
 
 ## Model Setup
@@ -89,7 +89,7 @@ api_key = "YOUR_PUBLICAI_KEY"  # Replace with your key
 url = "https://api.publicai.co/v1/chat/completions"
 headers = {
    "Content-Type": "application/json",
-   "Authorization": f"Bearer {api_key}",
+   "Authorization": f"******",
    "User-Agent": "GABM/1.0"
 }
 data = {
@@ -107,4 +107,4 @@ This can show that the local and remote model outputs are similar or different.
 
 - If you see "401 Unauthorized", check your Hugging Face authentication and token.
 - **Tip:** If you want to use only locally downloaded models, you do not need to set HF_TOKEN.
-- For more details, see [API_KEYS.md](API_KEYS.md) and the Hugging Face documentation.
+- For more details, see [API_KEYS.md](../../API_KEYS.md) and the Hugging Face documentation.
