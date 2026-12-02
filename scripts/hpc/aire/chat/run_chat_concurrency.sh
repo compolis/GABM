@@ -41,8 +41,20 @@ set -euo pipefail
 set -x
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VARIABLES_FILE="${SCRIPT_DIR}/../variables.sh"
+if [[ ! -f "${VARIABLES_FILE}" ]] && [[ -n "${SLURM_SUBMIT_DIR:-}" ]]; then
+  VARIABLES_FILE="${SLURM_SUBMIT_DIR}/scripts/hpc/aire/variables.sh"
+fi
+if [[ ! -f "${VARIABLES_FILE}" ]]; then
+  echo "Missing variables file. Tried:" >&2
+  echo "  ${SCRIPT_DIR}/../variables.sh" >&2
+  if [[ -n "${SLURM_SUBMIT_DIR:-}" ]]; then
+    echo "  ${SLURM_SUBMIT_DIR}/scripts/hpc/aire/variables.sh" >&2
+  fi
+  exit 1
+fi
 # shellcheck source=/dev/null
-source "${SCRIPT_DIR}/../variables.sh"
+source "${VARIABLES_FILE}"
 
 # Strict fail-fast guard for deprecated launcher flags.
 UNSUPPORTED_LAUNCHER_FLAGS=()
