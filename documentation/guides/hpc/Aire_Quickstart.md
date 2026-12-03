@@ -96,4 +96,4 @@ Default logs:
 
 Outputs are written under your configured working directory, typically:
 
-- `/mnt/scratch/$USER/gabm/gabm_runs/run_<jobid>`
+- `/mnt/scratch/$USER/gabm/gabm_runs/run_<jobid>[_<label>]`

@@ -188,7 +188,8 @@ MODEL_DIR="${MODEL_DIR:-${WORKING_DIR}/huggingface/hub/${MODEL_NAME##*/}}"
 PORT=$((10000 + SLURM_JOB_ID % 50000))
 BASE_URL="http://localhost:${PORT}/v1"
 
-OUTDIR="${OUTDIR:-${WORKING_DIR}/gabm_runs/run_${SLURM_JOB_ID}}"
+RUN_SUFFIX="${RUN_LABEL:+_${RUN_LABEL}}"
+OUTDIR="${OUTDIR:-${WORKING_DIR}/gabm_runs/run_${SLURM_JOB_ID}${RUN_SUFFIX}}"
 LOCAL_ROOT="${TMPDIR:-/tmp}/${USER}/gabm_${SLURM_JOB_ID}"
 LOCAL_REPO="${LOCAL_ROOT}/repo"
 LOCAL_OUT="${LOCAL_ROOT}/run"
