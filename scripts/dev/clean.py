@@ -4,7 +4,6 @@ This includes removing the Sphinx build directory (docs/_build), all __pycache__
 """
 # Metadata
 __author__ = ["Andy Turner <agdturner@gmail.com>"]
-__version__ = "0.1.1"
 __copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Standard library imports

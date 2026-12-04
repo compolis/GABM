@@ -3,7 +3,6 @@ Tests for region module.
 """
 # Metadata
 __author__ = ["GitHub Copilot <copilot@github.com>"]
-__version__ = "0.1.0"
 __copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Local imports

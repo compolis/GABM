@@ -1,7 +1,6 @@
 """Generic seeded network construction, diagnostics, and connectivity repair."""
 from __future__ import annotations
 
-__version__ = "0.3.0"
 __author__ = ["GABM contributors"]
 __copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
