@@ -33,7 +33,7 @@ There are two main ways: Using Conda, and using Python (venv + pip):
 conda create -n gabm -y
 conda activate gabm
 conda install python=3.12 -y
-pip install gabm==0.6.0
+pip install gabm==0.6.1
 ```
 
 You can then check all installed dependencies and create your own requirements file with:
@@ -51,7 +51,7 @@ As an alternative to using Conda, you can create a new Python environment called
 python3 -m venv gabm-venv
 source gabm-venv/bin/activate  # On Windows: gabm-venv\\Scripts\\activate
 pip install --upgrade pip
-pip install gabm==0.6.0
+pip install gabm==0.6.1
 ```
 
 Once installed you can check installed dependencies and create a requirements file:

@@ -3,7 +3,12 @@
 A summary of changes are documented in this file.
 
 
-## [Unreleased]
+## [0.6.1] - 2026-11-15
+- Fixed installed-runtime defaults for ONS-backed person naming by packaging
+  `gabm.abm.data` CSV resources and resolving default ONS paths from package
+  data first (with repository-layout fallback), preventing
+  `python3 -m gabm` `FileNotFoundError` on missing
+  `names_england_wales_ons_{male,female}.csv`.
 - Added per-HPC defaults files at `scripts/hpc/aire/variables.sh` and
   `scripts/hpc/calder/variables.sh` with shared variable names
   (`VLLM_VERSION`, `VLLM_SIF`, `DEFAULT_WORKING_DIR`, `DEFAULT_CONDA_ENV`).
