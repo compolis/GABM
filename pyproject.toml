@@ -24,6 +24,8 @@ llm-local = ['torch==2.10.0', 'transformers==5.1.0']
 
 [tool.setuptools]
 package-dir = {"" = "src"}
-packages = ["gabm"]
+packages = {find = {where = ["src"]}}
 
+[tool.setuptools.package-data]
+"gabm.abm.data" = ["*.csv"]
 

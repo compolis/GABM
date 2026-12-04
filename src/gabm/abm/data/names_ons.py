@@ -23,11 +23,25 @@ class ONSNameTable:
 
 
 def get_default_ons_name_paths() -> tuple[Path, Path]:
-    """Return default male/female ONS CSV paths from repository data/input/abm."""
+    """Return default male/female ONS CSV paths for both package and repo layouts."""
+    module_dir = Path(__file__).resolve().parent
+    packaged_male = module_dir / "names_england_wales_ons_male.csv"
+    packaged_female = module_dir / "names_england_wales_ons_female.csv"
+    if packaged_male.exists() and packaged_female.exists():
+        return packaged_male, packaged_female
+
     repo_root = Path(__file__).resolve().parents[4]
-    male = repo_root / "data" / "input" / "abm" / "names_england_wales_ons_male.csv"
-    female = repo_root / "data" / "input" / "abm" / "names_england_wales_ons_female.csv"
-    return male, female
+    repo_male = repo_root / "data" / "input" / "abm" / "names_england_wales_ons_male.csv"
+    repo_female = repo_root / "data" / "input" / "abm" / "names_england_wales_ons_female.csv"
+    if repo_male.exists() and repo_female.exists():
+        return repo_male, repo_female
+
+    searched = f"{packaged_male}, {packaged_female}, {repo_male}, {repo_female}"
+    raise FileNotFoundError(
+        "Could not locate ONS name CSV files. "
+        f"Searched: {searched}. "
+        "Reinstall gabm or pass explicit --ons-male-file/--ons-female-file paths."
+    )
 
 
 def load_ons_name_table(csv_path: Path) -> ONSNameTable:

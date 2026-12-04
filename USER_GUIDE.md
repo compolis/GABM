@@ -104,6 +104,15 @@ You can run GABM in different modes using a command-line argument. The default m
     # or explicitly
     python3 -m gabm --mode auto
     ```
+  If you see a `FileNotFoundError` mentioning
+  `names_england_wales_ons_male.csv` or
+  `names_england_wales_ons_female.csv`, reinstall/upgrade `gabm`
+  so package data is included, or pass explicit file paths:
+    ```bash
+    python3 -m gabm --mode example \
+      --ons-male-file /path/to/names_england_wales_ons_male.csv \
+      --ons-female-file /path/to/names_england_wales_ons_female.csv
+    ```
 - To force the classic example simulation:
     ```bash
     python3 -m gabm --mode example
