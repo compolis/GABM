@@ -6,7 +6,6 @@ helping to maintain Sphinx/MyST compatibility for automated documentation builds
 """
 # Metadata
 __author__ = ["Andy Turner <agdturner@gmail.com>"]
-__version__ = "0.1.0"
 __copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Third-party imports

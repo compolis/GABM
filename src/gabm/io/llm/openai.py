@@ -7,10 +7,6 @@ Features:
 - Validate selected model names against the cached JSON model list.
 - Unified workflow for model management, matching other LLM modules in the project.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__version__ = "0.3.0"
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # OpenAI client library
 import json

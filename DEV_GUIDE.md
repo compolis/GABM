@@ -62,9 +62,12 @@ git checkout my_feature
 ```
 
 - Make changes:
-  - For each Python file edited, please adjust the Metadata at the top of the file by:
-    - Adding your details to the `__author__` list
-    - Incrementing the `__version__`
+  - Keep a single canonical `__version__` declaration in
+    `src/gabm/__init__.py`; do not add `__version__` to other modules or
+    packages.
+  - Keep module docstrings focused on behavior and usage.
+  - Update/add/remove tests as appropriate.
+  - Run tests.
   - Update the [Change Log](CHANGE_LOG.md) with a summary of your changes.
 - Commit changes with a clear message. For example:
 
