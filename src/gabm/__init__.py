@@ -1,5 +1,5 @@
 """GABM: Generative Agent-Based Model framework gabm package."""
-__version__ = "0.6.0"
+__version__ = "0.6.1"
 
 from .abm import *
 from .core import *
