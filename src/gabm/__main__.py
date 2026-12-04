@@ -22,6 +22,7 @@ import matplotlib.pyplot as plt
 from gabm.abm.environment import Environment, Nation
 from gabm.abm.agent import Agent, Person
 from gabm.abm.group import Group, OpinionGroup
+from gabm.abm.attributes.gender import GenderID
 from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionValueMap, OpinionTopic, Opinion
 from gabm.io.read_data import read_api_keys
 
@@ -105,10 +106,12 @@ def run_example():
             -2)
     }
     for agent_id in range(n_negative):
-        env.agents_active[agent_id] = Person(
+        person = Person(
             agent_id, environment=env, year_of_birth=2000,
+            gender_id=GenderID.UNKNOWN,
             opinions=negative_opinions)
-        negative.add_member(env.agents_active[agent_id])
+        env.agents_active[person.id] = person
+        negative.add_member(person)
     # Create positive agents
     positive = env.groups_active[1] = Group(1, "Positive")
     positive_opinions = {
@@ -126,10 +129,12 @@ def run_example():
             2)
     }
     for agent_id in range(n_negative, n_negative + n_positive):
-        env.agents_active[agent_id] = Person(
+        person = Person(
             agent_id, environment=env, year_of_birth=2000, 
+            gender_id=GenderID.UNKNOWN,
             opinions=positive_opinions)
-        positive.add_member(env.agents_active[agent_id])
+        env.agents_active[person.id] = person
+        positive.add_member(person)
     # Create neutral agents
     neutral = env.groups_active[2] = Group(2, "Neutral")
     neutral_opinions = {
@@ -147,10 +152,12 @@ def run_example():
             0)
     }
     for agent_id in range(n_negative + n_positive, n_negative + n_positive + n_neutral):
-        env.agents_active[agent_id] = Person(
+        person = Person(
             agent_id, environment=env, year_of_birth=2000,
+            gender_id=GenderID.UNKNOWN,
             opinions=neutral_opinions)
-        neutral.add_member(env.agents_active[agent_id])
+        env.agents_active[person.id] = person
+        neutral.add_member(person)
     # Log the initial state of the environment
     n_agents = len(env.agents_active)
     logging.info(f"Initialized environment with {n_agents} agents.")

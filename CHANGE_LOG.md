@@ -3,6 +3,11 @@
 A summary of changes are documented in this file.
 
 
+## [0.6.2] - 2026-11-15
+- Fixed `python3 -m gabm --mode example` crash by supplying required
+  `gender_id` when creating demo `Person` agents in `gabm.__main__.run_example`.
+
+
 ## [0.6.1] - 2026-11-15
 - Fixed installed-runtime defaults for ONS-backed person naming by packaging
   `gabm.abm.data` CSV resources and resolving default ONS paths from package
