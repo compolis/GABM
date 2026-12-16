@@ -1,0 +1,501 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Running On HPC Systems &mdash; GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Local LLM Setup Guide" href="../Local_LLM_Setup_Guide.html" />
+    <link rel="prev" title="Release Preparation (0.6 track)" href="../../release/RELEASE_PREP.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../README.html">Documentation Directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../handovers/HANDOVER_2026-11-10.html">Handover Note (2026-11-10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reproducibility/REPRODUCIBILITY_QWEN3_14B.html">Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release/RELEASE_PREP.html">Release Preparation (0.6 track)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Running On HPC Systems</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#which-page-should-i-use">Which page should I use?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#recommended-script-location">Recommended Script Location</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#university-of-leeds-hpc-systems">University of Leeds HPC Systems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#aire">Aire</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#calder">Calder</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#example-scripts-for-running-on-leeds-hpc">Example scripts for running on Leeds HPC</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#aire-examples">Aire Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#calder-examples">Calder Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#script-selection-guide">Script selection guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#launcher-reliability-notes">Launcher reliability notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#per-hpc-vllm-variables-file">Per-HPC vLLM variables file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#one-time-setup-on-a-login-node">One-time setup on a login node</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">Aire</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">Calder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#shared-setup-steps-both-systems">Shared setup steps (both systems)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#typical-workflow">Typical Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#calder-apertus-1-5-70b-known-working-notes">Calder + Apertus 1.5 70B Known-Working Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#portability-checklist">Portability Checklist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#operational-guidance">Operational Guidance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#security-and-cost-notes">Security and Cost Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../experiments/Running_Chat_Ensembles.html">Running Chat Ensembles and HPC Comparisons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../experiments/Runtime_Planning_and_Benchmarking.html">Runtime Planning and Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../requirements-local-llm.html">Requirements for Local LLMs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Hugging_Face.html">Hugging Face Model Usage Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../planning/ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../history/DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../publication/JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.html">gabm.abm package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.agent.html">gabm.abm.agent module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.attribute.html">gabm.abm.attribute module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.environment.html">gabm.abm.environment module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.group.html">gabm.abm.group module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.networks.html">gabm.abm.networks module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.survey.html">gabm.abm.survey module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.attributes.html">gabm.abm.attributes package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.democracy.html">gabm.abm.democracy package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.core.html">gabm.core package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.core.environment.html">gabm.core.environment module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.core.id.html">gabm.core.id module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.html">gabm.io package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.read_data.html">gabm.io.read_data module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.html">gabm.io.llm package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.apertus.html">gabm.io.llm.apertus module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.deepseek.html">gabm.io.llm.deepseek module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.genai.html">gabm.io.llm.genai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.llm_service.html">gabm.io.llm.llm_service module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.openai.html">gabm.io.llm.openai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.publicai.html">gabm.io.llm.publicai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.utils.html">gabm.io.llm.utils module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.utils.html">gabm.utils package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.utils.logging.html">gabm.utils.logging module</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Running On HPC Systems</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/documentation/guides/hpc/Running_On_HPC_Systems.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="running-on-hpc-systems">
+<h1>Running On HPC Systems<a class="headerlink" href="#running-on-hpc-systems" title="Link to this heading"></a></h1>
+<p>This page is the GABM HPC routing and reference index.</p>
+<section id="which-page-should-i-use">
+<h2>Which page should I use?<a class="headerlink" href="#which-page-should-i-use" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Run recipe (Aire):</strong>
+<a class="reference internal" href="#Aire_Quickstart.md"><span class="xref myst">Aire_Quickstart.md</span></a></p></li>
+<li><p><strong>Run recipe (Calder):</strong>
+<a class="reference internal" href="#Calder_Quickstart.md"><span class="xref myst">Calder_Quickstart.md</span></a></p></li>
+<li><p><strong>Shared launcher interface target:</strong>
+<a class="reference internal" href="#HPC_Launcher_Contract.md"><span class="xref myst">HPC_Launcher_Contract.md</span></a></p></li>
+</ul>
+<p>For detailed Leeds platform context and script inventory, continue below.
+All maintained launcher/helper scripts follow the shared interface described in
+<a class="reference internal" href="#HPC_Launcher_Contract.md"><span class="xref myst">HPC_Launcher_Contract.md</span></a>.</p>
+<p>Some LLM workloads need more compute than a typical laptop or desktop can provide. This guide outlines a general approach for running GABM-related model serving and experiments on High Performance Computing (HPC) systems.</p>
+<p>Whilst Graphics Processing Units (GPUs) are not necessarily needed to use smaller Large Language Models (LLMs) like Apertus 1.5 8B with around 8 billion parameters, they are effectively needed for the larger models like Apertus 1.5 70B with 70 billion parameters.</p>
+<p>HPC systems typically have a scheduler that manages jobs submitted by multiple users. The examples here currently use:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://slurm.schedmd.com/">Slurm</a> for job scheduling</p></li>
+<li><p><a class="reference external" href="https://apptainer.org/">Apptainer</a> for container runtime</p></li>
+<li><p><a class="reference external" href="https://vllm.ai/">vLLM</a> as the LLM serving inference engine</p></li>
+</ul>
+</section>
+<section id="recommended-script-location">
+<h2>Recommended Script Location<a class="headerlink" href="#recommended-script-location" title="Link to this heading"></a></h2>
+<p>Keep HPC scripts under:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/</span></code></p></li>
+</ul>
+</section>
+<section id="university-of-leeds-hpc-systems">
+<h2>University of Leeds HPC Systems<a class="headerlink" href="#university-of-leeds-hpc-systems" title="Link to this heading"></a></h2>
+<section id="aire">
+<h3>Aire<a class="headerlink" href="#aire" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://arcdocs.leeds.ac.uk/aire/">Aire documentation</a></p>
+<p>Aire has 28 GPU nodes each with 3 <a class="reference external" href="https://www.nvidia.com/en-gb/data-center/l40s/">NVIDIA L40S GPU</a>s for use with 8 CPU cores each and a share of around 1.2 TB of Memory (https://arcdocs.leeds.ac.uk/aire/system/compute_node_types.html#gpu-node).</p>
+<p><a class="reference external" href="https://www.nvidia.com/en-us/drivers/details/231403/">Data Center Driver for Linux aarch64 560.35.03 | Linux aarch64</a> is available for <a class="reference external" href="https://developer.nvidia.com/cuda-toolkit-archive">CUDA Toolkit</a> 12.6. <a class="reference external" href="https://docs.nvidia.com/cuda/archive/12.6.2/">CUDA Toolkit 12.6.2</a> is available via the module system.</p>
+<p>On Aire, NVMe flash storage is only available for running jobs as <code class="docutils literal notranslate"><span class="pre">$TMP_SHARED</span></code> or (<code class="docutils literal notranslate"><span class="pre">/mnt/flash/tmp/job.&lt;JOB-ID&gt;</span></code>). <code class="docutils literal notranslate"><span class="pre">/mnt/scratch/$USER</span></code> is to be used for persistent assets and outputs.</p>
+<p>Performance may be better if model and container assets are staged to flash at the start, and outputs copied back to <code class="docutils literal notranslate"><span class="pre">/mnt/scratch/$USER</span></code> before job completion.
+If writable shared flash is unavailable on a node, the Aire flash wrapper can fall back to a writable local path (for example in <code class="docutils literal notranslate"><span class="pre">/tmp</span></code>).</p>
+</section>
+<section id="calder">
+<h3>Calder<a class="headerlink" href="#calder" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://arcdocs.leeds.ac.uk/calder">Calder documentation</a></p>
+<p>Calder has 7 GPU nodes each with 8 <a class="reference external" href="https://www.nvidia.com/en-gb/data-center/h200/">NVIDIA H200 NVL GPU</a>s for use with 16 CPU cores each and a share of 1.5 TB of Memory (https://arcdocs.leeds.ac.uk/calder/system/node_types.html#gpu-node).</p>
+<p><a class="reference external" href="https://www.nvidia.com/en-us/drivers/details/283243">Data Center Driver for Linux aarch64 595.112.07 | Linux aarch64 RHEL 9</a> is available for <a class="reference external" href="https://developer.nvidia.com/cuda-toolkit-archive">CUDA Toolkit</a> 13.2. <a class="reference external" href="https://docs.nvidia.com/cuda/archive/13.3.0/">CUDA Toolkit 13.3.0</a> is available via the module system.</p>
+<p>Calder data can be stored more persistently on NVMe storage under <code class="docutils literal notranslate"><span class="pre">/flash-calder</span></code>.</p>
+</section>
+</section>
+<section id="example-scripts-for-running-on-leeds-hpc">
+<h2>Example scripts for running on Leeds HPC<a class="headerlink" href="#example-scripts-for-running-on-leeds-hpc" title="Link to this heading"></a></h2>
+<section id="aire-examples">
+<h3>Aire Examples<a class="headerlink" href="#aire-examples" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/chat/run_chat_concurrency.sh</span></code> (preferred direct entrypoint)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/run_concurrency_flash.sh</span></code> (preferred for heavier runs using <code class="docutils literal notranslate"><span class="pre">/flash</span></code> staging)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/run_concurrency.sh</span></code> (compatibility wrapper)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/chat_opinion/run_chat_opinion_concurrency.sh</span></code></p></li>
+</ul>
+</section>
+<section id="calder-examples">
+<h3>Calder Examples<a class="headerlink" href="#calder-examples" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/run_concurrency.sh</span></code> (preferred generic entrypoint)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/run.sh</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/run_server.sh</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/run_client.sh</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/chat/run_chat_concurrency.sh</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/chat_opinion/run_chat_opinion_concurrency.sh</span></code></p></li>
+</ul>
+</section>
+<section id="script-selection-guide">
+<h3>Script selection guide<a class="headerlink" href="#script-selection-guide" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>System</p></th>
+<th class="head"><p>Script</p></th>
+<th class="head"><p>Use when</p></th>
+<th class="head"><p>Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Aire</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/chat/run_chat_concurrency.sh</span></code></p></td>
+<td><p>You want the recommended direct Aire entrypoint for concurrent simulation runs</p></td>
+<td><p>Base launcher (recommended direct submission path)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Aire</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/run_concurrency.sh</span></code></p></td>
+<td><p>You need backward-compatible wrapper behavior for existing job tooling</p></td>
+<td><p>Compatibility wrapper (delegates to <code class="docutils literal notranslate"><span class="pre">chat/run_chat_concurrency.sh</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Aire</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/run_concurrency_flash.sh</span></code></p></td>
+<td><p>You want to stage model + SIF to node-local flash for heavier runs</p></td>
+<td><p>Primary entrypoint (flash-staging wrapper)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Aire</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/chat_opinion/run_chat_opinion_concurrency.sh</span></code></p></td>
+<td><p>You want chat_opinion mode using the same concurrency framework</p></td>
+<td><p>Mode wrapper around chat concurrency launcher</p></td>
+</tr>
+<tr class="row-even"><td><p>Calder</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/run_concurrency.sh</span></code></p></td>
+<td><p>You want the standard Calder entrypoint for concurrent simulation runs</p></td>
+<td><p>Primary entrypoint (delegates to <code class="docutils literal notranslate"><span class="pre">chat/run_chat_concurrency.sh</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Calder</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/chat/run_chat_concurrency.sh</span></code></p></td>
+<td><p>You want direct control of chat concurrency launcher options</p></td>
+<td><p>Base launcher used by wrappers</p></td>
+</tr>
+<tr class="row-even"><td><p>Calder</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/chat_opinion/run_chat_opinion_concurrency.sh</span></code></p></td>
+<td><p>You want chat_opinion mode using the same concurrency framework</p></td>
+<td><p>Mode wrapper around chat concurrency launcher</p></td>
+</tr>
+<tr class="row-odd"><td><p>Calder</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/run.sh</span></code></p></td>
+<td><p>You want one script that starts serving and runs a selected simulation mode</p></td>
+<td><p>Combined server + simulation launcher</p></td>
+</tr>
+<tr class="row-even"><td><p>Calder</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/run_server.sh</span></code></p></td>
+<td><p>You want to start only the vLLM server job</p></td>
+<td><p>Server-only launcher</p></td>
+</tr>
+<tr class="row-odd"><td><p>Calder</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/run_client.sh</span></code></p></td>
+<td><p>You already have a running server and want to send reproducibility/client requests</p></td>
+<td><p>Client-only launcher</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="launcher-reliability-notes">
+<h3>Launcher reliability notes<a class="headerlink" href="#launcher-reliability-notes" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Wrapper launchers include Slurm GPU defaults and explicit fail-fast checks
+for missing GPU allocation; base launchers include GPU-focused Slurm defaults.</p></li>
+<li><p>Aire chat launchers continue when <code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> is unavailable by skipping GPU
+telemetry/memory polling (with a warning in launcher logs).</p></li>
+<li><p>Aire launchers resolve <code class="docutils literal notranslate"><span class="pre">variables.sh</span></code> via <code class="docutils literal notranslate"><span class="pre">SLURM_SUBMIT_DIR</span></code> fallback when
+Slurm executes a spool copy path.</p></li>
+</ul>
+</section>
+</section>
+<section id="per-hpc-vllm-variables-file">
+<h2>Per-HPC vLLM variables file<a class="headerlink" href="#per-hpc-vllm-variables-file" title="Link to this heading"></a></h2>
+<p>Each HPC directory keeps its own variables file so scripts can use the same
+variable names regardless of system:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/variables.sh</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/variables.sh</span></code></p></li>
+</ul>
+<p>Each file defines:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">VLLM_VERSION</span></code> (for example <code class="docutils literal notranslate"><span class="pre">0.11.0</span></code> or <code class="docutils literal notranslate"><span class="pre">0.33.0</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VLLM_SIF</span></code> (derived as <code class="docutils literal notranslate"><span class="pre">vllm-openai_v${VLLM_VERSION}.sif</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DEFAULT_WORKING_DIR</span></code> (HPC-local default working directory)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DEFAULT_CONDA_ENV</span></code> (default conda environment name for launchers)</p></li>
+</ul>
+<p>If you add support for another HPC system, create
+<code class="docutils literal notranslate"><span class="pre">scripts/hpc/&lt;new-hpc&gt;/variables.sh</span></code> with the same two variables and source it
+from that HPC’s launcher scripts.</p>
+</section>
+<section id="one-time-setup-on-a-login-node">
+<h2>One-time setup on a login node<a class="headerlink" href="#one-time-setup-on-a-login-node" title="Link to this heading"></a></h2>
+<section id="id1">
+<h3>Aire<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/hpc/aire/variables.sh
+<span class="nv">HPC</span><span class="o">=</span><span class="s2">&quot;aire&quot;</span>
+<span class="nv">DIR_S</span><span class="o">=</span><span class="s2">&quot;/mnt/scratch/</span><span class="nv">$USER</span><span class="s2">&quot;</span>
+<span class="nv">HF_HUB</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$DIR_S</span><span class="s2">/gabm/huggingface/hub&quot;</span>
+
+<span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DIR_S</span><span class="s2">&quot;</span>
+module<span class="w"> </span>load<span class="w"> </span>apptainer
+module<span class="w"> </span>load<span class="w"> </span>miniforge
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h3>Calder<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/hpc/calder/variables.sh
+<span class="nv">HPC</span><span class="o">=</span><span class="s2">&quot;calder&quot;</span>
+<span class="nv">DIR_S</span><span class="o">=</span><span class="s2">&quot;/scratch-calder/users/</span><span class="nv">$USER</span><span class="s2">&quot;</span>
+<span class="nv">DIR_F</span><span class="o">=</span><span class="s2">&quot;/flash-calder/users/</span><span class="nv">$USER</span><span class="s2">&quot;</span>
+<span class="nv">HF_HUB</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$DIR_F</span><span class="s2">/gabm/huggingface/hub&quot;</span>
+
+<span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DIR_F</span><span class="s2">&quot;</span>
+module<span class="w"> </span>load<span class="w"> </span>calder/hopper
+module<span class="w"> </span>load<span class="w"> </span>miniforge3
+
+<span class="c1"># Optional prebuilt Apertus image</span>
+apptainer<span class="w"> </span>pull<span class="w"> </span>apertus15.sif<span class="w"> </span>docker://ghcr.io/swiss-ai/vllm_apertus_1.5_release:latest-amd64
+</pre></div>
+</div>
+</section>
+<section id="shared-setup-steps-both-systems">
+<h3>Shared setup steps (both systems)<a class="headerlink" href="#shared-setup-steps-both-systems" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pull vLLM OpenAI image</span>
+apptainer<span class="w"> </span>pull<span class="w"> </span><span class="s2">&quot;vllm-openai_v</span><span class="si">${</span><span class="nv">VLLM_VERSION</span><span class="si">}</span><span class="s2">.sif&quot;</span><span class="w"> </span><span class="s2">&quot;docker://vllm/vllm-openai:v</span><span class="si">${</span><span class="nv">VLLM_VERSION</span><span class="si">}</span><span class="s2">&quot;</span>
+
+<span class="c1"># Prepare model cache directory</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HF_HUB</span><span class="s2">&quot;</span>
+
+<span class="c1"># Install Hugging Face CLI (one-time per user environment)</span>
+curl<span class="w"> </span>-LsSf<span class="w"> </span>https://hf.co/cli/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
+
+<span class="c1"># Download model snapshots</span>
+hf<span class="w"> </span>download<span class="w"> </span>swiss-ai/Apertus-8B-2509<span class="w"> </span>--local-dir<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HF_HUB</span><span class="s2">/Apertus-8B-2509&quot;</span>
+hf<span class="w"> </span>download<span class="w"> </span>swiss-ai/Apertus-70B-2509<span class="w"> </span>--local-dir<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HF_HUB</span><span class="s2">/Apertus-70B-2509&quot;</span>
+hf<span class="w"> </span>download<span class="w"> </span>swiss-ai/Apertus-v1.5-8B<span class="w"> </span>--local-dir<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HF_HUB</span><span class="s2">/Apertus-v1.5-8B&quot;</span>
+hf<span class="w"> </span>download<span class="w"> </span>swiss-ai/Apertus-v1.5-70B<span class="w"> </span>--local-dir<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HF_HUB</span><span class="s2">/Apertus-v1.5-70B&quot;</span>
+hf<span class="w"> </span>download<span class="w"> </span>Qwen/Qwen3-14B<span class="w"> </span>--local-dir<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HF_HUB</span><span class="s2">/Qwen3-14B&quot;</span>
+
+<span class="c1"># Clone and prepare environment</span>
+<span class="c1"># Replace with your fork URL if needed.</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/compolis/GABM.git
+<span class="nb">cd</span><span class="w"> </span>GABM
+conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span><span class="s2">&quot;gabm-</span><span class="nv">$HPC</span><span class="s2">&quot;</span><span class="w"> </span>-y<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
+conda<span class="w"> </span>activate<span class="w"> </span><span class="s2">&quot;gabm-</span><span class="nv">$HPC</span><span class="s2">&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip<span class="w"> </span>setuptools<span class="w"> </span>wheel
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</pre></div>
+</div>
+</section>
+</section>
+<section id="typical-workflow">
+<h2>Typical Workflow<a class="headerlink" href="#typical-workflow" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Prepare environment and model assets</p></li>
+</ol>
+<ul class="simple">
+<li><p>Confirm access to GPUs and scheduler partition/queue.</p></li>
+<li><p>Confirm model files are available on shared or node-local storage.</p></li>
+<li><p>Confirm container image availability and path.</p></li>
+</ul>
+<ol class="arabic simple" start="2">
+<li><p>Submit model-serving job</p></li>
+</ol>
+<ul class="simple">
+<li><p>Use a Slurm script in <code class="docutils literal notranslate"><span class="pre">scripts/hpc/</span></code> as the starting template.</p></li>
+<li><p>Tune resources: GPUs, CPUs, memory, walltime.</p></li>
+<li><p>Set model-serving options such as tensor parallel size and max context length.</p></li>
+</ul>
+<ol class="arabic simple" start="3">
+<li><p>Validate service health</p></li>
+</ol>
+<ul class="simple">
+<li><p>Check scheduler output/error logs.</p></li>
+<li><p>Verify GPU utilization and memory.</p></li>
+<li><p>Confirm endpoint reachability from your experiment environment.</p></li>
+</ul>
+<ol class="arabic simple" start="4">
+<li><p>Run GABM experiments</p></li>
+</ol>
+<ul class="simple">
+<li><p>Run small pilot sweeps first.</p></li>
+<li><p>Capture run metadata and output artifacts for reproducibility.</p></li>
+<li><p>Compare hosted vs local/HPC behavior using ensemble comparison tools.</p></li>
+</ul>
+</section>
+<section id="calder-apertus-1-5-70b-known-working-notes">
+<h2>Calder + Apertus 1.5 70B Known-Working Notes<a class="headerlink" href="#calder-apertus-1-5-70b-known-working-notes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Requirements: 4 H200 GPUs, 64 CPU cores</p></li>
+</ul>
+<p>Serving settings from successful runs:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tensor_parallel_size=4</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gpu_memory_utilization=0.8</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_model_len=262144</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fuse_allreduce_rms=false</span></code></p></li>
+</ul>
+<p>Observed operational characteristics:</p>
+<ul class="simple">
+<li><p>Startup time around 148 seconds (environment-dependent)</p></li>
+<li><p>Reported KV cache around 983,456 tokens</p></li>
+<li><p>Reported max concurrency at full context around 3.75 requests</p></li>
+</ul>
+</section>
+<section id="portability-checklist">
+<h2>Portability Checklist<a class="headerlink" href="#portability-checklist" title="Link to this heading"></a></h2>
+<p>When moving between HPC systems, review these items:</p>
+<ul class="simple">
+<li><p>The NVIDIA driver version and available GPU types and counts on nodes</p></li>
+<li><p>Module names and versions (CUDA, NCCL)</p></li>
+<li><p>Container runtime options (<code class="docutils literal notranslate"><span class="pre">apptainer</span></code> flags)</p></li>
+<li><p>Filesystem paths for models and logs</p></li>
+<li><p>Scheduler directives (<code class="docutils literal notranslate"><span class="pre">#SBATCH</span></code> lines)</p></li>
+<li><p>Network and firewall constraints for service ports</p></li>
+<li><p>Stage-in/stage-out conventions for node-local storage</p></li>
+<li><p>Whether high-performance local storage is available</p></li>
+</ul>
+</section>
+<section id="operational-guidance">
+<h2>Operational Guidance<a class="headerlink" href="#operational-guidance" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Start with conservative resource settings, then scale.</p></li>
+<li><p>Monitor memory and GPU utilisation.</p></li>
+<li><p>Record exact model, runtime, and scheduler settings with experiment outputs.</p></li>
+</ul>
+</section>
+<section id="security-and-cost-notes">
+<h2>Security and Cost Notes<a class="headerlink" href="#security-and-cost-notes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Treat API keys and credentials as secrets; do not hardcode them in scripts.</p></li>
+<li><p>For large ensemble runs, local/HPC inference is expected to be more cost-effective than using LLM Service APIs.</p></li>
+<li><p>For runtime estimation and benchmark logging that compare local, hosted, HPC, and cloud options, see <a class="reference internal" href="../experiments/Runtime_Planning_and_Benchmarking.html"><span class="std std-doc">../experiments/Runtime_Planning_and_Benchmarking.md</span></a>.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../../release/RELEASE_PREP.html" class="btn btn-neutral float-left" title="Release Preparation (0.6 track)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Local_LLM_Setup_Guide.html" class="btn btn-neutral float-right" title="Local LLM Setup Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -49,31 +49,39 @@
 <li class="toctree-l1"><a class="reference internal" href="CONTRIBUTORS.html">Contributors</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">User Guide</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#getting-started">Getting Started</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#initial-set-up">Initial set up</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#using-conda">Using Conda</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#using-python-3-12">Using Python &gt;=3.12</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#optional-local-llm-support">Optional: Local LLM Support</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#using-python-venv-pip">Using Python (venv + pip)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#optional-llm-server-setup">Optional: LLM Server Setup</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#set-up-api-keys">Set Up API Keys</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#using-local-apertus-llm-models">Using Local Apertus LLM Models</a></li>
-</ul>
-</li>
+<li class="toctree-l3"><a class="reference internal" href="#set-up-api-keys">Set Up API Keys</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#run-the-main-program">Run the Main Program</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#running-gabm-example-and-survey-modes">Running GABM: Example and Survey Modes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#running-gabm-example-and-llm-chat-modes">Running GABM: Example and LLM Chat Modes</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#run-from-the-command-line">Run from the command line</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#run-using-the-makefile">Run using the Makefile</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#running-the-chat-example-and-interpreting-results">Running the Chat Example and Interpreting Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#running-the-chat-opinion-example">Running the Chat + Opinion Example</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#advanced-guides">Advanced Guides</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#person-age-and-date-of-birth-modes">Person Age and Date of Birth Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#temporal-precision-and-uncertainty">Temporal Precision and Uncertainty</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#agent-groups-and-opinions">Agent Groups and Opinions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#communication-rounds">Communication Rounds</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#output-and-visualization">Output and Visualization</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#customization">Customization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#trait-state-modeling">Trait State Modeling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#reflection-updates">Reflection updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reproducible-trait-snapshots">Reproducible trait snapshots</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#managing-logs-and-caches">Managing Logs and Caches</a></li>
@@ -84,15 +92,23 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="DEV_GUIDE.html">Developer Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/README.html">Documentation Directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/handovers/HANDOVER_2026-11-10.html">Handover Note (2026-11-10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/reproducibility/REPRODUCIBILITY_QWEN3_14B.html">Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/release/RELEASE_PREP.html">Release Preparation (0.6 track)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/hpc/Running_On_HPC_Systems.html">Running On HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/experiments/Running_Chat_Ensembles.html">Running Chat Ensembles and HPC Comparisons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/experiments/Runtime_Planning_and_Benchmarking.html">Runtime Planning and Benchmarking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="requirements-dev.html">Requirements (Developer)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="requirements.html">Requirements</a></li>
 <li class="toctree-l1"><a class="reference internal" href="requirements-local-llm.html">Requirements for Local LLMs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API_KEYS.html">API Key Setup</a></li>
-<li class="toctree-l1"><a class="reference internal" href="HUGGING_FACE.html">Hugging Face Model Usage Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/Hugging_Face.html">Hugging Face Model Usage Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/planning/ROADMAP.html">Roadmap</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CHANGE_LOG.html">Change Log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="DEVELOPMENT_HISTORY.html">Development History</a></li>
-<li class="toctree-l1"><a class="reference internal" href="JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/history/DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/publication/JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SECURITY.html">Security and Code of Conduct Reporting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CONTACT.html">Contact</a></li>
 </ul>
@@ -103,6 +119,7 @@
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.attribute.html">gabm.abm.attribute module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.environment.html">gabm.abm.environment module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.group.html">gabm.abm.group module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.networks.html">gabm.abm.networks module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.survey.html">gabm.abm.survey module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.attributes.html">gabm.abm.attributes package</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.democracy.html">gabm.abm.democracy package</a></li>
@@ -152,19 +169,15 @@
 <section id="table-of-contents">
 <h2>Table of Contents<a class="headerlink" href="#table-of-contents" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="#overview"><span class="xref myst">Overview</span></a></p></li>
 <li><p><a class="reference internal" href="#getting-started"><span class="xref myst">Getting Started</span></a></p></li>
 <li><p><a class="reference internal" href="#run-the-main-program"><span class="xref myst">Run the Main Program</span></a></p></li>
+<li><p><a class="reference internal" href="#advanced-guides"><span class="xref myst">Advanced Guides</span></a></p></li>
+<li><p><a class="reference internal" href="#trait-state-modeling"><span class="xref myst">Trait State Modeling</span></a></p></li>
 <li><p><a class="reference internal" href="#managing-logs-and-caches"><span class="xref myst">Managing Logs and Caches</span></a></p></li>
 <li><p><a class="reference internal" href="#using-llm-modules"><span class="xref myst">Using LLM Modules</span></a></p></li>
 <li><p><a class="reference internal" href="#troubleshooting"><span class="xref myst">Troubleshooting</span></a></p></li>
 <li><p><a class="reference internal" href="#additional-resources"><span class="xref myst">Additional Resources</span></a></p></li>
 </ul>
-</section>
-<section id="overview">
-<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
-<p>This guide helps users get started with GABM, find documentation, and get support. Documentation will be updated as more features and configuration options are added.</p>
-<p>In the rest of the document “you” means you as a GABM user.</p>
 </section>
 <section id="getting-started">
 <h2>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading"></a></h2>
@@ -177,13 +190,14 @@
 </section>
 <section id="initial-set-up">
 <h3>Initial set up<a class="headerlink" href="#initial-set-up" title="Link to this heading"></a></h3>
+<p>There are two main ways: Using Conda, and using Python (venv + pip):</p>
 <section id="using-conda">
 <h4>Using Conda<a class="headerlink" href="#using-conda" title="Link to this heading"></a></h4>
-<p>If you use <a class="reference external" href="https://conda.org/">Conda</a> which is distributed with <a class="reference external" href="https://www.anaconda.com/">Anaconda</a>, <a class="reference external" href="https://docs.conda.io/en/latest/miniconda.html">Miniconda</a>, or <a class="reference external" href="https://github.com/conda-forge/miniforge">Miniforge</a>, you can set up GABM in a new environment as follows:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>gabm
+<p><a class="reference external" href="https://conda.org/">Conda</a> is distributed with <a class="reference external" href="https://www.anaconda.com/">Anaconda</a>, <a class="reference external" href="https://docs.conda.io/en/latest/miniconda.html">Miniconda</a>, or <a class="reference external" href="https://github.com/conda-forge/miniforge">Miniforge</a>. Once Conda is installed, you can set up GABM in a new environment called gabm as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>gabm<span class="w"> </span>-y
 conda<span class="w"> </span>activate<span class="w"> </span>gabm
-conda<span class="w"> </span>install<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
-pip<span class="w"> </span>install<span class="w"> </span><span class="nv">gabm</span><span class="o">==</span><span class="m">0</span>.2.18
+conda<span class="w"> </span>install<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12<span class="w"> </span>-y
+pip<span class="w"> </span>install<span class="w"> </span><span class="nv">gabm</span><span class="o">==</span><span class="m">0</span>.6.2
 </pre></div>
 </div>
 <p>You can then check all installed dependencies and create your own requirements file with:</p>
@@ -191,68 +205,91 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="nv">gabm<
 </pre></div>
 </div>
 </section>
-<section id="using-python-3-12">
-<h4>Using Python &gt;=3.12<a class="headerlink" href="#using-python-3-12" title="Link to this heading"></a></h4>
-<p>Install from <a class="reference external" href="https://pypi.org/">PyPI</a> using <a class="reference external" href="https://pypi.org/project/pip/">Pip</a> as follows:</p>
+<section id="using-python-venv-pip">
+<h4>Using Python (venv + pip)<a class="headerlink" href="#using-python-venv-pip" title="Link to this heading"></a></h4>
+<p>As an alternative to using Conda, you can create a new Python environment called gabm-venv and install gabm from <a class="reference external" href="https://pypi.org/">PyPI</a> using <a class="reference external" href="https://pypi.org/project/pip/">Pip</a> as follows:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>gabm-venv
 <span class="nb">source</span><span class="w"> </span>gabm-venv/bin/activate<span class="w">  </span><span class="c1"># On Windows: gabm-venv\\Scripts\\activate</span>
 pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
-pip<span class="w"> </span>install<span class="w"> </span><span class="nv">gabm</span><span class="o">==</span><span class="m">0</span>.2.18
+pip<span class="w"> </span>install<span class="w"> </span><span class="nv">gabm</span><span class="o">==</span><span class="m">0</span>.6.2
 </pre></div>
 </div>
-<p>You can then check installed dependencies with:</p>
+<p>Once installed you can check installed dependencies and create a requirements file:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>requirements.txt
 </pre></div>
 </div>
 </section>
-<section id="optional-local-llm-support">
-<h4>Optional: Local LLM Support<a class="headerlink" href="#optional-local-llm-support" title="Link to this heading"></a></h4>
-<p>By default, GABM installs only the dependencies needed for hosted LLM providers (OpenAI, Google, DeepSeek, etc.).
-If you want to run LLMs locally (e.g., downloaded from Hugging Face), you need additional dependencies:</p>
+<section id="optional-llm-server-setup">
+<h4>Optional: LLM Server Setup<a class="headerlink" href="#optional-llm-server-setup" title="Link to this heading"></a></h4>
+<p>To run simulations locally, start an OpenAI-compatible local LLM
+server. To set one up, see
+<a class="reference internal" href="documentation/guides/Local_LLM_Setup_Guide.html"><span class="std std-doc">Local_LLM_Setup_Guide.md</span></a>.</p>
+<p>Recommended default by environment:</p>
 <ul class="simple">
-<li><p>torch</p></li>
-<li><p>transformers</p></li>
+<li><p><strong>Local laptop/workstation (single user):</strong> <strong>Ollama</strong>
+(<a class="reference external" href="https://github.com/ollama/ollama">https://github.com/ollama/ollama</a>)</p></li>
+<li><p><strong>HPC/shared GPU (multi-user throughput):</strong> <strong>vLLM</strong>
+(<a class="reference external" href="https://github.com/vllm-project/vllm">https://github.com/vllm-project/vllm</a>)</p></li>
 </ul>
-<p>These are listed in requirements-local-llm.txt in the project root.</p>
-<p>To install with local LLM support, use:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>gabm<span class="o">[</span>llm-local<span class="o">]</span>
-</pre></div>
-</div>
-<p>Or, manually install from requirements-local-llm.txt:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-local-llm.txt
-</pre></div>
-</div>
-<p>This keeps the core installation lightweight for users who only use hosted LLMs.</p>
+<p>Local: –provider local –model qwen3:8b –base-url http://localhost:11434/v1
+HPC: –provider local –base-url http://localhost:8000/v1 (or the endpoint your launcher exposes)</p>
+<p>For runtime planning, benchmarking, and guidance on when to use local vs HPC/cloud execution, see <a class="reference internal" href="documentation/guides/experiments/Runtime_Planning_and_Benchmarking.html"><span class="std std-doc">documentation/guides/experiments/Runtime_Planning_and_Benchmarking.md</span></a>. For Hugging Face model download/authentication workflows, see <a class="reference internal" href="documentation/guides/Hugging_Face.html"><span class="std std-doc">documentation/guides/Hugging_Face.md</span></a>.
+For Aire/Calder operational run paths, see:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="documentation/guides/hpc/Running_On_HPC_Systems.html"><span class="std std-doc">documentation/guides/hpc/Running_On_HPC_Systems.md</span></a></p></li>
+<li><p><a class="reference internal" href="#documentation/guides/hpc/Aire_Quickstart.md"><span class="xref myst">documentation/guides/hpc/Aire_Quickstart.md</span></a></p></li>
+<li><p><a class="reference internal" href="#documentation/guides/hpc/Calder_Quickstart.md"><span class="xref myst">documentation/guides/hpc/Calder_Quickstart.md</span></a></p></li>
+<li><p><a class="reference internal" href="#documentation/guides/hpc/HPC_Launcher_Contract.md"><span class="xref myst">documentation/guides/hpc/HPC_Launcher_Contract.md</span></a></p></li>
+</ul>
 </section>
 </section>
 <section id="set-up-api-keys">
 <h3>Set Up API Keys<a class="headerlink" href="#set-up-api-keys" title="Link to this heading"></a></h3>
 <p>Create <code class="docutils literal notranslate"><span class="pre">data/api_key.csv</span></code> with your API keys. For all supported LLM providers (including PublicAI/Apertus), see <a class="reference internal" href="API_KEYS.html"><span class="std std-doc">API_KEYS.md</span></a> for up-to-date details and instructions.</p>
-<section id="using-local-apertus-llm-models">
-<h4>Using Local Apertus LLM Models<a class="headerlink" href="#using-local-apertus-llm-models" title="Link to this heading"></a></h4>
-<p>For instructions on downloading, authenticating, and using local Apertus LLM models (and other Hugging Face models), see <a class="reference internal" href="HUGGING_FACE.html"><span class="std std-doc">HUGGING_FACE.md</span></a>.</p>
-</section>
 </section>
 </section>
 <section id="run-the-main-program">
 <h2>Run the Main Program<a class="headerlink" href="#run-the-main-program" title="Link to this heading"></a></h2>
-<section id="running-gabm-example-and-survey-modes">
-<h3>Running GABM: Example and Survey Modes<a class="headerlink" href="#running-gabm-example-and-survey-modes" title="Link to this heading"></a></h3>
-<p>You can run GABM in different modes using a command-line argument. The default mode is the original Agent-Based Model (ABM) simulation (“example” mode). A new “survey” mode is also available, which will run a survey to change agent opinions (see below).</p>
+<section id="running-gabm-example-and-llm-chat-modes">
+<h3>Running GABM: Example and LLM Chat Modes<a class="headerlink" href="#running-gabm-example-and-llm-chat-modes" title="Link to this heading"></a></h3>
+<p>You can run GABM in different modes using a command-line argument. The default mode is <code class="docutils literal notranslate"><span class="pre">auto</span></code>, which runs <code class="docutils literal notranslate"><span class="pre">chat_opinion</span></code> when LLM credentials or <code class="docutils literal notranslate"><span class="pre">OPENAI_BASE_URL</span></code> are configured and otherwise falls back to the original Agent-Based Model (ABM) simulation (<code class="docutils literal notranslate"><span class="pre">example</span></code> mode). The <code class="docutils literal notranslate"><span class="pre">survey</span></code> mode name is retained as a deprecated alias for <code class="docutils literal notranslate"><span class="pre">chat_opinion</span></code>.</p>
 <section id="run-from-the-command-line">
 <h4>Run from the command line<a class="headerlink" href="#run-from-the-command-line" title="Link to this heading"></a></h4>
 <ul>
-<li><p>To run the example simulation (default):</p>
+<li><p>To run in auto mode (default):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>gabm
 <span class="c1"># or explicitly</span>
-python3<span class="w"> </span>-m<span class="w"> </span>gabm<span class="w"> </span>--mode<span class="w"> </span>example
+python3<span class="w"> </span>-m<span class="w"> </span>gabm<span class="w"> </span>--mode<span class="w"> </span>auto
+</pre></div>
+</div>
+<p>If you see a <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> mentioning
+<code class="docutils literal notranslate"><span class="pre">names_england_wales_ons_male.csv</span></code> or
+<code class="docutils literal notranslate"><span class="pre">names_england_wales_ons_female.csv</span></code>, reinstall/upgrade <code class="docutils literal notranslate"><span class="pre">gabm</span></code>
+so package data is included, or pass explicit file paths:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>gabm<span class="w"> </span>--mode<span class="w"> </span>example<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ons-male-file<span class="w"> </span>/path/to/names_england_wales_ons_male.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ons-female-file<span class="w"> </span>/path/to/names_england_wales_ons_female.csv
 </pre></div>
 </div>
 </li>
-<li><p>To run the survey example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>gabm<span class="w"> </span>--mode<span class="w"> </span>survey
+<li><p>To force the classic example simulation:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>gabm<span class="w"> </span>--mode<span class="w"> </span>example
 </pre></div>
 </div>
+</li>
+<li><p>To force the simple chat example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>gabm<span class="w"> </span>--mode<span class="w"> </span>chat
+</pre></div>
+</div>
+</li>
+<li><p>To run the chat_opinion example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>gabm<span class="w"> </span>--mode<span class="w"> </span>chat_opinion
+</pre></div>
+</div>
+<p>This main-entry <code class="docutils literal notranslate"><span class="pre">chat_opinion</span></code> mode is intended as a quick default run.
+For configurable chat_opinion runs (for example custom <code class="docutils literal notranslate"><span class="pre">ROUNDS</span></code>,
+conversation mode, or pairing strategy), use
+<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-example-chat-opinion</span></code> as shown below.</p>
 </li>
 </ul>
 </section>
@@ -260,21 +297,194 @@ python3<span class="w"> </span>-m<span class="w"> </span>gabm<span class="w"> </
 <h4>Run using the Makefile<a class="headerlink" href="#run-using-the-makefile" title="Link to this heading"></a></h4>
 <p>The Makefile provides a <code class="docutils literal notranslate"><span class="pre">run-local</span></code> target for convenience. You can pass arguments to the program using the <code class="docutils literal notranslate"><span class="pre">ARGS</span></code> variable:</p>
 <ul>
-<li><p>To run the example simulation (default):</p>
+<li><p>To run in auto mode (default):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-local
 <span class="c1"># or explicitly</span>
-make<span class="w"> </span>run-local<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">&quot;--mode example&quot;</span>
+make<span class="w"> </span>run-local<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">&quot;--mode auto&quot;</span>
 </pre></div>
 </div>
 </li>
-<li><p>To run the survey example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-local<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">&quot;--mode survey&quot;</span>
+<li><p>To force the classic example simulation:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-local<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">&quot;--mode example&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>To force the simple chat example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-local<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">&quot;--mode chat&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>To run the chat_opinion example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-local<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">&quot;--mode chat_opinion&quot;</span>
+<span class="c1"># deprecated alias:</span>
+make<span class="w"> </span>run-local<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">&quot;--mode survey&quot;</span>
 </pre></div>
 </div>
 </li>
 </ul>
-<p>When you run GABM (e.g., with <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">gabm</span></code>), the default behavior is to execute an Agent-Based Model (ABM) simulation. Here’s what happens:</p>
+<p>To run the dedicated chat example simulation with ONS-backed names:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat
+</pre></div>
+</div>
 </section>
+</section>
+<section id="running-the-chat-example-and-interpreting-results">
+<h3>Running the Chat Example and Interpreting Results<a class="headerlink" href="#running-the-chat-example-and-interpreting-results" title="Link to this heading"></a></h3>
+<p>The chat example creates a small set of people and has them exchange LLM-generated messages in rounds. It is useful for testing:</p>
+<ul class="simple">
+<li><p>LLM provider wiring and model selection</p></li>
+<li><p>reproducibility behavior (same seed, with and without cache replay)</p></li>
+<li><p>output artifact generation for comparison across runs</p></li>
+</ul>
+<p>Run with defaults:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat
+</pre></div>
+</div>
+<p>Run with an explicit seed, provider, model, and run ID:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat<span class="w"> </span><span class="nv">SEED</span><span class="o">=</span><span class="m">42</span><span class="w"> </span><span class="nv">LLM_SERVICE</span><span class="o">=</span>openai<span class="w"> </span><span class="nv">LLM_MODEL</span><span class="o">=</span>gpt-4o-mini<span class="w"> </span><span class="nv">RUN_ID</span><span class="o">=</span>seed42_openai_a
+</pre></div>
+</div>
+<p>Use an OpenAI request seed (best-effort deterministic sampling):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat<span class="w"> </span><span class="nv">SEED</span><span class="o">=</span><span class="m">42</span><span class="w"> </span><span class="nv">LLM_SEED</span><span class="o">=</span><span class="m">42</span><span class="w"> </span><span class="nv">RUN_ID</span><span class="o">=</span>seed42_openai_seeded_a
+</pre></div>
+</div>
+<p>Force live prompting (disable cache replay):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat<span class="w"> </span><span class="nv">SEED</span><span class="o">=</span><span class="m">42</span><span class="w"> </span><span class="nv">NO_CACHE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">RUN_ID</span><span class="o">=</span>seed42_live_a
+</pre></div>
+</div>
+<p>Each run writes outputs to:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data/output/examples/chat/&lt;run-directory&gt;/conversation_transcript.txt</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data/output/examples/chat/&lt;run-directory&gt;/console_output.txt</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data/output/examples/chat/&lt;run-directory&gt;/run_metadata.json</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data/output/examples/chat/&lt;run-directory&gt;/prompt_response_cache_delta.jsonl</span></code></p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">run_metadata.json</span></code> file records key run settings such as seed, provider, model, and whether cache was enabled.
+For OpenAI-backed runs, it also records <code class="docutils literal notranslate"><span class="pre">llm_seed</span></code> and any observed <code class="docutils literal notranslate"><span class="pre">openai_system_fingerprints</span></code> values.</p>
+<p>Compare two runs:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>compare-example-chat<span class="w"> </span><span class="nv">RUN_A</span><span class="o">=</span>seed42_openai_a<span class="w"> </span><span class="nv">RUN_B</span><span class="o">=</span>seed42_openai_b
+</pre></div>
+</div>
+<p>Expected behavior:</p>
+<ul class="simple">
+<li><p>With cache replay enabled (default), repeating the same prompts typically yields identical transcripts.</p></li>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">NO_CACHE=1</span></code>, prompts are sent live each time, so two same-seed runs may differ.</p></li>
+<li><p>For OpenAI live runs, using the same <code class="docutils literal notranslate"><span class="pre">LLM_SEED</span></code> and identical request settings improves reproducibility, but does not guarantee perfect determinism.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">openai_system_fingerprints</span></code> differs between runs, backend changes may explain output differences.</p></li>
+<li><p>Metadata comparison ignores volatile fields such as timestamp and run directory path.</p></li>
+</ul>
+<p>What to expect from a normal run:</p>
+<ul class="simple">
+<li><p>The example creates two <code class="docutils literal notranslate"><span class="pre">Person</span></code> agents and prints their summaries (age, gender, name, interests, values).</p></li>
+<li><p>It prints <code class="docutils literal notranslate"><span class="pre">Participants:</span> <span class="pre">&lt;name1&gt;</span> <span class="pre">and</span> <span class="pre">&lt;name2&gt;</span></code> and then runs a 4-round alternating conversation (<code class="docutils literal notranslate"><span class="pre">Round</span> <span class="pre">1</span></code> to <code class="docutils literal notranslate"><span class="pre">Round</span> <span class="pre">4</span></code>).</p></li>
+<li><p>With default settings (<code class="docutils literal notranslate"><span class="pre">openai</span></code> + <code class="docutils literal notranslate"><span class="pre">gpt-4o-mini</span></code>), the dialogue is short and natural, focused on finding shared interests.</p></li>
+<li><p>You will usually see LLM cache/log lines in console output (for example cache updates and JSONL append confirmations).</p></li>
+<li><p>Run artifacts are written under <code class="docutils literal notranslate"><span class="pre">data/output/examples/chat/&lt;run-directory&gt;/</span></code> by default.</p></li>
+</ul>
+<p>If you set <code class="docutils literal notranslate"><span class="pre">OUTPUT_ROOT=&lt;output-directory&gt;</span></code>, run artifacts are written under the <code class="docutils literal notranslate"><span class="pre">&lt;output-directory&gt;</span></code> path you provide.</p>
+</section>
+<section id="running-the-chat-opinion-example">
+<h3>Running the Chat + Opinion Example<a class="headerlink" href="#running-the-chat-opinion-example" title="Link to this heading"></a></h3>
+<p>The chat+opinion example extends the simple chat by tracking each person’s opinion of the other over multiple rounds.</p>
+<p>Run with defaults:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat-opinion
+</pre></div>
+</div>
+<p>Run with more rounds:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat-opinion<span class="w"> </span><span class="nv">ROUNDS</span><span class="o">=</span><span class="m">12</span>
+</pre></div>
+</div>
+<p>Run a deliberately awkward, high-dissimilarity variant:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat-opinion<span class="w"> </span><span class="nv">ROUNDS</span><span class="o">=</span><span class="m">12</span><span class="w"> </span><span class="nv">CONVERSATION_MODE</span><span class="o">=</span>awkward<span class="w"> </span><span class="nv">PAIRING_STRATEGY</span><span class="o">=</span>max_dissimilarity<span class="w"> </span><span class="nv">CANDIDATE_POOL_SIZE</span><span class="o">=</span><span class="m">12</span>
+</pre></div>
+</div>
+<p>Run with custom opinion-drift calibration coefficients:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat-opinion<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">ROUNDS</span><span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">RUN_ID</span><span class="o">=</span>calib_mid_normal<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">CONVERSATION_MODE</span><span class="o">=</span>normal<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">PAIRING_STRATEGY</span><span class="o">=</span>random<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">QUESTION_BONUS</span><span class="o">=</span><span class="m">0</span>.12<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">POSITIVE_TOKEN_BONUS</span><span class="o">=</span><span class="m">0</span>.14<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">NEGATIVE_TOKEN_PENALTY</span><span class="o">=</span><span class="m">0</span>.38<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">SHARED_INTEREST_CAP</span><span class="o">=</span><span class="m">0</span>.18
+</pre></div>
+</div>
+<p>Outputs are written under <code class="docutils literal notranslate"><span class="pre">data/output/examples/chat_opinion/&lt;run-directory&gt;/</span></code> by default:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">conversation_transcript.txt</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">console_output.txt</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_metadata.json</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opinion_history.json</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opinion_change.png</span></code></p></li>
+</ul>
+<p>What to expect:</p>
+<ul class="simple">
+<li><p>Two agents alternate turns for the configured number of rounds.</p></li>
+<li><p>A per-round opinion update is computed from conversation signals (for example engagement/affect cues and shared interests).</p></li>
+<li><p>Opinion trajectories for <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">-&gt;</span> <span class="pre">B</span></code> and <code class="docutils literal notranslate"><span class="pre">B</span> <span class="pre">-&gt;</span> <span class="pre">A</span></code> are saved and plotted in <code class="docutils literal notranslate"><span class="pre">opinion_change.png</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_metadata.json</span></code> includes summary metrics (<code class="docutils literal notranslate"><span class="pre">initial_mean_opinion</span></code>, <code class="docutils literal notranslate"><span class="pre">final_mean_opinion</span></code>, <code class="docutils literal notranslate"><span class="pre">delta_mean_opinion</span></code>, <code class="docutils literal notranslate"><span class="pre">final_opinion_gap</span></code>) and the exact drift config used.</p></li>
+</ul>
+<p>You can override the seed, year, and ONS file paths if needed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat<span class="w"> </span><span class="nv">SEED</span><span class="o">=</span><span class="m">42</span><span class="w"> </span><span class="nv">YEAR</span><span class="o">=</span><span class="m">2026</span><span class="w"> </span><span class="nv">ONS_MALE</span><span class="o">=</span>data/input/abm/names_england_wales_ons_male.csv<span class="w"> </span><span class="nv">ONS_FEMALE</span><span class="o">=</span>data/input/abm/names_england_wales_ons_female.csv
+</pre></div>
+</div>
+</section>
+</section>
+<section id="advanced-guides">
+<h2>Advanced Guides<a class="headerlink" href="#advanced-guides" title="Link to this heading"></a></h2>
+<p>For advanced ensemble workflows, hosted-vs-HPC comparisons, and cost-oriented
+operational guidance, use:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="documentation/guides/experiments/Running_Chat_Ensembles.html"><span class="std std-doc">Running Chat Ensembles and HPC Comparisons</span></a></p></li>
+</ul>
+<p>In the chat example, participant names are now part of <code class="docutils literal notranslate"><span class="pre">Person</span></code> state:</p>
+<ul class="simple">
+<li><p>If a name is explicitly provided when creating a person, that name is used.</p></li>
+<li><p>If no name is provided, <code class="docutils literal notranslate"><span class="pre">Person</span></code> auto-assigns a name from the ONS files (using year of birth and gender).</p></li>
+<li><p>The chat simulation reads names directly from each person instance.</p></li>
+</ul>
+<section id="person-age-and-date-of-birth-modes">
+<h3>Person Age and Date of Birth Modes<a class="headerlink" href="#person-age-and-date-of-birth-modes" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Person</span></code> supports multiple ways to represent age information:</p>
+<ul class="simple">
+<li><p>exact year of birth via <code class="docutils literal notranslate"><span class="pre">year_of_birth</span></code></p></li>
+<li><p>exact age in years via <code class="docutils literal notranslate"><span class="pre">age</span></code></p></li>
+<li><p>age range in years via <code class="docutils literal notranslate"><span class="pre">age_min</span></code> and <code class="docutils literal notranslate"><span class="pre">age_max</span></code></p></li>
+<li><p>full date of birth via <code class="docutils literal notranslate"><span class="pre">date_of_birth</span></code> (Python <code class="docutils literal notranslate"><span class="pre">datetime.date</span></code>)</p></li>
+</ul>
+<p>Only one mode should be provided at initialization time.</p>
+<p>When an age range is used, the model stores both bounds and computes a midpoint age for derived fields that require a single value.</p>
+<p>Convenience methods:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">get_age_range()</span></code> returns <code class="docutils literal notranslate"><span class="pre">(age_min,</span> <span class="pre">age_max)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">has_exact_age()</span></code> returns whether exact age is known</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_birthday_month_day()</span></code> returns <code class="docutils literal notranslate"><span class="pre">(month,</span> <span class="pre">day)</span></code> when a full date of birth is known</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">is_birthday(month,</span> <span class="pre">day)</span></code> checks whether a simulation date matches the person’s birthday</p></li>
+</ul>
+</section>
+<section id="temporal-precision-and-uncertainty">
+<h3>Temporal Precision and Uncertainty<a class="headerlink" href="#temporal-precision-and-uncertainty" title="Link to this heading"></a></h3>
+<p>For sub-year simulations (daily or weekly steps), temporal precision matters:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">date_of_birth</span></code> gives highest precision: exact birthday detection is possible.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">year_of_birth</span></code> gives annual precision only: age is known by year, but exact birthday within the year is unknown.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">age</span></code> and <code class="docutils literal notranslate"><span class="pre">age_min</span></code>/<code class="docutils literal notranslate"><span class="pre">age_max</span></code> are coarser snapshots and should be treated as approximations over time.</p></li>
+</ul>
+<p>This is important for high-detail digital-twin use cases (for example homes, workplaces, or neighborhoods) where some residents have exact birth dates and others have only approximate age data.</p>
+<p>To support day-level stepping, <code class="docutils literal notranslate"><span class="pre">Environment</span></code> now maintains <code class="docutils literal notranslate"><span class="pre">current_date</span></code> and provides:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">advance_day(days=...,</span> <span class="pre">birthday_callback=...)</span></code> to advance simulation calendar time</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_birthdays_on(date)</span></code> to query birthday matches among active people</p></li>
+</ul>
+<p>Recommended practice for mixed-quality data:</p>
+<ul class="simple">
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">date_of_birth</span></code> when known.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">year_of_birth</span></code> when only year is known, and treat birthday timing as uncertain.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">age_min</span></code>/<code class="docutils literal notranslate"><span class="pre">age_max</span></code> when only ranges are available and avoid event logic that depends on exact birthday timing.</p></li>
+<li><p>For random population generation, trait and interest generation use independent deterministic seeds so each can remain reproducible without introducing accidental coupling.</p></li>
+</ul>
+<p>When you run GABM (e.g., with <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">gabm</span></code>), the default behavior is to execute an Agent-Based Model (ABM) simulation. Here’s what happens:</p>
 </section>
 <section id="agent-groups-and-opinions">
 <h3>Agent Groups and Opinions<a class="headerlink" href="#agent-groups-and-opinions" title="Link to this heading"></a></h3>
@@ -307,7 +517,40 @@ make<span class="w"> </span>run-local<span class="w"> </span><span class="nv">AR
 <li><p>You can change the number of agents in each group, the number of rounds, and other parameters by editing the main script.</p></li>
 <li><p>The random seed is set for reproducibility, so results are consistent across runs unless you change the seed.</p></li>
 </ul>
-<p>This ABM demonstration is a starting point, it does not show how LLMs can be used in an ABM yet!</p>
+<p>This ABM demonstration is very basic and does not use LLMs.</p>
+</section>
+</section>
+<section id="trait-state-modeling">
+<h2>Trait State Modeling<a class="headerlink" href="#trait-state-modeling" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Person</span></code> now supports layered trait state designed for richer cognitive/social simulations:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">initial_trait_values</span></code>: immutable canonical starting values (includes the Big Five by default).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">base_traits</span></code>: mutable trait values that can evolve during simulation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trait_beliefs</span></code>: structured beliefs for:</p>
+<ul>
+<li><p>self-trait opinions;</p></li>
+<li><p>first-order opinions about others’ traits;</p></li>
+<li><p>higher-order opinions (e.g., another person’s opinion of traits).</p></li>
+</ul>
+</li>
+</ul>
+<section id="reflection-updates">
+<h3>Reflection updates<a class="headerlink" href="#reflection-updates" title="Link to this heading"></a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">reflect_on_traits()</span></code> to move mutable base traits toward self-perceived trait values:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">person</span><span class="o">.</span><span class="n">set_self_trait_opinion</span><span class="p">(</span><span class="n">TraitTopicID</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="mf">2.0</span><span class="p">)</span>
+<span class="n">person</span><span class="o">.</span><span class="n">reflect_on_traits</span><span class="p">(</span><span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">123</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This keeps initial canonical values unchanged while allowing state evolution in simulation.</p>
+</section>
+<section id="reproducible-trait-snapshots">
+<h3>Reproducible trait snapshots<a class="headerlink" href="#reproducible-trait-snapshots" title="Link to this heading"></a></h3>
+<p>For checkpointing and replay, use:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">state</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">export_trait_state</span><span class="p">()</span>
+<span class="n">person</span><span class="o">.</span><span class="n">import_trait_state</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The exported state includes canonical initial values, mutable base traits, and structured trait beliefs.</p>
 </section>
 </section>
 <section id="managing-logs-and-caches">
@@ -363,6 +606,7 @@ make<span class="w"> </span>run-local<span class="w"> </span><span class="nv">AR
 <ul class="simple">
 <li><p><a class="reference internal" href="README.html"><span class="std std-doc">README.md</span></a></p></li>
 <li><p><a class="reference external" href="https://github.com/compolis/GABM/issues">Reported Issues</a></p></li>
+<li><p><a class="reference internal" href="documentation/guides/hpc/Running_On_HPC_Systems.html"><span class="std std-doc">Running on HPC systems</span></a></p></li>
 </ul>
 </section>
 </section>

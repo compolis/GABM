@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Hugging Face Model Usage Guide" href="HUGGING_FACE.html" />
+    <link rel="next" title="Hugging Face Model Usage Guide" href="documentation/guides/Hugging_Face.html" />
     <link rel="prev" title="Requirements for Local LLMs" href="requirements-local-llm.html" /> 
 </head>
 
@@ -50,18 +50,27 @@
 <li class="toctree-l1"><a class="reference internal" href="USER_GUIDE.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="DEV_GUIDE.html">Developer Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/README.html">Documentation Directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/handovers/HANDOVER_2026-11-10.html">Handover Note (2026-11-10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/reproducibility/REPRODUCIBILITY_QWEN3_14B.html">Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/release/RELEASE_PREP.html">Release Preparation (0.6 track)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/hpc/Running_On_HPC_Systems.html">Running On HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/experiments/Running_Chat_Ensembles.html">Running Chat Ensembles and HPC Comparisons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/experiments/Runtime_Planning_and_Benchmarking.html">Runtime Planning and Benchmarking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="requirements-dev.html">Requirements (Developer)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="requirements.html">Requirements</a></li>
 <li class="toctree-l1"><a class="reference internal" href="requirements-local-llm.html">Requirements for Local LLMs</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">API Key Setup</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#how-to-obtain-api-keys">How to Obtain API Keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#local-openai-compatible-endpoints-for-example-ollama">Local OpenAI-compatible endpoints (for example Ollama)</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="HUGGING_FACE.html">Hugging Face Model Usage Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/Hugging_Face.html">Hugging Face Model Usage Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/planning/ROADMAP.html">Roadmap</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CHANGE_LOG.html">Change Log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="DEVELOPMENT_HISTORY.html">Development History</a></li>
-<li class="toctree-l1"><a class="reference internal" href="JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/history/DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/publication/JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SECURITY.html">Security and Code of Conduct Reporting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CONTACT.html">Contact</a></li>
 </ul>
@@ -72,6 +81,7 @@
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.attribute.html">gabm.abm.attribute module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.environment.html">gabm.abm.environment module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.group.html">gabm.abm.group module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.networks.html">gabm.abm.networks module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.survey.html">gabm.abm.survey module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.attributes.html">gabm.abm.attributes package</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.democracy.html">gabm.abm.democracy package</a></li>
@@ -145,6 +155,19 @@
 <p>The syntax requirements for the <code class="docutils literal notranslate"><span class="pre">data/api_key.csv</span></code> file is strict. Each entry should be on a new line, the API names <code class="docutils literal notranslate"><span class="pre">openai</span></code>, <code class="docutils literal notranslate"><span class="pre">deepseek</span></code>, <code class="docutils literal notranslate"><span class="pre">genai</span></code>, <code class="docutils literal notranslate"><span class="pre">publicai</span></code> and <code class="docutils literal notranslate"><span class="pre">huggingface</span></code> must be exactly as shown and there should be nothing but a comma character <code class="docutils literal notranslate"><span class="pre">,</span></code> separating the API name and the API key. Everything is case sensitive.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">api_key.csv</span></code> file must be stored in the <code class="docutils literal notranslate"><span class="pre">data/</span></code> directory.</p>
 </section>
+<section id="local-openai-compatible-endpoints-for-example-ollama">
+<h2>Local OpenAI-compatible endpoints (for example Ollama)<a class="headerlink" href="#local-openai-compatible-endpoints-for-example-ollama" title="Link to this heading"></a></h2>
+<p>When using a local OpenAI-compatible endpoint, you can:</p>
+<ul class="simple">
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">OPENAI_BASE_URL</span></code> to the local endpoint URL (for example
+<code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:11434/v1</span></code>).</p></li>
+<li><p>Pass a non-empty placeholder API key/token value (for example <code class="docutils literal notranslate"><span class="pre">ollama</span></code>) via
+CLI/API-key configuration if the local server does not require a real hosted
+provider key.</p></li>
+</ul>
+<p>See <a class="reference internal" href="documentation/guides/Local_LLM_Setup_Guide.html"><span class="std std-doc">documentation/guides/Local_LLM_Setup_Guide.md</span></a>
+for the full local smoke-test command sequence.</p>
+</section>
 </section>
 
 
@@ -152,7 +175,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="requirements-local-llm.html" class="btn btn-neutral float-left" title="Requirements for Local LLMs" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="HUGGING_FACE.html" class="btn btn-neutral float-right" title="Hugging Face Model Usage Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="documentation/guides/Hugging_Face.html" class="btn btn-neutral float-right" title="Hugging Face Model Usage Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -1,0 +1,895 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC) &mdash; GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Release Preparation (0.6 track)" href="../release/RELEASE_PREP.html" />
+    <link rel="prev" title="Handover Note (2026-11-10)" href="../handovers/HANDOVER_2026-11-10.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">Documentation Directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../handovers/HANDOVER_2026-11-10.html">Handover Note (2026-11-10)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scope">Scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#current-scripts-used">Current scripts used</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#repro-report-workflow-recommended">Repro report workflow (recommended)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#experiment-goals">Experiment goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#experimental-matrix">Experimental matrix</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#e1-same-server-instance-same-seeds-determinism">E1: Same server instance, same seeds (determinism)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#e2-fresh-server-initialization-same-seeds-cross-init-determinism">E2: Fresh server initialization, same seeds (cross-init determinism)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#e3-seed-window-variety-ensemble-diversity">E3: Seed-window variety (ensemble diversity)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#e4-concurrency-stress-ladder">E4: Concurrency stress ladder</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#what-to-record-per-run">What to record per run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#primary-acceptance-checks">Primary acceptance checks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#interpretation-guidance">Interpretation guidance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#release-0-6-0-use">Release 0.6.0 use</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#results-capture-template">Results capture template</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#run-log">Run log</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#determinism-comparison-summary">Determinism comparison summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#concurrency-stress-summary">Concurrency/stress summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#release-evidence-notes">Release evidence notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#observed-results-2026-11-02">Observed results (2026-11-02)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#observed-results-2026-11-08-additional-calder-sweeps">Observed results (2026-11-08, additional Calder sweeps)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#observed-results-2026-11-12-aire-compatibility-determinism-classification">Observed results (2026-11-12, Aire compatibility + determinism classification)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#observed-results-2026-11-13-aire-flash-staging-timing-a-b-snapshot">Observed results (2026-11-13, Aire flash staging timing A/B snapshot)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../release/RELEASE_PREP.html">Release Preparation (0.6 track)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/hpc/Running_On_HPC_Systems.html">Running On HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/experiments/Running_Chat_Ensembles.html">Running Chat Ensembles and HPC Comparisons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/experiments/Runtime_Planning_and_Benchmarking.html">Runtime Planning and Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../requirements-local-llm.html">Requirements for Local LLMs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/Hugging_Face.html">Hugging Face Model Usage Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../planning/ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history/DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../publication/JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.html">gabm.abm package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.agent.html">gabm.abm.agent module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.attribute.html">gabm.abm.attribute module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.environment.html">gabm.abm.environment module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.group.html">gabm.abm.group module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.networks.html">gabm.abm.networks module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.survey.html">gabm.abm.survey module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.attributes.html">gabm.abm.attributes package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.democracy.html">gabm.abm.democracy package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.core.html">gabm.core package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.core.environment.html">gabm.core.environment module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.core.id.html">gabm.core.id module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.html">gabm.io package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.read_data.html">gabm.io.read_data module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.html">gabm.io.llm package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.apertus.html">gabm.io.llm.apertus module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.deepseek.html">gabm.io.llm.deepseek module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.genai.html">gabm.io.llm.genai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.llm_service.html">gabm.io.llm.llm_service module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.openai.html">gabm.io.llm.openai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.publicai.html">gabm.io.llm.publicai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.utils.html">gabm.io.llm.utils module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.utils.html">gabm.utils package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.utils.logging.html">gabm.utils.logging module</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/documentation/reproducibility/REPRODUCIBILITY_QWEN3_14B.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="reproducibility-experiments-for-qwen3-14b-calder-and-aire-hpc">
+<h1>Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC)<a class="headerlink" href="#reproducibility-experiments-for-qwen3-14b-calder-and-aire-hpc" title="Link to this heading"></a></h1>
+<p>This document outlines GABM reproducibility experiments using the LLM <code class="docutils literal notranslate"><span class="pre">Qwen3-14B</span></code> and University of Leeds HPC environments (Calder and Aire).</p>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
+<p>Documentation about contemporary LLMs state that the models are not guaranteed to generate the exact same response from a given prompt even when pseudo random sequence seeds are supplied.  and the model is running on the same hardware. Exact-token replay may depend on:</p>
+<ul class="simple">
+<li><p>backend implementation details</p></li>
+<li><p>kernel/runtime choices</p></li>
+<li><p>distributed scheduling behavior under load</p></li>
+<li><p>model serving stack/version changes</p></li>
+</ul>
+<p>For this reason, it can be helpful to distinguish:</p>
+<ol class="arabic simple">
+<li><p>exact reproducibility (bit-for-bit or exact-text equality)</p></li>
+<li><p>practical reproducibility (stable aggregate behavior and stable key metrics)</p></li>
+</ol>
+</section>
+<section id="scope">
+<h2>Scope<a class="headerlink" href="#scope" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Model: <code class="docutils literal notranslate"><span class="pre">Qwen3-14B</span></code></p></li>
+<li><p>Environment: Calder H200 and Aire L40S, local vLLM serving via Apptainer</p></li>
+<li><p>Workload: <code class="docutils literal notranslate"><span class="pre">src/gabm/examples/chat/sim.py</span></code> and small concurrent ensembles</p></li>
+</ul>
+</section>
+<section id="current-scripts-used">
+<h2>Current scripts used<a class="headerlink" href="#current-scripts-used" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Single-run launcher: <code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/run.sh</span></code></p></li>
+<li><p>Concurrent launcher (single server, many clients): <code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/run_concurrency.sh</span></code> (preferred) or <code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/chat/run_chat_concurrency.sh</span></code> (compatibility path)</p></li>
+<li><p>Aire concurrent launcher (single server, many clients): <code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/run_concurrency.sh</span></code> (preferred) or <code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/chat/run_chat_concurrency.sh</span></code> (compatibility path)</p></li>
+<li><p>Aire flash-staging wrapper for heavy runs: <code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/run_concurrency_flash.sh</span></code></p></li>
+<li><p>Run comparison utility: <code class="docutils literal notranslate"><span class="pre">scripts/analysis/chat/compare_chat_runs.py</span></code></p></li>
+<li><p>Concurrency table-row utility: <code class="docutils literal notranslate"><span class="pre">scripts/analysis/chat/generate_concurrency_rows.py</span></code></p></li>
+<li><p>One-command markdown report utility: <code class="docutils literal notranslate"><span class="pre">scripts/analysis/chat/generate_hpc_chat_report.py</span></code></p></li>
+</ul>
+<p>Current vLLM image guidance for this workstream:</p>
+<ul class="simple">
+<li><p>Calder (<code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/variables.sh</span></code>: <code class="docutils literal notranslate"><span class="pre">VLLM_VERSION=0.33.0</span></code>): <code class="docutils literal notranslate"><span class="pre">vllm-openai_v0.33.0.sif</span></code></p></li>
+<li><p>Aire (<code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/variables.sh</span></code>: <code class="docutils literal notranslate"><span class="pre">VLLM_VERSION=0.11.0</span></code>): <code class="docutils literal notranslate"><span class="pre">vllm-openai_v0.11.0.sif</span></code></p></li>
+</ul>
+</section>
+<section id="repro-report-workflow-recommended">
+<h2>Repro report workflow (recommended)<a class="headerlink" href="#repro-report-workflow-recommended" title="Link to this heading"></a></h2>
+<p>To make reruns easy for collaborators, generate one markdown report from a set of runs:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>report-hpc-chat-runs<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">INPUTS</span><span class="o">=</span><span class="s2">&quot;--run /path/to/run_835891 --run /path/to/run_836062 --run /path/to/run_836067 --run /path/to/run_839326 --run /path/to/run_839328 --run /path/to/run_839329 --title Calder_HPC_reproducibility_report_Qwen3-14B&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">OUTPUT</span><span class="o">=</span>data/output/examples/chat/hpc/Calder/repro_report.md
+</pre></div>
+</div>
+<p>This produces a report with:</p>
+<ol class="arabic simple">
+<li><p>run manifest (seed mode, concurrency, successful/failed runs),</p></li>
+<li><p>pairwise transcript/metadata/cache match table,</p></li>
+<li><p>concurrency/stress summary rows.</p></li>
+</ol>
+</section>
+<section id="experiment-goals">
+<h2>Experiment goals<a class="headerlink" href="#experiment-goals" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Test same-instance determinism.</p></li>
+<li><p>Test cross-initialization determinism (fresh server start).</p></li>
+<li><p>Test diversity across seed windows.</p></li>
+<li><p>Test stability under concurrency scaling.</p></li>
+</ol>
+</section>
+<section id="experimental-matrix">
+<h2>Experimental matrix<a class="headerlink" href="#experimental-matrix" title="Link to this heading"></a></h2>
+<section id="e1-same-server-instance-same-seeds-determinism">
+<h3>E1: Same server instance, same seeds (determinism)<a class="headerlink" href="#e1-same-server-instance-same-seeds-determinism" title="Link to this heading"></a></h3>
+<p>Purpose:</p>
+<ul class="simple">
+<li><p>Check whether repeated runs produce exact same transcripts when all inputs are fixed.</p></li>
+</ul>
+<p>Run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sbatch<span class="w"> </span>scripts/hpc/calder/run_concurrency.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--example<span class="w"> </span>chat<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model<span class="w"> </span>Qwen3-14B<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--sif<span class="w"> </span>vllm-openai_v0.33.0.sif<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--n-runs<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--concurrency<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--seed-mode<span class="w"> </span>fixed<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--seed<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--llm-seed<span class="w"> </span><span class="m">42</span>
+</pre></div>
+</div>
+<p>Note:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">run_concurrency.sh</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">--no-cache</span></code> for live inference reproducibility testing.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--example</span> <span class="pre">chat</span></code> is the default mode.</p></li>
+</ul>
+<p>Optional chat+opinion determinism variant:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sbatch<span class="w"> </span>scripts/hpc/calder/run_concurrency.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--example<span class="w"> </span>chat_opinion<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--rounds<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model<span class="w"> </span>Qwen3-14B<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--sif<span class="w"> </span>vllm-openai_v0.33.0.sif<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--n-runs<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--concurrency<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--seed-mode<span class="w"> </span>fixed<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--seed<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--llm-seed<span class="w"> </span><span class="m">42</span>
+</pre></div>
+</div>
+</section>
+<section id="e2-fresh-server-initialization-same-seeds-cross-init-determinism">
+<h3>E2: Fresh server initialization, same seeds (cross-init determinism)<a class="headerlink" href="#e2-fresh-server-initialization-same-seeds-cross-init-determinism" title="Link to this heading"></a></h3>
+<p>Purpose:</p>
+<ul class="simple">
+<li><p>Check if two separate server initializations yield identical outputs for same inputs.</p></li>
+</ul>
+<p>Run:</p>
+<ul class="simple">
+<li><p>Execute E1 twice as separate jobs.</p></li>
+<li><p>Compare outputs using:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/analysis/chat/compare_chat_runs.py<span class="w"> </span>--run-a<span class="w"> </span>&lt;job_id_a&gt;<span class="w"> </span>--run-b<span class="w"> </span>&lt;job_id_b&gt;
+</pre></div>
+</div>
+</section>
+<section id="e3-seed-window-variety-ensemble-diversity">
+<h3>E3: Seed-window variety (ensemble diversity)<a class="headerlink" href="#e3-seed-window-variety-ensemble-diversity" title="Link to this heading"></a></h3>
+<p>Purpose:</p>
+<ul class="simple">
+<li><p>Verify that changing simulation seeds yields meaningful diversity in participants and dialogue.</p></li>
+</ul>
+<p>Run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sbatch<span class="w"> </span>scripts/hpc/calder/run_concurrency.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--example<span class="w"> </span>chat<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model<span class="w"> </span>Qwen3-14B<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--sif<span class="w"> </span>vllm-openai_v0.33.0.sif<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--n-runs<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--concurrency<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--seed-mode<span class="w"> </span>increment<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--seed<span class="w"> </span><span class="m">42</span>
+</pre></div>
+</div>
+</section>
+<section id="e4-concurrency-stress-ladder">
+<h3>E4: Concurrency stress ladder<a class="headerlink" href="#e4-concurrency-stress-ladder" title="Link to this heading"></a></h3>
+<p>Purpose:</p>
+<ul class="simple">
+<li><p>Identify practical concurrency limits and behavior changes under load.</p></li>
+</ul>
+<p>Run staged jobs:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--concurrency</span> <span class="pre">4</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--concurrency</span> <span class="pre">8</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--concurrency</span> <span class="pre">12</span></code></p></li>
+<li><p>optional: <code class="docutils literal notranslate"><span class="pre">--concurrency</span> <span class="pre">16</span></code></p></li>
+</ol>
+<p>Keep <code class="docutils literal notranslate"><span class="pre">--n-runs</span></code> large enough to observe steady-state behavior.</p>
+</section>
+</section>
+<section id="what-to-record-per-run">
+<h2>What to record per run<a class="headerlink" href="#what-to-record-per-run" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Slurm job ID, node, and timestamp</p></li>
+<li><p>vLLM log (<code class="docutils literal notranslate"><span class="pre">vllm_server.log</span></code>)</p></li>
+<li><p>launcher summary (<code class="docutils literal notranslate"><span class="pre">launcher_summary.log</span></code>)</p></li>
+<li><p>per-client logs under <code class="docutils literal notranslate"><span class="pre">clients/</span></code></p></li>
+<li><p>chat transcripts and <code class="docutils literal notranslate"><span class="pre">run_metadata.json</span></code></p></li>
+</ul>
+</section>
+<section id="primary-acceptance-checks">
+<h2>Primary acceptance checks<a class="headerlink" href="#primary-acceptance-checks" title="Link to this heading"></a></h2>
+<p>For E1 and E2:</p>
+<ol class="arabic simple">
+<li><p>Exact transcript match rate across shared run IDs.</p></li>
+<li><p>Metadata core match rate (ignoring volatile fields).</p></li>
+<li><p>Presence/consistency of <code class="docutils literal notranslate"><span class="pre">openai_system_fingerprints</span></code> where available.</p></li>
+<li><p>Failure count (<code class="docutils literal notranslate"><span class="pre">FAILED_RUNS</span></code>) from launcher summary.</p></li>
+</ol>
+<p>For E3 and E4:</p>
+<ol class="arabic simple">
+<li><p>Non-zero diversity in participants and transcript content.</p></li>
+<li><p>No systematic worker failures at target concurrency.</p></li>
+<li><p>Stable completion behavior as concurrency scales.</p></li>
+</ol>
+</section>
+<section id="interpretation-guidance">
+<h2>Interpretation guidance<a class="headerlink" href="#interpretation-guidance" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Exact reproducibility may fail even when seeds are fixed.</p></li>
+<li><p>A mismatch does not automatically indicate a bug in GABM logic.</p></li>
+<li><p>If exact-match rates drop suddenly between similar runs, inspect:</p>
+<ul>
+<li><p>model/container version changes</p></li>
+<li><p>server startup flags</p></li>
+<li><p>backend fingerprints</p></li>
+<li><p>runtime warnings/errors in vLLM logs</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="release-0-6-0-use">
+<h2>Release 0.6.0 use<a class="headerlink" href="#release-0-6-0-use" title="Link to this heading"></a></h2>
+<p>Use this document as the reproducibility evidence protocol for local/HPC model checks.
+Include key outcomes in release notes:</p>
+<ul class="simple">
+<li><p>exact-match rates (same instance and cross-init)</p></li>
+<li><p>observed diversity in seed-window ensembles</p></li>
+<li><p>practical concurrency ceiling with acceptable failure rate</p></li>
+</ul>
+</section>
+<section id="results-capture-template">
+<h2>Results capture template<a class="headerlink" href="#results-capture-template" title="Link to this heading"></a></h2>
+<p>Use this template while jobs are running.</p>
+<section id="run-log">
+<h3>Run log<a class="headerlink" href="#run-log" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Experiment</p></th>
+<th class="head text-right"><p>Job ID</p></th>
+<th class="head"><p>Date</p></th>
+<th class="head"><p>Model</p></th>
+<th class="head"><p>Seed mode</p></th>
+<th class="head"><p>Seed / Start seed</p></th>
+<th class="head text-right"><p>N runs</p></th>
+<th class="head text-right"><p>Concurrency</p></th>
+<th class="head"><p>Cache mode</p></th>
+<th class="head"><p>LLM seed</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>E1 same-instance determinism (run A)</p></td>
+<td class="text-right"><p></p></td>
+<td><p></p></td>
+<td><p>Qwen3-14B</p></td>
+<td><p>fixed</p></td>
+<td><p>42</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>no-cache</p></td>
+<td><p>42</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>E1 same-instance determinism (run B)</p></td>
+<td class="text-right"><p></p></td>
+<td><p></p></td>
+<td><p>Qwen3-14B</p></td>
+<td><p>fixed</p></td>
+<td><p>42</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>no-cache</p></td>
+<td><p>42</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>E2 cross-init determinism (run C)</p></td>
+<td class="text-right"><p></p></td>
+<td><p></p></td>
+<td><p>Qwen3-14B</p></td>
+<td><p>fixed</p></td>
+<td><p>42</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>no-cache</p></td>
+<td><p>42</p></td>
+<td><p>fresh init</p></td>
+</tr>
+<tr class="row-odd"><td><p>E2 cross-init determinism (run D)</p></td>
+<td class="text-right"><p></p></td>
+<td><p></p></td>
+<td><p>Qwen3-14B</p></td>
+<td><p>fixed</p></td>
+<td><p>42</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>no-cache</p></td>
+<td><p>42</p></td>
+<td><p>fresh init</p></td>
+</tr>
+<tr class="row-even"><td><p>E3 diversity baseline</p></td>
+<td class="text-right"><p></p></td>
+<td><p></p></td>
+<td><p>Qwen3-14B</p></td>
+<td><p>increment</p></td>
+<td><p>42</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>no-cache</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>E4 stress level 1</p></td>
+<td class="text-right"><p></p></td>
+<td><p></p></td>
+<td><p>Qwen3-14B</p></td>
+<td><p>increment</p></td>
+<td><p>42</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>no-cache</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>E4 stress level 2</p></td>
+<td class="text-right"><p></p></td>
+<td><p></p></td>
+<td><p>Qwen3-14B</p></td>
+<td><p>increment</p></td>
+<td><p>42</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>8</p></td>
+<td><p>no-cache</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>E4 stress level 3</p></td>
+<td class="text-right"><p></p></td>
+<td><p></p></td>
+<td><p>Qwen3-14B</p></td>
+<td><p>increment</p></td>
+<td><p>42</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p>no-cache</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="determinism-comparison-summary">
+<h3>Determinism comparison summary<a class="headerlink" href="#determinism-comparison-summary" title="Link to this heading"></a></h3>
+<p>For each pair, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/analysis/chat/compare_chat_runs.py<span class="w"> </span>--run-a<span class="w"> </span>&lt;job_id_a&gt;<span class="w"> </span>--run-b<span class="w"> </span>&lt;job_id_b&gt;
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Comparison</p></th>
+<th class="head text-right"><p>Shared run IDs</p></th>
+<th class="head text-right"><p>Transcript exact matches</p></th>
+<th class="head text-right"><p>Metadata core matches</p></th>
+<th class="head text-right"><p>Cache-delta exact matches</p></th>
+<th class="head"><p>Determinism signal</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>E1 run A vs run B</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>E2 run C vs run D</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="concurrency-stress-summary">
+<h3>Concurrency/stress summary<a class="headerlink" href="#concurrency-stress-summary" title="Link to this heading"></a></h3>
+<p>Capture from <code class="docutils literal notranslate"><span class="pre">launcher_summary.log</span></code> and worker outputs.</p>
+<p>Helper to generate markdown rows from job IDs:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/analysis/chat/generate_concurrency_rows.py<span class="w"> </span>--header<span class="w"> </span>--job-id<span class="w"> </span>&lt;job_id_1&gt;<span class="w"> </span>--job-id<span class="w"> </span>&lt;job_id_2&gt;
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Job ID</p></th>
+<th class="head text-right"><p>Concurrency</p></th>
+<th class="head text-right"><p>N runs</p></th>
+<th class="head text-right"><p>Successful runs</p></th>
+<th class="head text-right"><p>Failed runs</p></th>
+<th class="head"><p>Mean runtime per run (if measured)</p></th>
+<th class="head"><p>Error pattern</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="release-evidence-notes">
+<h3>Release evidence notes<a class="headerlink" href="#release-evidence-notes" title="Link to this heading"></a></h3>
+<ul>
+<li><p class="rubric" id="same-instance-exact-reproducibility-statement">Same-instance exact reproducibility statement:</p>
+</li>
+<li><p class="rubric" id="cross-initialization-exact-reproducibility-statement">Cross-initialization exact reproducibility statement:</p>
+</li>
+<li><p class="rubric" id="practical-reproducibility-statement-aggregate-behavior-stable-unstable">Practical reproducibility statement (aggregate behavior stable/unstable):</p>
+</li>
+<li><p class="rubric" id="recommended-default-concurrency-for-release-runs">Recommended default concurrency for release runs:</p>
+</li>
+</ul>
+</section>
+</section>
+<section id="observed-results-2026-11-02">
+<h2>Observed results (2026-11-02)<a class="headerlink" href="#observed-results-2026-11-02" title="Link to this heading"></a></h2>
+<p>Local copied Calder outputs currently available under <code class="docutils literal notranslate"><span class="pre">data/output/examples/chat/hpc/Calder/</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">run_494869/chat_seed42</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_511621/run_511621/chat_seed42</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_511679/run_511679/chat_seed43</span></code></p></li>
+</ul>
+<p>Pairwise transcript comparison matrix:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>A job</p></th>
+<th class="head"><p>B job</p></th>
+<th class="head"><p>A run_id</p></th>
+<th class="head"><p>B run_id</p></th>
+<th class="head"><p>seed relation</p></th>
+<th class="head"><p>transcript exact match</p></th>
+<th class="head"><p>note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>run_494869</p></td>
+<td><p>run_511621</p></td>
+<td><p>chat_seed42</p></td>
+<td><p>chat_seed42</p></td>
+<td><p>same</p></td>
+<td><p>yes</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>run_494869</p></td>
+<td><p>run_511679</p></td>
+<td><p>chat_seed42</p></td>
+<td><p>chat_seed43</p></td>
+<td><p>different</p></td>
+<td><p>no</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>run_511621</p></td>
+<td><p>run_511679</p></td>
+<td><p>chat_seed42</p></td>
+<td><p>chat_seed43</p></td>
+<td><p>different</p></td>
+<td><p>no</p></td>
+<td><p>-</p></td>
+</tr>
+</tbody>
+</table>
+<p>Summary metrics:</p>
+<ul class="simple">
+<li><p>Same-seed exact transcript match rate: <code class="docutils literal notranslate"><span class="pre">1/1</span></code></p></li>
+<li><p>Different-seed exact transcript match count: <code class="docutils literal notranslate"><span class="pre">0/2</span></code></p></li>
+</ul>
+<p>Interpretation:</p>
+<ul class="simple">
+<li><p>Current evidence supports same-seed reproducibility for the available Qwen3-14B pair.</p></li>
+<li><p>Different seeds produce non-identical transcripts, consistent with expected diversity.</p></li>
+<li><p>One copied run layout is nested (<code class="docutils literal notranslate"><span class="pre">run_&lt;id&gt;/run_&lt;id&gt;/...</span></code>), so comparisons should point to the inner run directory when needed.</p></li>
+</ul>
+</section>
+<section id="observed-results-2026-11-08-additional-calder-sweeps">
+<h2>Observed results (2026-11-08, additional Calder sweeps)<a class="headerlink" href="#observed-results-2026-11-08-additional-calder-sweeps" title="Link to this heading"></a></h2>
+<p>Additional local copied Calder outputs under <code class="docutils literal notranslate"><span class="pre">data/output/examples/chat/hpc/Calder/</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">run_835891</span></code> (<code class="docutils literal notranslate"><span class="pre">seed-mode=increment</span></code>, seeds 42..49)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_836062</span></code> (<code class="docutils literal notranslate"><span class="pre">seed-mode=fixed</span></code>, seed 42)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_836067</span></code> (<code class="docutils literal notranslate"><span class="pre">seed-mode=fixed</span></code>, seed 42)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_839326</span></code> (<code class="docutils literal notranslate"><span class="pre">seed-mode=fixed</span></code>, seed 42, <code class="docutils literal notranslate"><span class="pre">ROUNDS=16</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_839328</span></code> (<code class="docutils literal notranslate"><span class="pre">seed-mode=increment</span></code>, seeds 42..49, <code class="docutils literal notranslate"><span class="pre">ROUNDS=16</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_839329</span></code> (<code class="docutils literal notranslate"><span class="pre">seed-mode=increment</span></code>, seeds 42..49, <code class="docutils literal notranslate"><span class="pre">ROUNDS=16</span></code>)</p></li>
+</ul>
+<p>Pairwise comparison summary (via <code class="docutils literal notranslate"><span class="pre">scripts/analysis/chat/compare_chat_runs.py</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>A job</p></th>
+<th class="head"><p>B job</p></th>
+<th class="head text-right"><p>Shared run IDs</p></th>
+<th class="head text-right"><p>Transcript exact matches</p></th>
+<th class="head text-right"><p>Metadata core matches</p></th>
+<th class="head text-right"><p>Cache-delta exact matches</p></th>
+<th class="head"><p>Determinism signal</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>run_836062</p></td>
+<td><p>run_836067</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td><p>differ</p></td>
+</tr>
+<tr class="row-odd"><td><p>run_839328</p></td>
+<td><p>run_839329</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td><p>differ</p></td>
+</tr>
+<tr class="row-even"><td><p>run_835891</p></td>
+<td><p>run_839328</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td class="text-right"><p>1/8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td><p>differ</p></td>
+</tr>
+<tr class="row-odd"><td><p>run_835891</p></td>
+<td><p>run_839329</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td><p>differ</p></td>
+</tr>
+<tr class="row-even"><td><p>run_836062</p></td>
+<td><p>run_839326</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td><p>differ</p></td>
+</tr>
+</tbody>
+</table>
+<p>Concurrency launcher summaries (via <code class="docutils literal notranslate"><span class="pre">scripts/analysis/chat/generate_concurrency_rows.py</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Job ID</p></th>
+<th class="head text-right"><p>Concurrency</p></th>
+<th class="head text-right"><p>N runs</p></th>
+<th class="head text-right"><p>Successful runs</p></th>
+<th class="head text-right"><p>Failed runs</p></th>
+<th class="head"><p>Mean runtime per run (if measured)</p></th>
+<th class="head"><p>Error pattern</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>835891</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>n/a</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>836062</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>n/a</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>836067</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>n/a</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>839326</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>n/a</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>839328</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>n/a</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>839329</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>n/a</p></td>
+<td><p>none</p></td>
+</tr>
+</tbody>
+</table>
+<p>Interpretation:</p>
+<ul class="simple">
+<li><p>For this newer sweep batch, all compared run pairs showed <code class="docutils literal notranslate"><span class="pre">0/8</span></code> exact transcript matches (except metadata <code class="docutils literal notranslate"><span class="pre">1/8</span></code> in one increment/increment pair).</p></li>
+<li><p>Operational stability was strong at tested concurrency (<code class="docutils literal notranslate"><span class="pre">FAILED_RUNS=0</span></code> for all listed jobs).</p></li>
+<li><p>Current evidence suggests practical stability in completion behavior under these settings, but weak exact replay across independent run initializations.</p></li>
+</ul>
+</section>
+<section id="observed-results-2026-11-12-aire-compatibility-determinism-classification">
+<h2>Observed results (2026-11-12, Aire compatibility + determinism classification)<a class="headerlink" href="#observed-results-2026-11-12-aire-compatibility-determinism-classification" title="Link to this heading"></a></h2>
+<p>Initial Aire bring-up findings:</p>
+<ul class="simple">
+<li><p>Using an unversioned/latest-tag vLLM OpenAI SIF failed during engine initialization with a driver/runtime mismatch on Aire (<code class="docutils literal notranslate"><span class="pre">RuntimeError:</span> <span class="pre">The</span> <span class="pre">NVIDIA</span> <span class="pre">driver</span> <span class="pre">on</span> <span class="pre">your</span> <span class="pre">system</span> <span class="pre">is</span> <span class="pre">too</span> <span class="pre">old</span> <span class="pre">(found</span> <span class="pre">version</span> <span class="pre">12060)</span></code>).</p></li>
+<li><p>Switching to <code class="docutils literal notranslate"><span class="pre">vllm-openai_v0.11.0.sif</span></code> (<code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/variables.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">VLLM_VERSION=0.11.0</span></code>) resolved startup failures.</p></li>
+</ul>
+<p>Smoke validation:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">run_9431441</span></code> (<code class="docutils literal notranslate"><span class="pre">chat_opinion</span></code>, <code class="docutils literal notranslate"><span class="pre">n-runs=2</span></code>, <code class="docutils literal notranslate"><span class="pre">concurrency=1</span></code>, fixed seed + <code class="docutils literal notranslate"><span class="pre">llm-seed=42</span></code>) completed with <code class="docutils literal notranslate"><span class="pre">SUCCESSFUL_RUNS=2</span></code>, <code class="docutils literal notranslate"><span class="pre">FAILED_RUNS=0</span></code>.</p></li>
+</ul>
+<p>Paired fixed-seed determinism checks (<code class="docutils literal notranslate"><span class="pre">chat_opinion</span></code>, <code class="docutils literal notranslate"><span class="pre">n-runs=8</span></code>, <code class="docutils literal notranslate"><span class="pre">seed=42</span></code>, <code class="docutils literal notranslate"><span class="pre">llm-seed=42</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>A job</p></th>
+<th class="head"><p>B job</p></th>
+<th class="head text-right"><p>Concurrency</p></th>
+<th class="head text-right"><p>Shared run IDs</p></th>
+<th class="head text-right"><p>Transcript exact matches</p></th>
+<th class="head text-right"><p>Metadata core matches</p></th>
+<th class="head text-right"><p>Cache-delta exact matches</p></th>
+<th class="head"><p>Determinism signal</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>run_9431809</p></td>
+<td><p>run_9431810</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td class="text-right"><p>6/8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td><p>differ</p></td>
+</tr>
+<tr class="row-odd"><td><p>run_9432287</p></td>
+<td><p>run_9432288</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>8/8</p></td>
+<td class="text-right"><p>8/8</p></td>
+<td class="text-right"><p>0/8</p></td>
+<td><p>exact replay</p></td>
+</tr>
+</tbody>
+</table>
+<p>Interpretation:</p>
+<ul class="simple">
+<li><p>Aire operational completion is stable at both tested concurrency levels (<code class="docutils literal notranslate"><span class="pre">FAILED_RUNS=0</span></code>).</p></li>
+<li><p>On the current Aire-compatible runtime stack, exact replay is concurrency-sensitive:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">concurrency=1</span></code>: exact transcript replay observed (<code class="docutils literal notranslate"><span class="pre">8/8</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">concurrency=2</span></code>: exact transcript replay not observed (<code class="docutils literal notranslate"><span class="pre">0/8</span></code>)</p></li>
+</ul>
+</li>
+<li><p>For reproducibility-critical Aire evidence runs, use <code class="docutils literal notranslate"><span class="pre">--concurrency</span> <span class="pre">1</span></code>.</p></li>
+</ul>
+</section>
+<section id="observed-results-2026-11-13-aire-flash-staging-timing-a-b-snapshot">
+<h2>Observed results (2026-11-13, Aire flash staging timing A/B snapshot)<a class="headerlink" href="#observed-results-2026-11-13-aire-flash-staging-timing-a-b-snapshot" title="Link to this heading"></a></h2>
+<p>Objective:</p>
+<ul class="simple">
+<li><p>assess practical runtime impact of staging heavy assets to flash for Aire runs.</p></li>
+</ul>
+<p>Compared runs (<code class="docutils literal notranslate"><span class="pre">chat_opinion</span></code>, <code class="docutils literal notranslate"><span class="pre">Qwen3-14B</span></code>, <code class="docutils literal notranslate"><span class="pre">rounds=8</span></code>, <code class="docutils literal notranslate"><span class="pre">n-runs=8</span></code>,
+<code class="docutils literal notranslate"><span class="pre">concurrency=1</span></code>, fixed seed + <code class="docutils literal notranslate"><span class="pre">llm-seed=42</span></code>):</p>
+<ul class="simple">
+<li><p>Flash-staged run: <code class="docutils literal notranslate"><span class="pre">run_9452050</span></code></p>
+<ul>
+<li><p>Slurm elapsed: <code class="docutils literal notranslate"><span class="pre">00:19:26</span></code> (<code class="docutils literal notranslate"><span class="pre">1166s</span></code>)</p></li>
+<li><p>wrapper timing (<code class="docutils literal notranslate"><span class="pre">flash_stage_timing.log</span></code>):</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">STAGE_IN_MODEL_SEC=69</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">STAGE_IN_SIF_SEC=24</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CORE_RUN_SEC=1066</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">STAGE_OUT_SEC=0</span></code> (second-level rounding; effectively negligible in this run)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TOTAL_SEC=1159</span></code></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Non-flash run: <code class="docutils literal notranslate"><span class="pre">run_9452360</span></code></p>
+<ul>
+<li><p>Slurm elapsed: <code class="docutils literal notranslate"><span class="pre">00:16:01</span></code> (<code class="docutils literal notranslate"><span class="pre">961s</span></code>)</p></li>
+</ul>
+</li>
+</ul>
+<p>Observed delta for this pair:</p>
+<ul class="simple">
+<li><p>End-to-end (Slurm elapsed): flash was slower by <code class="docutils literal notranslate"><span class="pre">205s</span></code> (~<code class="docutils literal notranslate"><span class="pre">21.3%</span></code>).</p></li>
+<li><p>Ignoring flash copy-in/out (core-only): flash <code class="docutils literal notranslate"><span class="pre">CORE_RUN_SEC=1066</span></code> vs non-flash
+<code class="docutils literal notranslate"><span class="pre">961s</span></code>, i.e. <code class="docutils literal notranslate"><span class="pre">105s</span></code> slower (~<code class="docutils literal notranslate"><span class="pre">10.9%</span></code>).</p></li>
+</ul>
+<p>Caveat:</p>
+<ul class="simple">
+<li><p>This is an operational A/B snapshot, not a controlled micro-benchmark.</p></li>
+<li><p>Node allocation, exact GPU/CPU characteristics, and cluster load are not
+fully controlled between runs and may materially affect timing outcomes.</p></li>
+<li><p>Treat this as current evidence for release notes, not a universal performance
+claim that flash staging is always slower/faster on Aire.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../handovers/HANDOVER_2026-11-10.html" class="btn btn-neutral float-left" title="Handover Note (2026-11-10)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../release/RELEASE_PREP.html" class="btn btn-neutral float-right" title="Release Preparation (0.6 track)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

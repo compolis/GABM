@@ -1,0 +1,357 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Running Chat Ensembles and HPC Comparisons &mdash; GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Runtime Planning and Benchmarking" href="Runtime_Planning_and_Benchmarking.html" />
+    <link rel="prev" title="Local LLM Setup Guide" href="../Local_LLM_Setup_Guide.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../README.html">Documentation Directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../handovers/HANDOVER_2026-11-10.html">Handover Note (2026-11-10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reproducibility/REPRODUCIBILITY_QWEN3_14B.html">Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release/RELEASE_PREP.html">Release Preparation (0.6 track)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hpc/Running_On_HPC_Systems.html">Running On HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Running Chat Ensembles and HPC Comparisons</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#running-simple-chat-ensembles">Running Simple Chat Ensembles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-chat-opinion-ensembles">Running Chat + Opinion Ensembles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cost-and-hpc-guidance-for-ensembles">Cost and HPC Guidance for Ensembles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#compare-hosted-vs-hpc-ensembles">Compare Hosted vs HPC Ensembles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#compare-individual-hpc-chat-runs">Compare Individual HPC Chat Runs</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Runtime_Planning_and_Benchmarking.html">Runtime Planning and Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../requirements-local-llm.html">Requirements for Local LLMs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Hugging_Face.html">Hugging Face Model Usage Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../planning/ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../history/DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../publication/JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.html">gabm.abm package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.agent.html">gabm.abm.agent module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.attribute.html">gabm.abm.attribute module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.environment.html">gabm.abm.environment module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.group.html">gabm.abm.group module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.networks.html">gabm.abm.networks module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.survey.html">gabm.abm.survey module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.attributes.html">gabm.abm.attributes package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.democracy.html">gabm.abm.democracy package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.core.html">gabm.core package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.core.environment.html">gabm.core.environment module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.core.id.html">gabm.core.id module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.html">gabm.io package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.read_data.html">gabm.io.read_data module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.html">gabm.io.llm package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.apertus.html">gabm.io.llm.apertus module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.deepseek.html">gabm.io.llm.deepseek module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.genai.html">gabm.io.llm.genai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.llm_service.html">gabm.io.llm.llm_service module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.openai.html">gabm.io.llm.openai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.publicai.html">gabm.io.llm.publicai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.utils.html">gabm.io.llm.utils module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.utils.html">gabm.utils package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.utils.logging.html">gabm.utils.logging module</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Running Chat Ensembles and HPC Comparisons</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/documentation/guides/experiments/Running_Chat_Ensembles.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="running-chat-ensembles-and-hpc-comparisons">
+<h1>Running Chat Ensembles and HPC Comparisons<a class="headerlink" href="#running-chat-ensembles-and-hpc-comparisons" title="Link to this heading"></a></h1>
+<p>This guide provides deeper operational guidance for running chat and
+chat_opinion ensembles, estimating hosted-provider cost, and comparing hosted
+vs HPC outcomes.</p>
+<section id="running-simple-chat-ensembles">
+<h2>Running Simple Chat Ensembles<a class="headerlink" href="#running-simple-chat-ensembles" title="Link to this heading"></a></h2>
+<p>For multi-run analysis of the simple chat simulation, run a seed-window sweep:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat-ensemble
+</pre></div>
+</div>
+<p>Run a smaller exploratory sweep:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat-ensemble<span class="w"> </span><span class="nv">START_SEED</span><span class="o">=</span><span class="m">42</span><span class="w"> </span><span class="nv">N_RUNS</span><span class="o">=</span><span class="m">5</span><span class="w"> </span><span class="nv">RUN_ID</span><span class="o">=</span>chat_small_01
+</pre></div>
+</div>
+<p>Run a deliberately awkward, high-dissimilarity sweep:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat-ensemble<span class="w"> </span><span class="nv">START_SEED</span><span class="o">=</span><span class="m">42</span><span class="w"> </span><span class="nv">N_RUNS</span><span class="o">=</span><span class="m">5</span><span class="w"> </span><span class="nv">RUN_ID</span><span class="o">=</span>chat_awkward_small<span class="w"> </span><span class="nv">CONVERSATION_MODE</span><span class="o">=</span>awkward<span class="w"> </span><span class="nv">PAIRING_STRATEGY</span><span class="o">=</span>max_dissimilarity<span class="w"> </span><span class="nv">CANDIDATE_POOL_SIZE</span><span class="o">=</span><span class="m">12</span>
+</pre></div>
+</div>
+<p>Default outputs are written under <code class="docutils literal notranslate"><span class="pre">data/output/examples/chat/ensembles/&lt;sweep-directory&gt;/</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">similarity_sweep_results.csv</span></code> (one row per run)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">similarity_bin_summary.json</span></code> (aggregated metrics by shared-interest bin)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">similarity_vs_transcript_size.png</span></code> (scatter plot)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sweep_metadata.json</span></code> (sweep configuration)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">runs/</span></code> (full per-run artifacts from underlying chat runs)</p></li>
+</ul>
+<p>Awkward-mode controls:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CONVERSATION_MODE=awkward</span></code> reduces explicit “find common ground quickly”
+behavior in prompts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PAIRING_STRATEGY=max_dissimilarity</span></code> selects the most dissimilar pair from a
+generated candidate pool.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CANDIDATE_POOL_SIZE</span></code> controls how many candidates are generated before
+selecting the pair (must be <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">2</span></code>; larger values increase chance of sharper
+contrast).</p></li>
+</ul>
+<p>Useful columns in <code class="docutils literal notranslate"><span class="pre">similarity_sweep_results.csv</span></code> for awkward runs:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pair_dissimilarity_score</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">first_shared_interest_round</span></code> (<code class="docutils literal notranslate"><span class="pre">-1</span></code> means no explicit shared-interest marker detected)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">awkward_marker_count</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">disagreement_marker_count</span></code></p></li>
+</ul>
+</section>
+<section id="running-chat-opinion-ensembles">
+<h2>Running Chat + Opinion Ensembles<a class="headerlink" href="#running-chat-opinion-ensembles" title="Link to this heading"></a></h2>
+<p>For multi-run analysis, the ensemble sweep runs many chat+opinion simulations
+across a seed window and aggregates similarity/outcome metrics.</p>
+<p>Run with defaults:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat-opinion-ensemble
+</pre></div>
+</div>
+<p>Run with explicit sweep settings:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat-opinion-ensemble<span class="w"> </span><span class="nv">START_SEED</span><span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">N_RUNS</span><span class="o">=</span><span class="m">50</span><span class="w"> </span><span class="nv">ROUNDS</span><span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="nv">RUN_ID</span><span class="o">=</span>sim_sweep_01
+</pre></div>
+</div>
+<p>Run an awkward, dissimilar pairing sweep:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat-opinion-ensemble<span class="w"> </span><span class="nv">START_SEED</span><span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">N_RUNS</span><span class="o">=</span><span class="m">20</span><span class="w"> </span><span class="nv">ROUNDS</span><span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="nv">RUN_ID</span><span class="o">=</span>sim_sweep_awkward<span class="w"> </span><span class="nv">CONVERSATION_MODE</span><span class="o">=</span>awkward<span class="w"> </span><span class="nv">PAIRING_STRATEGY</span><span class="o">=</span>max_dissimilarity<span class="w"> </span><span class="nv">CANDIDATE_POOL_SIZE</span><span class="o">=</span><span class="m">12</span>
+</pre></div>
+</div>
+<p>Run a sweep with custom drift calibration:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-example-chat-opinion-ensemble<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">START_SEED</span><span class="o">=</span><span class="m">200</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">N_RUNS</span><span class="o">=</span><span class="m">6</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">ROUNDS</span><span class="o">=</span><span class="m">6</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">RUN_ID</span><span class="o">=</span>sweep_mid_normal<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">CONVERSATION_MODE</span><span class="o">=</span>normal<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">PAIRING_STRATEGY</span><span class="o">=</span>random<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">NO_CACHE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">QUESTION_BONUS</span><span class="o">=</span><span class="m">0</span>.12<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">POSITIVE_TOKEN_BONUS</span><span class="o">=</span><span class="m">0</span>.14<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">NEGATIVE_TOKEN_PENALTY</span><span class="o">=</span><span class="m">0</span>.38<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">SHARED_INTEREST_CAP</span><span class="o">=</span><span class="m">0</span>.18
+</pre></div>
+</div>
+<p>Default outputs are written under
+<code class="docutils literal notranslate"><span class="pre">data/output/examples/chat_opinion/ensembles/&lt;sweep-directory&gt;/</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">similarity_sweep_results.csv</span></code> (one row per run)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">similarity_bin_summary.json</span></code> (aggregated metrics by similarity bin)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">similarity_vs_final_opinion.png</span></code> (scatter plot)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sweep_metadata.json</span></code> (sweep configuration)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">runs/</span></code> (full per-run artifacts from underlying chat+opinion runs)</p></li>
+</ul>
+<p>Notes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pair_similarity_score</span></code> blends age similarity, gender similarity, and
+shared-interest overlap.</p></li>
+<li><p>The sweep is deterministic for fixed seeds when cache behavior and model
+backend remain stable.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">NO_CACHE=1</span></code> when you specifically want to observe live-provider
+variability.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CONVERSATION_MODE=awkward</span></code> and <code class="docutils literal notranslate"><span class="pre">PAIRING_STRATEGY=max_dissimilarity</span></code> can
+produce slower rapport formation and more uneven dialogue.</p></li>
+<li><p>Additional per-run columns include <code class="docutils literal notranslate"><span class="pre">pair_dissimilarity_score</span></code>,
+<code class="docutils literal notranslate"><span class="pre">first_shared_interest_round</span></code>, <code class="docutils literal notranslate"><span class="pre">awkward_marker_count</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">disagreement_marker_count</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sweep_metadata.json</span></code> records the drift config used for the full sweep
+(<code class="docutils literal notranslate"><span class="pre">opinion_drift_config</span></code>).</p></li>
+</ul>
+<p>To summarize selected run outputs quickly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>summarize-chat-opinion-runs<span class="w"> </span><span class="nv">INPUTS</span><span class="o">=</span><span class="s1">&#39;--run-id calib_base_normal --run-id calib_mid_normal --run-id calib_base_awkward --run-id calib_mid_awkward&#39;</span>
+</pre></div>
+</div>
+</section>
+<section id="cost-and-hpc-guidance-for-ensembles">
+<h2>Cost and HPC Guidance for Ensembles<a class="headerlink" href="#cost-and-hpc-guidance-for-ensembles" title="Link to this heading"></a></h2>
+<p>Ensemble runs can consume API credits quickly when using hosted LLM services.</p>
+<p>Why this happens:</p>
+<ul class="simple">
+<li><p>Each run creates multiple prompts, and total prompt count scales approximately
+with <code class="docutils literal notranslate"><span class="pre">N_RUNS</span> <span class="pre">x</span> <span class="pre">ROUNDS</span></code>.</p></li>
+<li><p>Conversation histories diverge quickly across seeds, so cache hits are often
+limited in ensemble workloads.</p></li>
+<li><p>Running with <code class="docutils literal notranslate"><span class="pre">NO_CACHE=1</span></code> sends every prompt live to the provider.</p></li>
+</ul>
+<p>Recommended practice:</p>
+<ul class="simple">
+<li><p>Start with very small pilots (for example <code class="docutils literal notranslate"><span class="pre">N_RUNS=3</span></code> to <code class="docutils literal notranslate"><span class="pre">N_RUNS=10</span></code>) before
+scaling.</p></li>
+<li><p>Prefer local LLM execution for larger sweeps where possible.</p></li>
+<li><p>If you have access to HPC resources, use them for local-model ensembles and
+reserve hosted APIs for targeted validation runs.</p></li>
+<li><p>Keep hosted and local comparison runs aligned on configuration (seed windows,
+rounds, model settings, cache mode).</p></li>
+</ul>
+<p>Suggested staged workflow:</p>
+<ol class="arabic simple">
+<li><p>Run a small hosted baseline for <code class="docutils literal notranslate"><span class="pre">chat</span></code> and <code class="docutils literal notranslate"><span class="pre">chat_opinion</span></code> ensembles.</p></li>
+<li><p>Run matching local/HPC ensembles with the same seed window.</p></li>
+<li><p>Compare aggregate outputs (<code class="docutils literal notranslate"><span class="pre">similarity_sweep_results.csv</span></code>, bin summaries,
+plots) across environments.</p></li>
+<li><p>Scale up only after confirming the signal you care about is stable.</p></li>
+</ol>
+</section>
+<section id="compare-hosted-vs-hpc-ensembles">
+<h2>Compare Hosted vs HPC Ensembles<a class="headerlink" href="#compare-hosted-vs-hpc-ensembles" title="Link to this heading"></a></h2>
+<p>Use the comparison utility to quantify differences between two sweep directories
+(for example hosted API vs local/HPC model runs):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>compare-ensemble-sweeps<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">SWEEP_A</span><span class="o">=</span>data/output/examples/chat/ensembles/chat_small_01<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">SWEEP_B</span><span class="o">=</span>data/output/examples/chat/ensembles/chat_hpc_01<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">LABEL_A</span><span class="o">=</span>hosted<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">LABEL_B</span><span class="o">=</span>hpc<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">RUN_ID</span><span class="o">=</span>chat_compare_01
+</pre></div>
+</div>
+<p>You can also compare chat_opinion sweeps the same way by pointing <code class="docutils literal notranslate"><span class="pre">SWEEP_A</span></code> and
+<code class="docutils literal notranslate"><span class="pre">SWEEP_B</span></code> to chat_opinion ensemble directories.</p>
+<p>Outputs are written under
+<code class="docutils literal notranslate"><span class="pre">data/output/examples/ensembles/compare/&lt;comparison-directory&gt;/</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">comparison_report.json</span></code> (machine-readable deltas and per-bin comparisons)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">comparison_summary.txt</span></code> (quick human-readable summary)</p></li>
+</ul>
+<p>Interpretation tip:</p>
+<ul class="simple">
+<li><p>Treat exact transcript equality as non-goal across hosted vs local/HPC
+models.</p></li>
+<li><p>Focus on aggregate deltas in shared metrics (for example means and
+variability) and similarity-bin behavior.</p></li>
+</ul>
+</section>
+<section id="compare-individual-hpc-chat-runs">
+<h2>Compare Individual HPC Chat Runs<a class="headerlink" href="#compare-individual-hpc-chat-runs" title="Link to this heading"></a></h2>
+<p>When comparing two individual HPC chat run directories (for example same seed
+across different server initializations), use:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>compare-hpc-chat-runs<span class="w"> </span><span class="nv">RUN_A</span><span class="o">=</span>run_511621<span class="w"> </span><span class="nv">RUN_B</span><span class="o">=</span>run_511679
+</pre></div>
+</div>
+<p>You can also pass full paths:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>compare-hpc-chat-runs<span class="w"> </span><span class="nv">RUN_A</span><span class="o">=</span>/path/to/run_511621<span class="w"> </span><span class="nv">RUN_B</span><span class="o">=</span>/path/to/run_511679
+</pre></div>
+</div>
+<p>If needed, override working directory resolution used for job IDs and
+<code class="docutils literal notranslate"><span class="pre">run_&lt;id&gt;</span></code> values:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>compare-hpc-chat-runs<span class="w"> </span><span class="nv">RUN_A</span><span class="o">=</span><span class="m">511621</span><span class="w"> </span><span class="nv">RUN_B</span><span class="o">=</span><span class="m">511679</span><span class="w"> </span><span class="nv">WORKING_DIR</span><span class="o">=</span>/flash-calder/users/&lt;user&gt;/gabm
+</pre></div>
+</div>
+<p>To generate markdown rows for reproducibility stress/concurrency summaries:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>summarize-hpc-concurrency<span class="w"> </span><span class="nv">INPUTS</span><span class="o">=</span><span class="s1">&#39;--header --job-id 511621 --job-id 511679&#39;</span>
+</pre></div>
+</div>
+<p>To generate a single markdown report that includes run manifest details,
+pairwise comparison summaries, and concurrency rows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>report-hpc-chat-runs<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">INPUTS</span><span class="o">=</span><span class="s1">&#39;--run /path/to/run_835891 --run /path/to/run_836062 --run /path/to/run_836067 --run /path/to/run_839326 --run /path/to/run_839328 --run /path/to/run_839329 --title Calder_HPC_reproducibility_report_Qwen3-14B&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">OUTPUT</span><span class="o">=</span>data/output/examples/chat/hpc/Calder/repro_report.md
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Local_LLM_Setup_Guide.html" class="btn btn-neutral float-left" title="Local LLM Setup Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Runtime_Planning_and_Benchmarking.html" class="btn btn-neutral float-right" title="Runtime Planning and Benchmarking" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

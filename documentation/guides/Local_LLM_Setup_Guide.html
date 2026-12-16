@@ -1,0 +1,288 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local LLM Setup Guide &mdash; GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Running Chat Ensembles and HPC Comparisons" href="experiments/Running_Chat_Ensembles.html" />
+    <link rel="prev" title="Running On HPC Systems" href="hpc/Running_On_HPC_Systems.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">Documentation Directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../handovers/HANDOVER_2026-11-10.html">Handover Note (2026-11-10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reproducibility/REPRODUCIBILITY_QWEN3_14B.html">Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release/RELEASE_PREP.html">Release Preparation (0.6 track)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hpc/Running_On_HPC_Systems.html">Running On HPC Systems</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Local LLM Setup Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#install-local-llm-dependencies-for-gabm">1) Install local LLM dependencies for GABM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#install-and-verify-your-local-backend-worked-example-ollama">2) Install and verify your local backend (worked example: Ollama)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#start-a-local-openai-compatible-server">3) Start a local OpenAI-compatible server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#run-the-chat-example-against-your-local-endpoint">4) Run the chat example against your local endpoint</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#what-to-expect-from-a-successful-run">What to expect from a successful run</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#optional-keep-local-settings-in-environment-variables">5) Optional: keep local settings in environment variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#using-another-openai-compatible-local-backend">6) Using another OpenAI-compatible local backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#runtime-planning-and-scaling-guidance">7) Runtime planning and scaling guidance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#notes">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="experiments/Running_Chat_Ensembles.html">Running Chat Ensembles and HPC Comparisons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="experiments/Runtime_Planning_and_Benchmarking.html">Runtime Planning and Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../requirements-local-llm.html">Requirements for Local LLMs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Hugging_Face.html">Hugging Face Model Usage Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../planning/ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history/DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../publication/JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.html">gabm.abm package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.agent.html">gabm.abm.agent module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.attribute.html">gabm.abm.attribute module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.environment.html">gabm.abm.environment module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.group.html">gabm.abm.group module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.networks.html">gabm.abm.networks module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.survey.html">gabm.abm.survey module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.attributes.html">gabm.abm.attributes package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.democracy.html">gabm.abm.democracy package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.core.html">gabm.core package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.core.environment.html">gabm.core.environment module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.core.id.html">gabm.core.id module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.html">gabm.io package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.read_data.html">gabm.io.read_data module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.html">gabm.io.llm package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.apertus.html">gabm.io.llm.apertus module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.deepseek.html">gabm.io.llm.deepseek module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.genai.html">gabm.io.llm.genai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.llm_service.html">gabm.io.llm.llm_service module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.openai.html">gabm.io.llm.openai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.publicai.html">gabm.io.llm.publicai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.utils.html">gabm.io.llm.utils module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.utils.html">gabm.utils package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.utils.logging.html">gabm.utils.logging module</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Local LLM Setup Guide</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/documentation/guides/Local_LLM_Setup_Guide.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="local-llm-setup-guide">
+<h1>Local LLM Setup Guide<a class="headerlink" href="#local-llm-setup-guide" title="Link to this heading"></a></h1>
+<p>This guide describes how to run GABM against a local LLM server.
+GABM uses an OpenAI-compatible API surface, so any compatible local backend can
+be used (for example Ollama, vLLM, llama.cpp, LM Studio, and others) by setting:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">OPENAI_BASE_URL</span></code> to your local endpoint</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--model</span></code> to the backend’s model identifier</p></li>
+</ul>
+<p>The worked example below uses <a class="reference external" href="https://ollama.com/">Ollama</a>, since it is a
+common local development path.</p>
+<section id="install-local-llm-dependencies-for-gabm">
+<h2>1) Install local LLM dependencies for GABM<a class="headerlink" href="#install-local-llm-dependencies-for-gabm" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>gabm<span class="o">[</span>llm-local<span class="o">]</span>
+</pre></div>
+</div>
+<p>or:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-local-llm.txt
+</pre></div>
+</div>
+</section>
+<section id="install-and-verify-your-local-backend-worked-example-ollama">
+<h2>2) Install and verify your local backend (worked example: Ollama)<a class="headerlink" href="#install-and-verify-your-local-backend-worked-example-ollama" title="Link to this heading"></a></h2>
+<p>Install Ollama from:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://ollama.com/download">https://ollama.com/download</a></p></li>
+</ul>
+<p>Verify installation:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ollama<span class="w"> </span>--version
+</pre></div>
+</div>
+<p>If this command fails, finish Ollama installation before continuing.</p>
+</section>
+<section id="start-a-local-openai-compatible-server">
+<h2>3) Start a local OpenAI-compatible server<a class="headerlink" href="#start-a-local-openai-compatible-server" title="Link to this heading"></a></h2>
+<p>Example with Ollama:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ollama<span class="w"> </span>pull<span class="w"> </span>qwen3:8b
+ollama<span class="w"> </span>serve
+</pre></div>
+</div>
+<p>Check from another terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://127.0.0.1:11434/v1/models
+</pre></div>
+</div>
+<p>If the endpoint returns model JSON, the server is ready.</p>
+</section>
+<section id="run-the-chat-example-against-your-local-endpoint">
+<h2>4) Run the chat example against your local endpoint<a class="headerlink" href="#run-the-chat-example-against-your-local-endpoint" title="Link to this heading"></a></h2>
+<p>Set <code class="docutils literal notranslate"><span class="pre">OPENAI_BASE_URL</span></code> to your local endpoint and provide an API key/token string
+accepted by the endpoint (for Ollama, a placeholder token such as <code class="docutils literal notranslate"><span class="pre">ollama</span></code> is
+typically sufficient):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">OPENAI_BASE_URL</span><span class="o">=</span>http://127.0.0.1:11434/v1<span class="w"> </span><span class="se">\</span>
+<span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python3<span class="w"> </span>src/gabm/examples/chat/sim.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--llm-service<span class="w"> </span>openai<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model<span class="w"> </span>qwen3:8b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--api-key<span class="w"> </span>ollama<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--seed<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--year<span class="w"> </span><span class="m">2026</span>
+</pre></div>
+</div>
+<p>The same <code class="docutils literal notranslate"><span class="pre">OPENAI_BASE_URL</span></code> pattern also applies to:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">src/gabm/examples/chat/ensembles/similarity_sweep.py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/gabm/examples/chat_opinion/sim.py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/gabm/examples/chat_opinion/ensembles/similarity_sweep.py</span></code></p></li>
+</ul>
+<section id="what-to-expect-from-a-successful-run">
+<h3>What to expect from a successful run<a class="headerlink" href="#what-to-expect-from-a-successful-run" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Console output includes agent summaries and per-round lines (for example
+<code class="docutils literal notranslate"><span class="pre">Round</span> <span class="pre">1:</span> <span class="pre">...</span></code> through <code class="docutils literal notranslate"><span class="pre">Round</span> <span class="pre">4:</span> <span class="pre">...</span></code> in the default chat example).</p></li>
+<li><p>Chat example artifacts are written under
+<code class="docutils literal notranslate"><span class="pre">data/output/examples/chat/&lt;run-id-or-generated-id&gt;/</span></code>.</p></li>
+<li><p>Chat-opinion artifacts are written under
+<code class="docutils literal notranslate"><span class="pre">data/output/examples/chat_opinion/&lt;run-id-or-generated-id&gt;/</span></code>.</p></li>
+<li><p>Request/response cache entries are appended to
+<code class="docutils literal notranslate"><span class="pre">data/llm/openai/prompt_response_cache.jsonl</span></code> unless <code class="docutils literal notranslate"><span class="pre">--no-cache</span></code> is used.</p></li>
+</ul>
+</section>
+</section>
+<section id="optional-keep-local-settings-in-environment-variables">
+<h2>5) Optional: keep local settings in environment variables<a class="headerlink" href="#optional-keep-local-settings-in-environment-variables" title="Link to this heading"></a></h2>
+<p>For repeated runs, export the endpoint once:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_BASE_URL</span><span class="o">=</span>http://127.0.0.1:11434/v1
+</pre></div>
+</div>
+<p>Then use your usual commands while passing a local model name and API key.</p>
+</section>
+<section id="using-another-openai-compatible-local-backend">
+<h2>6) Using another OpenAI-compatible local backend<a class="headerlink" href="#using-another-openai-compatible-local-backend" title="Link to this heading"></a></h2>
+<p>If you prefer a backend other than Ollama:</p>
+<ol class="arabic simple">
+<li><p>Start that backend’s server.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">OPENAI_BASE_URL</span></code> to its <code class="docutils literal notranslate"><span class="pre">/v1</span></code> endpoint.</p></li>
+<li><p>Use its model identifier in <code class="docutils literal notranslate"><span class="pre">--model</span></code>.</p></li>
+</ol>
+<p>The GABM command shape is unchanged.</p>
+</section>
+<section id="runtime-planning-and-scaling-guidance">
+<h2>7) Runtime planning and scaling guidance<a class="headerlink" href="#runtime-planning-and-scaling-guidance" title="Link to this heading"></a></h2>
+<p>For runtime estimation, benchmark logging, and guidance on whether to run
+locally, on hosted APIs, on HPC, or on cloud infrastructure, see:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="experiments/Runtime_Planning_and_Benchmarking.html"><span class="std std-doc">experiments/Runtime_Planning_and_Benchmarking.md</span></a></p></li>
+</ul>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">OPENAI_BASE_URL</span></code> is optional. If omitted, the OpenAI SDK default endpoint is
+used.</p></li>
+<li><p>In typical local setups, Ollama runs as a single daemon process. If another
+long-running Ollama workload is active, wait for it to complete before
+starting a new one in the same user/session environment.</p></li>
+<li><p>For Hugging Face-hosted local model workflows, see <a class="reference internal" href="Hugging_Face.html"><span class="std std-doc">Hugging_Face.md</span></a>.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="hpc/Running_On_HPC_Systems.html" class="btn btn-neutral float-left" title="Running On HPC Systems" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="experiments/Running_Chat_Ensembles.html" class="btn btn-neutral float-right" title="Running Chat Ensembles and HPC Comparisons" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

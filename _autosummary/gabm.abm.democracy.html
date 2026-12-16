@@ -20,7 +20,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="gabm.abm.democracy.elections package" href="gabm.abm.democracy.elections.html" />
-    <link rel="prev" title="gabm.abm.attributes.wealth module" href="gabm.abm.attributes.wealth.html" /> 
+    <link rel="prev" title="gabm.abm.data.names_ons module" href="gabm.abm.data.names_ons.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -50,15 +50,23 @@
 <li class="toctree-l1"><a class="reference internal" href="../USER_GUIDE.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../DEV_GUIDE.html">Developer Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/README.html">Documentation Directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/handovers/HANDOVER_2026-11-10.html">Handover Note (2026-11-10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/reproducibility/REPRODUCIBILITY_QWEN3_14B.html">Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/release/RELEASE_PREP.html">Release Preparation (0.6 track)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/guides/hpc/Running_On_HPC_Systems.html">Running On HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/guides/Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/guides/experiments/Running_Chat_Ensembles.html">Running Chat Ensembles and HPC Comparisons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/guides/experiments/Runtime_Planning_and_Benchmarking.html">Runtime Planning and Benchmarking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../requirements-dev.html">Requirements (Developer)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../requirements-local-llm.html">Requirements for Local LLMs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../API_KEYS.html">API Key Setup</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../HUGGING_FACE.html">Hugging Face Model Usage Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/guides/Hugging_Face.html">Hugging Face Model Usage Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/planning/ROADMAP.html">Roadmap</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../CHANGE_LOG.html">Change Log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../DEVELOPMENT_HISTORY.html">Development History</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/history/DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/publication/JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../SECURITY.html">Security and Code of Conduct Reporting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../CONTACT.html">Contact</a></li>
 </ul>
@@ -69,6 +77,7 @@
 <li class="toctree-l1"><a class="reference internal" href="gabm.abm.attribute.html">gabm.abm.attribute module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gabm.abm.environment.html">gabm.abm.environment module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gabm.abm.group.html">gabm.abm.group module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gabm.abm.networks.html">gabm.abm.networks module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gabm.abm.survey.html">gabm.abm.survey module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gabm.abm.attributes.html">gabm.abm.attributes package</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">gabm.abm.democracy package</a><ul>
@@ -154,6 +163,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="gabm.abm.democracy.candidate.html">gabm.abm.democracy.candidate module</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="gabm.abm.democracy.candidate.html#gabm.abm.democracy.candidate.Candidate"><code class="docutils literal notranslate"><span class="pre">Candidate</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="gabm.abm.democracy.candidate.html#gabm.abm.democracy.candidate.CandidateID"><code class="docutils literal notranslate"><span class="pre">CandidateID</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="gabm.abm.democracy.election.html">gabm.abm.democracy.election module</a><ul>
@@ -183,7 +193,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="gabm.abm.attributes.wealth.html" class="btn btn-neutral float-left" title="gabm.abm.attributes.wealth module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="gabm.abm.data.names_ons.html" class="btn btn-neutral float-left" title="gabm.abm.data.names_ons module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="gabm.abm.democracy.elections.html" class="btn btn-neutral float-right" title="gabm.abm.democracy.elections package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

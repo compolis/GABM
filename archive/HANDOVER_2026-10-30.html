@@ -1,0 +1,281 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handover Note (2026-10-30) &mdash; GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/README.html">Documentation Directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/handovers/HANDOVER_2026-11-10.html">Handover Note (2026-11-10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/reproducibility/REPRODUCIBILITY_QWEN3_14B.html">Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/release/RELEASE_PREP.html">Release Preparation (0.6 track)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/guides/hpc/Running_On_HPC_Systems.html">Running On HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/guides/Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/guides/experiments/Running_Chat_Ensembles.html">Running Chat Ensembles and HPC Comparisons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/guides/experiments/Runtime_Planning_and_Benchmarking.html">Runtime Planning and Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-local-llm.html">Requirements for Local LLMs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/guides/Hugging_Face.html">Hugging Face Model Usage Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/planning/ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/history/DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation/publication/JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.abm.html">gabm.abm package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.abm.agent.html">gabm.abm.agent module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.abm.attribute.html">gabm.abm.attribute module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.abm.environment.html">gabm.abm.environment module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.abm.group.html">gabm.abm.group module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.abm.networks.html">gabm.abm.networks module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.abm.survey.html">gabm.abm.survey module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.abm.attributes.html">gabm.abm.attributes package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.abm.democracy.html">gabm.abm.democracy package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.core.html">gabm.core package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.core.environment.html">gabm.core.environment module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.core.id.html">gabm.core.id module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.io.html">gabm.io package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.io.read_data.html">gabm.io.read_data module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.io.llm.html">gabm.io.llm package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.io.llm.apertus.html">gabm.io.llm.apertus module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.io.llm.deepseek.html">gabm.io.llm.deepseek module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.io.llm.genai.html">gabm.io.llm.genai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.io.llm.llm_service.html">gabm.io.llm.llm_service module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.io.llm.openai.html">gabm.io.llm.openai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.io.llm.publicai.html">gabm.io.llm.publicai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.io.llm.utils.html">gabm.io.llm.utils module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.utils.html">gabm.utils package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/gabm.utils.logging.html">gabm.utils.logging module</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Handover Note (2026-10-30)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/archive/HANDOVER_2026-10-30.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="handover-note-2026-10-30">
+<h1>Handover Note (2026-10-30)<a class="headerlink" href="#handover-note-2026-10-30" title="Link to this heading"></a></h1>
+<p>This note captures a historical snapshot of the Calder/HPC reproducibility workstream as of 2026-10-30.</p>
+<blockquote>
+<div><p><strong>Status:</strong> archival snapshot (not the canonical day-to-day runbook).</p>
+<p>For current work:</p>
+<ul class="simple">
+<li><p>protocol + results tracking: <code class="docutils literal notranslate"><span class="pre">../documentation/reproducibility/REPRODUCIBILITY_QWEN3_14B.md</span></code></p></li>
+<li><p>release evidence gate/checklist: <code class="docutils literal notranslate"><span class="pre">../documentation/release/RELEASE_PREP.md</span></code></p></li>
+<li><p>restart pointers and developer workflow: <code class="docutils literal notranslate"><span class="pre">DEV_GUIDE.md</span></code> (<code class="docutils literal notranslate"><span class="pre">Resume</span> <span class="pre">This</span> <span class="pre">Workstream</span></code>)</p></li>
+</ul>
+</div></blockquote>
+<section id="current-branch-and-checkpoint-commits">
+<h2>Current branch and checkpoint commits<a class="headerlink" href="#current-branch-and-checkpoint-commits" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Branch: <code class="docutils literal notranslate"><span class="pre">feature/ubi-example-llm-wip</span></code></p></li>
+<li><p>Checkpoint commit (docs + tools): <code class="docutils literal notranslate"><span class="pre">a17251b</span></code></p></li>
+<li><p>Checkpoint commit (resume pointers in dev guide): <code class="docutils literal notranslate"><span class="pre">5b5c88b</span></code></p></li>
+</ul>
+</section>
+<section id="what-was-completed-this-week">
+<h2>What was completed this week<a class="headerlink" href="#what-was-completed-this-week" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Added Qwen3-14B reproducibility protocol and experiment matrix:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">../documentation/reproducibility/REPRODUCIBILITY_QWEN3_14B.md</span></code></p></li>
+</ul>
+</li>
+<li><p>Updated release prep to require Qwen3-14B reproducibility evidence:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">../documentation/release/RELEASE_PREP.md</span></code></p></li>
+</ul>
+</li>
+<li><p>Added reproducibility analysis helper scripts:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/analysis/chat/compare_chat_runs.py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/analysis/chat/generate_concurrency_rows.py</span></code></p></li>
+</ul>
+</li>
+<li><p>Added concurrent launcher for one-server-many-clients testing:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/chat/run_chat_concurrency.sh</span></code></p></li>
+</ul>
+</li>
+<li><p>Added dedicated ensemble wrapper:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/chat/run_chat_concurrency.sh</span></code> (run with <code class="docutils literal notranslate"><span class="pre">--n-runs</span></code>/<code class="docutils literal notranslate"><span class="pre">--concurrency</span></code>)</p></li>
+</ul>
+</li>
+<li><p>Added roadmap item for 0.4 Python migration of shell comparison tooling:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">../documentation/planning/ROADMAP.md</span></code></p></li>
+</ul>
+</li>
+<li><p>Added developer-guide restart pointers:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">DEV_GUIDE.md</span></code> (<code class="docutils literal notranslate"><span class="pre">Resume</span> <span class="pre">This</span> <span class="pre">Workstream</span></code>)</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="main-objective-in-progress">
+<h2>Main objective in progress<a class="headerlink" href="#main-objective-in-progress" title="Link to this heading"></a></h2>
+<p>Establish practical reproducibility behavior for local/HPC LLM serving (Qwen3-14B first), including:</p>
+<ol class="arabic simple">
+<li><p>Same-instance determinism (fixed seeds).</p></li>
+<li><p>Cross-initialization determinism (fresh server start).</p></li>
+<li><p>Diversity under seed-window ensembles.</p></li>
+<li><p>Concurrency/stress behavior and practical ceiling.</p></li>
+</ol>
+</section>
+<section id="suggested-first-steps-next-week">
+<h2>Suggested first steps next week<a class="headerlink" href="#suggested-first-steps-next-week" title="Link to this heading"></a></h2>
+<p>These were the suggested steps at the time of handover and are kept for historical context:</p>
+<ol class="arabic simple">
+<li><p>Identify finished Calder job IDs for reproducibility runs.</p></li>
+<li><p>Compare paired determinism jobs:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/analysis/chat/compare_chat_runs.py<span class="w"> </span>--run-a<span class="w"> </span>&lt;job_id_a&gt;<span class="w"> </span>--run-b<span class="w"> </span>&lt;job_id_b&gt;
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>Generate markdown rows for stress-summary table:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/analysis/chat/generate_concurrency_rows.py<span class="w"> </span>--header<span class="w"> </span>--job-id<span class="w"> </span>&lt;job_id_1&gt;<span class="w"> </span>--job-id<span class="w"> </span>&lt;job_id_2&gt;
+</pre></div>
+</div>
+<ol class="arabic simple" start="4">
+<li><p>Paste outputs into:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">../documentation/reproducibility/REPRODUCIBILITY_QWEN3_14B.md</span></code></p></li>
+</ul>
+</li>
+<li><p>Update release evidence checklist in:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">../documentation/release/RELEASE_PREP.md</span></code></p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="key-files-to-open-first-when-resuming">
+<h2>Key files to open first when resuming<a class="headerlink" href="#key-files-to-open-first-when-resuming" title="Link to this heading"></a></h2>
+<p>Historical list used at handover time:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">DEV_GUIDE.md</span></code> (Resume This Workstream)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">../documentation/release/RELEASE_PREP.md</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">../documentation/reproducibility/REPRODUCIBILITY_QWEN3_14B.md</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/chat/run_chat_concurrency.sh</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/analysis/chat/compare_chat_runs.py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/analysis/chat/generate_concurrency_rows.py</span></code></p></li>
+</ol>
+</section>
+<section id="notes-and-caveats">
+<h2>Notes and caveats<a class="headerlink" href="#notes-and-caveats" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Current reproducibility testing intent is live inference behavior; concurrent launcher defaults to no-cache mode.</p></li>
+<li><p>Exact reproducibility may not be guaranteed even with fixed seeds; release evidence should report exact-match rates and practical stability, not only binary pass/fail.</p></li>
+<li><p>Comparison utilities support job IDs and explicit run paths.</p></li>
+</ul>
+</section>
+<section id="optional-follow-up-improvements">
+<h2>Optional follow-up improvements<a class="headerlink" href="#optional-follow-up-improvements" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Add Python equivalents of shell comparison scripts (planned in <code class="docutils literal notranslate"><span class="pre">../documentation/planning/ROADMAP.md</span></code> for 0.4).</p></li>
+<li><p>Add automated extraction of determinism summary into a single report artifact.</p></li>
+<li><p>Add a small CI smoke check for script argument parsing/help output.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

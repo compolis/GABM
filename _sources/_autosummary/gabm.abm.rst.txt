@@ -8,6 +8,7 @@ Subpackages
    :maxdepth: 4
 
    gabm.abm.attributes
+   gabm.abm.data
    gabm.abm.democracy
 
 Submodules
@@ -20,6 +21,7 @@ Submodules
    gabm.abm.attribute
    gabm.abm.environment
    gabm.abm.group
+   gabm.abm.networks
    gabm.abm.survey
 
 Module contents

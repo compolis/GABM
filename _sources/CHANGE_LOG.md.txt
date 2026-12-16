@@ -1,18 +1,141 @@
 # Change Log
 
-
-## Table of Contents
-- [Overview](#overview)
-- [0.2.6 - 2026-02-20](#026---2026-02-20)
-- [0.2.5 - 2026-02-19](#025---2026-02-19)
-- [0.2.2 - 2026-02-18](#022---2026-02-18)
-- [0.2.0 - 2026-02-17](#020---2026-02-17)
-- [0.1.1 - 2026-02-11](#011---2026-02-11)
-- [0.1.0 - 2026-02-06](#010---2026-02-06)
-
-
-## Overview
 A summary of changes are documented in this file.
+
+## [unreleased]
+- **Safer branch cleanup workflow.** Added Makefile preview targets
+  `git-prune-local-preview` and `git-prune-origin-preview` so merged-branch
+  candidates can be inspected before deletion. Updated
+  [DEV_GUIDE.md](DEV_GUIDE.md) to document preview-first cleanup and to state
+  explicitly that changes should be made on feature branches and merged via PR
+  (no direct commits to `main`) to keep `main` stable.
+- **gh-pages deploy reliability and asset serving notes.** Documented in
+  [DEV_GUIDE.md](DEV_GUIDE.md) that `make gh-pages-deploy` can bootstrap a
+  missing `gh-pages` branch and should write a `.nojekyll` marker at the
+  published root so GitHub Pages serves Sphinx underscore paths such as
+  `_static/`.
+
+## [0.6.2] - 2026-11-15
+- Fixed `python3 -m gabm --mode example` crash by supplying required
+  `gender_id` when creating demo `Person` agents in `gabm.__main__.run_example`.
+
+
+## [0.6.1] - 2026-11-15
+- Fixed installed-runtime defaults for ONS-backed person naming by packaging
+  `gabm.abm.data` CSV resources and resolving default ONS paths from package
+  data first (with repository-layout fallback), preventing
+  `python3 -m gabm` `FileNotFoundError` on missing
+  `names_england_wales_ons_{male,female}.csv`.
+- Added per-HPC defaults files at `scripts/hpc/aire/variables.sh` and
+  `scripts/hpc/calder/variables.sh` with shared variable names
+  (`VLLM_VERSION`, `VLLM_SIF`, `DEFAULT_WORKING_DIR`, `DEFAULT_CONDA_ENV`).
+- Updated Aire/Calder HPC launch scripts to source per-system `variables.sh`
+  files and use explicit version-pinned vLLM OpenAI SIF defaults rather than
+  latest/unversioned image guidance.
+- Clarified HPC operational docs with a script selection guide in
+  `documentation/guides/hpc/Running_On_HPC_Systems.md`, including wrapper/entrypoint
+  roles and guidance for adding variables files for new HPC systems.
+- Updated reproducibility/release notes to align with version-specific vLLM SIF
+  usage on Aire and Calder.
+- Added `documentation/guides/Local_LLM_Setup_Guide.md` with an Ollama/local
+  OpenAI-compatible workflow and added `OPENAI_BASE_URL` support in
+  `gabm.io.llm.openai.OpenAIService` so local endpoints can be targeted without
+  code edits.
+- Split cross-platform runtime planning and benchmark guidance into
+  `documentation/guides/experiments/Runtime_Planning_and_Benchmarking.md`,
+  and kept `documentation/guides/Local_LLM_Setup_Guide.md` focused on local
+  setup/execution steps.
+- Updated `gabm.__main__` mode behavior so `auto` prefers `chat_opinion` when
+  LLM credentials or `OPENAI_BASE_URL` are configured, and made `survey` a
+  backward-compatible alias for `chat_opinion` instead of a placeholder error.
+
+
+## [0.6.0] - 2026-11-15
+- Added optional `execute_two_stage_question` and immutable
+  `TwoStageSurveyResult` in `gabm.abm.survey`, with injected chat, exact prompt
+  preservation, and an intermediate reasoning-recording callback. Existing
+  survey APIs and transport behaviour are unchanged.
+- Expanded generic network regression tests for feature similarity and missing
+  values, diagnostics metrics, timeout handling and size caps, and exact seeded
+  component bridges.
+- Reorganized authored documentation under `documentation/` with topic-specific
+  subdirectories (`handovers`, `reproducibility`, `release`, `hpc`,
+  `planning`, `history`, `publication`) and updated cross-links/Sphinx
+  navigation to match.
+- Moved Calder chat concurrency launcher to
+  `scripts/hpc/calder/chat/run_chat_concurrency.sh` and added
+  `scripts/hpc/calder/chat_opinion/run_chat_opinion_concurrency.sh` wrapper for
+  `chat_opinion` runs.
+- Expanded roadmap 0.6 scope with release-target detail for calibrated
+  `chat_opinion` workflows and associated evidence expectations.
+- Fixed Calder concurrent launcher worker throttling so client concurrency counts
+  only simulation workers (not background server/monitor processes), preventing
+  fixed-seed runs from stalling after the first worker.
+- Added Aire concurrent chat launchers at
+  `scripts/hpc/aire/chat/run_chat_concurrency.sh` and
+  `scripts/hpc/aire/chat_opinion/run_chat_opinion_concurrency.sh`, including
+  node-local scratch stage-in/out for run data.
+- Added canonical generic HPC concurrency entrypoints
+  (`scripts/hpc/calder/run_concurrency.sh`,
+  `scripts/hpc/aire/run_concurrency.sh`) while retaining existing `chat/` and
+  `chat_opinion/` launcher paths as compatibility wrappers.
+- Consolidated Calder/Aire one-time HPC setup guidance into
+  `documentation/guides/hpc/Running_On_HPC_Systems.md` and removed the redundant
+  `RunningApertusOnCalder.md` docs.
+- Added `scripts/hpc/aire/run_concurrency_flash.sh` to stage heavy Aire assets
+  (SIF/model) to `/flash` for NVMe-local execution and sync outputs back to
+  persistent scratch before job completion.
+- Fixed Aire flash launcher base-path defaults to avoid unwritable
+  `/flash/$USER` assumptions by preferring writable job flash paths
+  (e.g. `$TMP_SHARED`/`/mnt/flash/tmp/job.<JOB-ID>`) and emitting clearer
+  configuration guidance when no writable flash path is available.
+- Added per-job flash timing metrics in the Aire flash launcher
+  (`flash_stage_timing.log`) capturing stage-in model/SIF durations, core run
+  duration, stage-out duration, and total elapsed time for performance
+  comparisons against non-flash runs.
+
+
+## [0.5.0] - 2026-11-09
+- Version bump release (`0.4.1` → `0.5.0`) with no additional functional
+  changes recorded in the changelog.
+
+
+## [0.4.1] - 2026-11-09
+- Version bump release (`0.4.0` → `0.4.1`) with no additional functional
+  changes recorded in the changelog.
+
+
+## [0.4.0] 2026-11-09
+- Added generic seeded network builders, structural diagnostics, and
+  connectivity repair in `gabm.abm.networks`. Declared their runtime
+  dependencies and documented the API; downstream CAG wiring remains pending
+  publication of a new GABM release.
+
+
+## [0.3.0] - 2026-10-23
+- Added layered trait state in `Person`:
+  - immutable canonical `initial_trait_values` (Big Five defaults);
+  - mutable `base_traits` for simulation evolution;
+  - typed `TraitBeliefState` for self, other, and higher-order trait beliefs.
+- Added `export_trait_state()` and `import_trait_state()` for reproducible trait-state checkpointing.
+- Added `reflect_on_traits()` to update mutable base traits toward self-trait opinions.
+- Extended tests for reproducible trait generation, trait immutability/mutability layers, trait belief hierarchy, reflection behavior, and state roundtrips.
+- Updated `README.md` and `USER_GUIDE.md` with trait-state modeling guidance.
+- Added/expanded chat example operation:
+  - standardized chat command (`run-example-chat`) and metadata-rich output artifacts;
+  - OpenAI request seed (`llm_seed`) handling and `system_fingerprint` capture;
+  - cache bypass mode (`--no-cache`) to force live prompting.
+- Added richer `chat_opinion` example with opinion trajectories and plot artifacts.
+- Added ensemble workflows for `chat` and `chat_opinion` examples:
+  - per-example `ensembles` source/test/output structure;
+  - seed-window sweep runners with CSV/JSON/plot outputs;
+  - aggregate sweep comparison utility for hosted-vs-HPC analysis.
+- Added awkward-conversation controls and dissimilar-pair selection options for stress-testing interaction dynamics in `chat` and `chat_opinion`.
+- Improved temporal realism APIs:
+  - `Person` support for exact DOB, year-of-birth, exact age, and age ranges;
+  - sub-year environment date stepping and birthday-event helpers.
+- Updated application entry behavior in `__main__.py` with `auto` mode defaulting to chat when LLM credentials are configured.
+- Reorganized HPC operational scripts under `scripts/hpc/` with compatibility wrapper retained at repository root for existing workflows.
 
 
 ## [0.2.6] - 2026-02-20

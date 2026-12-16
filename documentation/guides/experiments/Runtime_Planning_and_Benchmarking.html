@@ -1,0 +1,246 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runtime Planning and Benchmarking &mdash; GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Requirements (Developer)" href="../../../requirements-dev.html" />
+    <link rel="prev" title="Running Chat Ensembles and HPC Comparisons" href="Running_Chat_Ensembles.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../README.html">Documentation Directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../handovers/HANDOVER_2026-11-10.html">Handover Note (2026-11-10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reproducibility/REPRODUCIBILITY_QWEN3_14B.html">Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release/RELEASE_PREP.html">Release Preparation (0.6 track)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hpc/Running_On_HPC_Systems.html">Running On HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Running_Chat_Ensembles.html">Running Chat Ensembles and HPC Comparisons</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Runtime Planning and Benchmarking</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#quick-runtime-estimate-from-a-pilot">1) Quick runtime estimate from a pilot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#practical-decision-framework">2) Practical decision framework</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#long-run-reliability-guidance">3) Long-run reliability guidance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#benchmark-log-template">4) Benchmark log template</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../requirements-local-llm.html">Requirements for Local LLMs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Hugging_Face.html">Hugging Face Model Usage Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../planning/ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../history/DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../publication/JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.html">gabm.abm package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.agent.html">gabm.abm.agent module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.attribute.html">gabm.abm.attribute module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.environment.html">gabm.abm.environment module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.group.html">gabm.abm.group module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.networks.html">gabm.abm.networks module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.survey.html">gabm.abm.survey module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.attributes.html">gabm.abm.attributes package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.abm.democracy.html">gabm.abm.democracy package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.core.html">gabm.core package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.core.environment.html">gabm.core.environment module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.core.id.html">gabm.core.id module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.html">gabm.io package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.read_data.html">gabm.io.read_data module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.html">gabm.io.llm package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.apertus.html">gabm.io.llm.apertus module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.deepseek.html">gabm.io.llm.deepseek module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.genai.html">gabm.io.llm.genai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.llm_service.html">gabm.io.llm.llm_service module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.openai.html">gabm.io.llm.openai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.publicai.html">gabm.io.llm.publicai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.io.llm.utils.html">gabm.io.llm.utils module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.utils.html">gabm.utils package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../_autosummary/gabm.utils.logging.html">gabm.utils.logging module</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Runtime Planning and Benchmarking</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/documentation/guides/experiments/Runtime_Planning_and_Benchmarking.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="runtime-planning-and-benchmarking">
+<h1>Runtime Planning and Benchmarking<a class="headerlink" href="#runtime-planning-and-benchmarking" title="Link to this heading"></a></h1>
+<p>Use this guide to estimate runtime before large runs and decide whether to run
+locally, via hosted APIs, on HPC, or on cloud infrastructure.</p>
+<section id="quick-runtime-estimate-from-a-pilot">
+<h2>1) Quick runtime estimate from a pilot<a class="headerlink" href="#quick-runtime-estimate-from-a-pilot" title="Link to this heading"></a></h2>
+<p>Run a small pilot first, then project.</p>
+<p>Example pilot timing (<code class="docutils literal notranslate"><span class="pre">chat_opinion</span></code>, 2 rounds):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">time</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python3<span class="w"> </span>src/gabm/examples/chat_opinion/sim.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--llm-service<span class="w"> </span>openai<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model<span class="w"> </span>qwen3:8b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--api-key<span class="w"> </span>ollama<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--seed<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--year<span class="w"> </span><span class="m">2026</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--rounds<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--run-id<span class="w"> </span>pilot_rounds2
+</pre></div>
+</div>
+<p>First-pass projection:</p>
+<ul class="simple">
+<li><p>projected time ≈ pilot time × (target rounds / pilot rounds)</p></li>
+<li><p>for ensemble sweeps, multiply again by <code class="docutils literal notranslate"><span class="pre">N_RUNS</span></code></p></li>
+</ul>
+</section>
+<section id="practical-decision-framework">
+<h2>2) Practical decision framework<a class="headerlink" href="#practical-decision-framework" title="Link to this heading"></a></h2>
+<p>Use this default approach:</p>
+<ul class="simple">
+<li><p><strong>Local + Ollama:</strong> setup checks, smoke tests, and small exploratory runs.</p></li>
+<li><p><strong>Hosted APIs:</strong> quick experiments where convenience matters more than strict
+cost/latency control.</p></li>
+<li><p><strong>HPC + vLLM:</strong> larger ensemble production runs where throughput and
+queue-managed reproducibility are important.</p></li>
+<li><p><strong>Cloud self-hosted inference:</strong> an option for teams without HPC access, but
+typically a larger setup/operations task.</p></li>
+</ul>
+<p>If projected runtime is high (for example near or above 24 hours), strongly
+consider moving from local execution to HPC or cloud.</p>
+</section>
+<section id="long-run-reliability-guidance">
+<h2>3) Long-run reliability guidance<a class="headerlink" href="#long-run-reliability-guidance" title="Link to this heading"></a></h2>
+<p>For long jobs, split work into smaller batches to reduce restart risk and keep
+incremental outputs.</p>
+<p>Example batch pattern:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># batch 1</span>
+make<span class="w"> </span>run-example-chat-ensemble<span class="w"> </span><span class="nv">START_SEED</span><span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">N_RUNS</span><span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="nv">RUN_ID</span><span class="o">=</span>local_batch_1
+
+<span class="c1"># batch 2</span>
+make<span class="w"> </span>run-example-chat-ensemble<span class="w"> </span><span class="nv">START_SEED</span><span class="o">=</span><span class="m">110</span><span class="w"> </span><span class="nv">N_RUNS</span><span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="nv">RUN_ID</span><span class="o">=</span>local_batch_2
+</pre></div>
+</div>
+</section>
+<section id="benchmark-log-template">
+<h2>4) Benchmark log template<a class="headerlink" href="#benchmark-log-template" title="Link to this heading"></a></h2>
+<p>Record a benchmark before scaling up so contributors can compare platforms with
+evidence.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Date:
+Contributor:
+Device / environment:
+  - CPU:
+  - GPU (if any):
+  - RAM:
+  - OS:
+Execution mode:
+  - Local Ollama / Hosted API / HPC vLLM / Cloud self-hosted
+Model:
+Pilot command:
+Pilot size:
+  - rounds:
+  - n_runs:
+Elapsed pilot time:
+Projected target size:
+  - rounds:
+  - n_runs:
+Projection method:
+Projected total runtime:
+Recommendation:
+  - Keep local / Split into batches / Move to HPC / Evaluate cloud option
+Notes:
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Running_Chat_Ensembles.html" class="btn btn-neutral float-left" title="Running Chat Ensembles and HPC Comparisons" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../../requirements-dev.html" class="btn btn-neutral float-right" title="Requirements (Developer)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

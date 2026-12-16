@@ -51,17 +51,28 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Developer Guide</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#table-of-contents">Table of Contents</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#planning-and-active-workstreams">Planning and Active Workstreams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#contributing-and-communicating">Contributing and Communicating</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#project-directories">Project Directories</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#testing">Testing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#running-tests">Running Tests</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#adding-tests">Adding Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#test-data-and-fixtures">Test Data and Fixtures</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#local-llm-tests">Local LLM Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#example-simulations-and-reproducibility">Example Simulations and Reproducibility</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#calibration-workflow-notes">Calibration Workflow Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#person-naming-in-examples">Person Naming in Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reproducibility-checklist">Reproducibility Checklist</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#test-workflow">Test Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ci-and-llm-drift-checks">CI and LLM Drift Checks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#useful-pytest-markers">Useful pytest markers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#note-on-deprecationwarnings">Note on DeprecationWarnings</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#network-utilities">Network Utilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#two-stage-survey-execution">Two-stage Survey Execution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#python-package-entry-point">Python Package Entry Point</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#makefile-targets">Makefile Targets</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#target-chaining-dry-and-consistency">Target Chaining, DRY, and Consistency</a></li>
@@ -81,6 +92,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#branch-and-documentation-deployment">Branch and Documentation Deployment</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#archiving-historical-notes">Archiving Historical Notes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#github-copilot">GitHub Copilot</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#managing-logs-and-caches">Managing Logs and Caches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#files-and-directories-excluded-from-version-control">Files and Directories Excluded from Version Control</a></li>
@@ -89,15 +101,23 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/README.html">Documentation Directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/handovers/HANDOVER_2026-11-10.html">Handover Note (2026-11-10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/reproducibility/REPRODUCIBILITY_QWEN3_14B.html">Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/release/RELEASE_PREP.html">Release Preparation (0.6 track)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/hpc/Running_On_HPC_Systems.html">Running On HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/experiments/Running_Chat_Ensembles.html">Running Chat Ensembles and HPC Comparisons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/experiments/Runtime_Planning_and_Benchmarking.html">Runtime Planning and Benchmarking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="requirements-dev.html">Requirements (Developer)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="requirements.html">Requirements</a></li>
 <li class="toctree-l1"><a class="reference internal" href="requirements-local-llm.html">Requirements for Local LLMs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API_KEYS.html">API Key Setup</a></li>
-<li class="toctree-l1"><a class="reference internal" href="HUGGING_FACE.html">Hugging Face Model Usage Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/Hugging_Face.html">Hugging Face Model Usage Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/planning/ROADMAP.html">Roadmap</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CHANGE_LOG.html">Change Log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="DEVELOPMENT_HISTORY.html">Development History</a></li>
-<li class="toctree-l1"><a class="reference internal" href="JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/history/DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/publication/JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SECURITY.html">Security and Code of Conduct Reporting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CONTACT.html">Contact</a></li>
 </ul>
@@ -108,6 +128,7 @@
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.attribute.html">gabm.abm.attribute module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.environment.html">gabm.abm.environment module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.group.html">gabm.abm.group module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.networks.html">gabm.abm.networks module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.survey.html">gabm.abm.survey module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.attributes.html">gabm.abm.attributes package</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.democracy.html">gabm.abm.democracy package</a></li>
@@ -158,9 +179,13 @@
 <h2>Table of Contents<a class="headerlink" href="#table-of-contents" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="#overview"><span class="xref myst">Overview</span></a></p></li>
+<li><p><a class="reference internal" href="#planning-and-active-workstreams"><span class="xref myst">Planning and Active Workstreams</span></a></p></li>
 <li><p><a class="reference internal" href="#contributing-and-communicating"><span class="xref myst">Contributing and Communicating</span></a></p></li>
 <li><p><a class="reference internal" href="#project-directories"><span class="xref myst">Project Directories</span></a></p></li>
 <li><p><a class="reference internal" href="#testing"><span class="xref myst">Testing</span></a></p></li>
+<li><p><a class="reference internal" href="#network-utilities"><span class="xref myst">Network Utilities</span></a></p></li>
+<li><p><a class="reference internal" href="#two-stage-survey-execution"><span class="xref myst">Two-stage Survey Execution</span></a></p></li>
+<li><p><a class="reference internal" href="#example-simulations-and-reproducibility"><span class="xref myst">Example Simulations and Reproducibility</span></a></p></li>
 <li><p><a class="reference internal" href="#python-package-entry-point"><span class="xref myst">Python Package Entry Point</span></a></p></li>
 <li><p><a class="reference internal" href="#makefile-targets"><span class="xref myst">Makefile Targets</span></a></p></li>
 <li><p><a class="reference internal" href="#developing-documentation"><span class="xref myst">Developing Documentation</span></a></p></li>
@@ -177,32 +202,50 @@
 </section>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
-<p>The GABM developer guide provides guidance for developers some of which are also maintainers.</p>
+<p>The GABM developer guide provides guidance for developers and maintainers.</p>
 <p>Please follow the <a class="reference internal" href="DEV_QUICKSTART.html"><span class="std std-doc">Developer Quick Start Guide</span></a> to get set up to contribute as a developer.</p>
-<p>In the rest of the document “you” means you as a GABM developer.</p>
+</section>
+<section id="planning-and-active-workstreams">
+<h2>Planning and Active Workstreams<a class="headerlink" href="#planning-and-active-workstreams" title="Link to this heading"></a></h2>
+<p>Keep time-bound planning and operational workstream notes out of this guide.
+Use these documents instead:</p>
+<ul class="simple">
+<li><p>Planning and proposed scope: <a class="reference internal" href="documentation/planning/ROADMAP.html"><span class="std std-doc">documentation/planning/ROADMAP.md</span></a></p></li>
+<li><p>Reproducibility protocols and run evidence:
+<a class="reference internal" href="documentation/reproducibility/REPRODUCIBILITY_QWEN3_14B.html"><span class="std std-doc">documentation/reproducibility/REPRODUCIBILITY_QWEN3_14B.md</span></a></p></li>
+<li><p>Release decision gates:
+<a class="reference internal" href="documentation/release/RELEASE_PREP.html"><span class="std std-doc">documentation/release/RELEASE_PREP.md</span></a></p></li>
+<li><p>Dated handover snapshots:
+<a class="reference internal" href="#documentation/handovers/"><span class="xref myst">documentation/handovers/</span></a></p></li>
+<li><p>HPC setup and launcher selection:
+<a class="reference internal" href="documentation/guides/hpc/Running_On_HPC_Systems.html"><span class="std std-doc">documentation/guides/hpc/Running_On_HPC_Systems.md</span></a></p></li>
+</ul>
 </section>
 <section id="contributing-and-communicating">
 <h2>Contributing and Communicating<a class="headerlink" href="#contributing-and-communicating" title="Link to this heading"></a></h2>
 <p>Please follow the <a class="reference internal" href="CODE_OF_CONDUCT.html"><span class="std std-doc">CODE_OF_CONDUCT.md</span></a>.</p>
-<p>For the time being, please communicate by commenting on or raising new <a class="reference external" href="https://github.com/compolis/GABM/issues">GABM Repository Issues</a>.</p>
-<p>You should have forked the <a class="reference external" href="https://github.com/compolis/GABM">GABM Repository</a> to your own GitHub account.</p>
-<p>The general workflow for contributing is to:</p>
+<p>Please communicate by commenting on or raising new issue: <a class="reference external" href="https://github.com/compolis/GABM/issues">GABM Repository Issues</a>.</p>
+<p>After forking the <a class="reference external" href="https://github.com/compolis/GABM">GABM Repository</a> to your own GitHub account. The general workflow for contributing is to:</p>
 <ul class="simple">
-<li><p>Create and check out new local branch:</p></li>
+<li><p>Create a new local branch (or checkout a branch created upstream):</p></li>
 </ul>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>branch<span class="w"> </span>my_feature
 git<span class="w"> </span>checkout<span class="w"> </span>my_feature
 </pre></div>
 </div>
 <ul class="simple">
+<li><p>Do not commit directly to <code class="docutils literal notranslate"><span class="pre">main</span></code>. Create or switch to a feature branch for
+all changes and merge via PR to keep <code class="docutils literal notranslate"><span class="pre">main</span></code> stable.</p></li>
+<li><p>If you accidentally commit locally on <code class="docutils literal notranslate"><span class="pre">main</span></code>, move the commit to a feature
+branch before pushing and reset <code class="docutils literal notranslate"><span class="pre">main</span></code> back to the previous commit.</p></li>
 <li><p>Make changes:</p>
 <ul>
-<li><p>For each Python file edited, please adjust the Metadata at the top of the file by:</p>
-<ul>
-<li><p>Adding your details to the <code class="docutils literal notranslate"><span class="pre">__author__</span></code> list</p></li>
-<li><p>Incrementing the <code class="docutils literal notranslate"><span class="pre">__version__</span></code></p></li>
-</ul>
-</li>
+<li><p>Keep a single canonical <code class="docutils literal notranslate"><span class="pre">__version__</span></code> declaration in
+<code class="docutils literal notranslate"><span class="pre">src/gabm/__init__.py</span></code>; do not add <code class="docutils literal notranslate"><span class="pre">__version__</span></code> to other modules or
+packages.</p></li>
+<li><p>Keep module docstrings focused on behavior and usage.</p></li>
+<li><p>Update/add/remove tests as appropriate.</p></li>
+<li><p>Run tests.</p></li>
 <li><p>Update the <a class="reference internal" href="CHANGE_LOG.html"><span class="std std-doc">Change Log</span></a> with a summary of your changes.</p></li>
 </ul>
 </li>
@@ -213,9 +256,21 @@ git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </sp
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>Ensure tests pass and documentation builds before submitting a PR:</p></li>
+<li><p>Ensure tests pass and documentation builds before submitting a Pull Request (PR):</p></li>
 </ul>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span><span class="nb">test</span>
+make<span class="w"> </span>docs
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Before opening or updating a PR to upstream <code class="docutils literal notranslate"><span class="pre">main</span></code>, update your feature
+branch with the latest <code class="docutils literal notranslate"><span class="pre">upstream/main</span></code> and rerun checks so PR validation
+reflects the current baseline:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>fetch<span class="w"> </span>upstream
+git<span class="w"> </span>checkout<span class="w"> </span>my_feature
+git<span class="w"> </span>merge<span class="w"> </span>upstream/main
+make<span class="w"> </span><span class="nb">test</span>
 make<span class="w"> </span>docs
 </pre></div>
 </div>
@@ -228,10 +283,17 @@ make<span class="w"> </span>docs
 <ul class="simple">
 <li><p>Open a PR on GitHub to merge your <code class="docutils literal notranslate"><span class="pre">my_feature</span></code> branch into the the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch of the upstream GABM Repository.</p>
 <ul>
+<li><p>Use the PR template in <a class="reference internal" href="#.github/pull_request_template.md"><span class="xref myst">.github/pull_request_template.md</span></a> to record:</p>
+<ul>
+<li><p>release-note-ready bullets grouped as Added / Changed / Fixed / Docs / Infra</p></li>
+<li><p>validation commands and outcomes</p></li>
+<li><p>whether <a class="reference internal" href="CHANGE_LOG.html"><span class="std std-doc">CHANGE_LOG.md</span></a> was updated</p></li>
+</ul>
+</li>
 <li><p>Please refer to any related issues in the PR comments.</p></li>
 </ul>
 </li>
-<li><p>The PR will be reviewed and once the review is complete, changes will be merged.</p></li>
+<li><p>The PR is to be reviewed by maintainers and accepted changes merged in due course.</p></li>
 </ul>
 </section>
 <section id="project-directories">
@@ -240,10 +302,17 @@ make<span class="w"> </span>docs
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">data/</span></code>: For data including log files</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">dist/</span></code>: Output directory for built distributions.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">docs/</span></code>: Documentation</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">documentation/</span></code>: Authoritative long-form documentation and operational records (for example handovers)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docs/</span></code>: Sphinx configuration/navigation plus generated build artifacts</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">scripts/</span></code>: Utility scripts</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/analysis/</span></code>: Post-processing and analysis utilities, organized by example domain</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/analysis/chat/</span></code>: Analysis helpers for chat/chat_opinion runs and ensemble comparisons</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/analysis/chat_opinion/</span></code>: Calibration and run-summary helpers for chat_opinion</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">src/</span></code>: Python source code</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/gabm/examples/</span></code>: Runnable example simulation modules (source logic lives here)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">tests/</span></code>: Test suite for src</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/src/gabm/examples/</span></code>: Tests for example simulation modules</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/scripts/analysis/</span></code>: Tests for analysis/post-processing script utilities</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">venv-build-test/</span></code>: For temporary virtual environments created for testing.</p></li>
 </ul>
 </section>
@@ -264,11 +333,24 @@ make<span class="w"> </span>docs
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pytest<span class="w"> </span>-m<span class="w"> </span>slow
 </pre></div>
 </div>
+<p>By default, tests marked as <code class="docutils literal notranslate"><span class="pre">&#64;pytest.mark.live_llm</span></code> are also excluded. These tests require external LLM service access and are not suitable for offline/HPC compute-node default test runs.</p>
+<p>Run live external LLM tests with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pytest<span class="w"> </span>-m<span class="w"> </span>live_llm
+</pre></div>
+</div>
 </section>
 <section id="adding-tests">
 <h3>Adding Tests<a class="headerlink" href="#adding-tests" title="Link to this heading"></a></h3>
 <p>Please add or update tests when modifying or adding features. Aim for high test coverage to catch regressions and ensure code reliability.</p>
+<p>For sustainability and maintainability, functional source code modules are expected to have corresponding tests. In practice, each non-trivial module under <code class="docutils literal notranslate"><span class="pre">src/gabm/</span></code> should have at least one test module under <code class="docutils literal notranslate"><span class="pre">tests/src/gabm/</span></code>.</p>
 <p>Mark slow or resource-intensive tests with <code class="docutils literal notranslate"><span class="pre">&#64;pytest.mark.slow</span></code> and set a timeout if needed (e.g., <code class="docutils literal notranslate"><span class="pre">&#64;pytest.mark.timeout()</span></code>).</p>
+</section>
+<section id="test-data-and-fixtures">
+<h3>Test Data and Fixtures<a class="headerlink" href="#test-data-and-fixtures" title="Link to this heading"></a></h3>
+<p>Store test-only fixture files under <code class="docutils literal notranslate"><span class="pre">tests/data/</span></code> (for example, <code class="docutils literal notranslate"><span class="pre">tests/data/input/</span></code>).</p>
+<p>Do not place test fixtures in <code class="docutils literal notranslate"><span class="pre">data/</span></code>, as that directory is intended for runtime/demo inputs and generated logs.</p>
+<p>When tests need file-based inputs, prefer paths under <code class="docutils literal notranslate"><span class="pre">tests/data/</span></code> so tests are self-contained and do not depend on mutable runtime data.</p>
+<p>For simulation example tests, output artifacts should be written under the corresponding test example directory (for example, <code class="docutils literal notranslate"><span class="pre">tests/src/gabm/examples/chat/output/</span></code>) so output location is explicit and colocated with the tests.</p>
 </section>
 <section id="local-llm-tests">
 <h3>Local LLM Tests<a class="headerlink" href="#local-llm-tests" title="Link to this heading"></a></h3>
@@ -277,6 +359,74 @@ make<span class="w"> </span>docs
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pytest<span class="w"> </span>-m<span class="w"> </span>slow
 </pre></div>
 </div>
+<p>To run all optional LLM-related tests (local and live external) when your environment supports it, use:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pytest<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;slow or live_llm&quot;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="example-simulations-and-reproducibility">
+<h2>Example Simulations and Reproducibility<a class="headerlink" href="#example-simulations-and-reproducibility" title="Link to this heading"></a></h2>
+<p>Example simulation logic should live in <code class="docutils literal notranslate"><span class="pre">src/gabm/examples/...</span></code> and be importable. Tests should live in <code class="docutils literal notranslate"><span class="pre">tests/src/gabm/examples/...</span></code> and validate reproducibility.</p>
+<p>Recommended pattern:</p>
+<ul class="simple">
+<li><p>Put executable simulation logic in <code class="docutils literal notranslate"><span class="pre">src/gabm/examples/&lt;example_name&gt;/sim.py</span></code>.</p></li>
+<li><p>Keep tests in <code class="docutils literal notranslate"><span class="pre">tests/src/gabm/examples/&lt;example_name&gt;/test_sim.py</span></code>.</p></li>
+<li><p>Expose a callable (for example <code class="docutils literal notranslate"><span class="pre">run(...)</span></code>) from the source simulation module so tests can execute it directly.</p></li>
+</ul>
+<section id="calibration-workflow-notes">
+<h3>Calibration Workflow Notes<a class="headerlink" href="#calibration-workflow-notes" title="Link to this heading"></a></h3>
+<p>Calibration plans and run-by-run experiment guidance should be documented in
+<a class="reference internal" href="documentation/planning/ROADMAP.html"><span class="std std-doc">documentation/planning/ROADMAP.md</span></a> and the
+current reproducibility protocol under
+<a class="reference internal" href="documentation/reproducibility/REPRODUCIBILITY_QWEN3_14B.html"><span class="std std-doc">documentation/reproducibility/REPRODUCIBILITY_QWEN3_14B.md</span></a>.</p>
+</section>
+<section id="person-naming-in-examples">
+<h3>Person Naming in Examples<a class="headerlink" href="#person-naming-in-examples" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Person</span></code> has name state and assignment logic:</p>
+<ul class="simple">
+<li><p>You can pass <code class="docutils literal notranslate"><span class="pre">name</span></code> directly when constructing a <code class="docutils literal notranslate"><span class="pre">Person</span></code>.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">name</span></code> is omitted, <code class="docutils literal notranslate"><span class="pre">Person</span></code> auto-assigns a name from ONS male/female CSV tables using age (year of birth) and gender.</p></li>
+<li><p>Getter/setter methods are available via <code class="docutils literal notranslate"><span class="pre">get_name()</span></code> and <code class="docutils literal notranslate"><span class="pre">set_name()</span></code>.</p></li>
+</ul>
+<p>For chat examples and similar simulations, prefer wiring naming through model creation rather than assigning names in the example script:</p>
+<ul class="simple">
+<li><p>Pass ONS file overrides into environment-level person creation (<code class="docutils literal notranslate"><span class="pre">create_random_people(...,</span> <span class="pre">ons_male_file=...,</span> <span class="pre">ons_female_file=...)</span></code>).</p></li>
+<li><p>Read names from person instances (<code class="docutils literal notranslate"><span class="pre">person.get_name()</span></code>) in prompts/transcripts.</p></li>
+</ul>
+<p>Default ONS input paths are expected under <code class="docutils literal notranslate"><span class="pre">data/input/abm/</span></code>.</p>
+<p>Reproducibility requirements for simulation tests:</p>
+<ul class="simple">
+<li><p>Prefer deterministic behavior by explicitly setting random seeds.</p></li>
+<li><p>Avoid hidden randomness from global state; use local RNG objects where practical.</p></li>
+<li><p>When generating multiple stochastic dimensions (for example traits and interests), derive separate deterministic seeds to avoid unintended cross-coupling while preserving reproducibility.</p></li>
+<li><p>Validate output reproducibility by running the same simulation twice with the same seed and asserting identical outputs.</p></li>
+<li><p>Where useful, also assert that changing the seed changes the output.</p></li>
+</ul>
+<p>LLM-specific reproducibility guidance:</p>
+<ul class="simple">
+<li><p>External LLM responses may drift over time, so strict reproducibility should not depend on live external API calls.</p></li>
+<li><p>Use prompt/response caches when tests should replay known interactions.</p></li>
+<li><p>Local LLM reproducibility tests (for example on HPC) should be marked slow and optional.</p></li>
+<li><p>In HPC environments where compute nodes have no external access, avoid requiring external LLM calls in default test runs.</p></li>
+<li><p>Some code changes do not require clearing LLM caches; cache clearing should be periodic or intentional (for example, after LLM integration changes).</p></li>
+<li><p>Periodically run a cache-cleared LLM verification pass (for example using <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clear-caches</span></code> followed by targeted LLM tests) to detect service/API drift.</p></li>
+</ul>
+</section>
+<section id="reproducibility-checklist">
+<h3>Reproducibility Checklist<a class="headerlink" href="#reproducibility-checklist" title="Link to this heading"></a></h3>
+<p>When adding or updating a simulation example, check the following:</p>
+<ul class="simple">
+<li><p>Simulation logic is in <code class="docutils literal notranslate"><span class="pre">src/gabm/examples/&lt;example_name&gt;/sim.py</span></code> and is importable.</p></li>
+<li><p>Test logic is in <code class="docutils literal notranslate"><span class="pre">tests/src/gabm/examples/&lt;example_name&gt;/test_sim.py</span></code>.</p></li>
+<li><p>A fixed seed is used for deterministic test runs.</p></li>
+<li><p>Independent random streams are used where separate stochastic processes are modeled (for example traits vs interests).</p></li>
+<li><p>Running the same simulation twice with the same seed gives identical outputs.</p></li>
+<li><p>Changing the seed is tested and expected to change outputs (where randomness is intended).</p></li>
+<li><p>Output paths for tests are explicit and under <code class="docutils literal notranslate"><span class="pre">tests/src/gabm/examples/.../output/</span></code> or <code class="docutils literal notranslate"><span class="pre">tmp_path</span></code>.</p></li>
+<li><p>Tests do not require external network calls in the default <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code> path.</p></li>
+<li><p>LLM-related tests are correctly marked as <code class="docutils literal notranslate"><span class="pre">slow</span></code> and/or <code class="docutils literal notranslate"><span class="pre">live_llm</span></code>.</p></li>
+</ul>
 </section>
 <section id="test-workflow">
 <h3>Test Workflow<a class="headerlink" href="#test-workflow" title="Link to this heading"></a></h3>
@@ -285,10 +435,22 @@ make<span class="w"> </span>docs
 <li><p>See <code class="docutils literal notranslate"><span class="pre">.github/workflows/test.yml</span></code> for Continuous Integration (CI) details.</p></li>
 </ul>
 </section>
+<section id="ci-and-llm-drift-checks">
+<h3>CI and LLM Drift Checks<a class="headerlink" href="#ci-and-llm-drift-checks" title="Link to this heading"></a></h3>
+<p>The default CI workflow should continue to run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code> only, excluding <code class="docutils literal notranslate"><span class="pre">slow</span></code> and <code class="docutils literal notranslate"><span class="pre">live_llm</span></code> tests for reliability and portability.</p>
+<p>Maintainers should run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">llm-drift-check</span></code> periodically and especially in these cases:</p>
+<ul class="simple">
+<li><p>Before cutting a release.</p></li>
+<li><p>After changes to LLM service implementations, prompts, model names, or request/response handling.</p></li>
+<li><p>After dependency updates that can affect LLM client behavior.</p></li>
+</ul>
+<p>In environments without outbound network access (for example HPC compute nodes), skip drift checks and run them in a suitable connected environment instead.</p>
+</section>
 <section id="useful-pytest-markers">
 <h3>Useful pytest markers<a class="headerlink" href="#useful-pytest-markers" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">&#64;pytest.mark.slow</span></code>: Marks tests as slow; skipped by default.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;pytest.mark.live_llm</span></code>: Marks tests that require live external LLM APIs; skipped by default.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&#64;pytest.mark.timeout(seconds)</span></code>: Fails test if it exceeds the given duration.</p></li>
 </ul>
 </section>
@@ -297,6 +459,50 @@ make<span class="w"> </span>docs
 <p>You may see DeprecationWarnings related to protobuf (e.g., <code class="docutils literal notranslate"><span class="pre">Type</span> <span class="pre">google._upb._message.MessageMapContainer</span> <span class="pre">uses</span> <span class="pre">PyType_Spec</span> <span class="pre">with</span> <span class="pre">a</span> <span class="pre">metaclass</span> <span class="pre">that</span> <span class="pre">has</span> <span class="pre">custom</span> <span class="pre">tp_new</span></code>).
 These warnings originate from upstream libraries (e.g., Google APIs) and do not affect GABM functionality. They are expected to be resolved in future library updates. Please ignore them unless they cause test failures or runtime errors.</p>
 </section>
+</section>
+<section id="network-utilities">
+<h2>Network Utilities<a class="headerlink" href="#network-utilities" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">gabm.abm.networks</span></code> provides seeded graph builders for stochastic-block,
+Erdős–Rényi, Watts–Strogatz, Barabási–Albert, and similarity-weighted
+networks, along with structural diagnostics and deterministic component
+repair. Builders accept caller-owned node IDs; the stochastic-block and
+similarity-weighted variants also accept caller-supplied block labels or
+feature rows. Domain-specific attribute selection and research defaults
+belong in the application using these utilities.</p>
+</section>
+<section id="two-stage-survey-execution">
+<h2>Two-stage Survey Execution<a class="headerlink" href="#two-stage-survey-execution" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">gabm.abm.survey.execute_two_stage_question</span></code> is an optional reasoning-then-answer
+executor. It accepts exact prompts and an injected
+<code class="docutils literal notranslate"><span class="pre">send(system_prompt,</span> <span class="pre">user_prompt,</span> <span class="pre">stage)</span></code> callable (<code class="docutils literal notranslate"><span class="pre">stage</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;reasoning&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;answer&quot;</span></code>). It records no agent state and adds no parsing, provider selection,
+retries, or caching. Existing <code class="docutils literal notranslate"><span class="pre">SurveyConversation</span></code> behaviour is unchanged.</p>
+<p>The required <code class="docutils literal notranslate"><span class="pre">on_reasoning</span></code> callback runs before the answer context is built or
+sent, allowing applications to record intermediate state in event order.
+<code class="docutils literal notranslate"><span class="pre">build_answer_system(system_prompt,</span> <span class="pre">reasoning)</span></code> controls the exact second-call
+context; no domain-specific wording is added. Exceptions propagate immediately,
+and completed application recording is not rolled back.</p>
+<p>For example, this needs no credentials or real respondent data:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">gabm.abm.survey</span><span class="w"> </span><span class="kn">import</span> <span class="n">execute_two_stage_question</span>
+
+<span class="n">recorded</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">execute_two_stage_question</span><span class="p">(</span>
+    <span class="n">system_prompt</span><span class="o">=</span><span class="s2">&quot;You are a library visitor.&quot;</span><span class="p">,</span>
+    <span class="n">reasoning_prompt</span><span class="o">=</span><span class="s2">&quot;What matters when choosing a reading room?&quot;</span><span class="p">,</span>
+    <span class="n">answer_prompt</span><span class="o">=</span><span class="s2">&quot;Choose A: lively or B: quiet.&quot;</span><span class="p">,</span>
+    <span class="n">send</span><span class="o">=</span><span class="k">lambda</span> <span class="n">system</span><span class="p">,</span> <span class="n">user</span><span class="p">,</span> <span class="n">stage</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">&quot;I prefer quiet spaces.&quot;</span> <span class="k">if</span> <span class="n">stage</span> <span class="o">==</span> <span class="s2">&quot;reasoning&quot;</span> <span class="k">else</span> <span class="s2">&quot;B&quot;</span>
+    <span class="p">),</span>
+    <span class="n">build_answer_system</span><span class="o">=</span><span class="k">lambda</span> <span class="n">system</span><span class="p">,</span> <span class="n">reasoning</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">system</span><span class="si">}</span><span class="se">\n</span><span class="s2">Notes: </span><span class="si">{</span><span class="n">reasoning</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="n">on_reasoning</span><span class="o">=</span><span class="n">recorded</span><span class="o">.</span><span class="n">append</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">assert</span> <span class="n">recorded</span> <span class="o">==</span> <span class="p">[</span><span class="n">result</span><span class="o">.</span><span class="n">reasoning</span><span class="p">]</span>
+<span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">answer</span> <span class="o">==</span> <span class="s2">&quot;B&quot;</span>
+</pre></div>
+</div>
+<p>Questions, prompt protocols, response validation/scoring, histories, and audit
+metadata remain application-owned. This API does not require <code class="docutils literal notranslate"><span class="pre">Person</span></code>
+inheritance and is not the mandatory protocol for all surveys.</p>
 </section>
 <section id="python-package-entry-point">
 <h2>Python Package Entry Point<a class="headerlink" href="#python-package-entry-point" title="Link to this heading"></a></h2>
@@ -354,44 +560,65 @@ These warnings originate from upstream libraries (e.g., Google APIs) and do not 
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clear-caches</span></code></p></td>
 <td><p>Delete all LLM caches and model lists (for a clean slate)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-clean</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">llm-drift-check</span></code></p></td>
+<td><p>Clear caches and run live LLM integration tests (for periodic drift checks)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-clean</span></code></p></td>
 <td><p>Clean up merged local branches and prune deleted remotes</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">sync</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-prune-local</span></code></p></td>
+<td><p>Delete local branches merged into <code class="docutils literal notranslate"><span class="pre">main</span></code> (keeps <code class="docutils literal notranslate"><span class="pre">main</span></code> and <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-prune-origin</span></code></p></td>
+<td><p>Delete <code class="docutils literal notranslate"><span class="pre">origin/*</span></code> branches merged into <code class="docutils literal notranslate"><span class="pre">origin/main</span></code> (keeps <code class="docutils literal notranslate"><span class="pre">origin/main</span></code> and <code class="docutils literal notranslate"><span class="pre">origin/gh-pages</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">sync</span></code></p></td>
 <td><p>Sync main branch with upstream</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">sync-feature</span> <span class="pre">BRANCH=release/0.2.0</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">sync-feature</span> <span class="pre">BRANCH=release/0.2.0</span></code></p></td>
 <td><p>Sync and rebase a feature/release branch onto main</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">setup-llms</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">setup-llms</span></code></p></td>
 <td><p>Run onboarding/setup for all LLMs (API key check, model lists, cache init)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">release</span> <span class="pre">VERSION=x.y.z</span> <span class="pre">BRANCH=release/x.y.z</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">release</span> <span class="pre">VERSION=x.y.z</span> <span class="pre">BRANCH=release/x.y.z</span></code></p></td>
 <td><p>Tag and push a release (platform-agnostic)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">delete-release</span> <span class="pre">VERSION=x.y.z</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">delete-release</span> <span class="pre">VERSION=x.y.z</span></code></p></td>
 <td><p>Delete a release tag locally and on remotes (origin, upstream)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build</span></code></p></td>
 <td><p>Build a distribution package for PyPI (python -m build)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build-test</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build-test</span></code></p></td>
 <td><p>Build and test install the package in a fresh venv</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">pypi-release</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">pypi-release</span></code></p></td>
 <td><p>Upload the built package to PyPI (twine upload dist/*)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">testpypi-release</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">testpypi-release</span></code></p></td>
 <td><p>Upload the built package to TestPyPI (twine upload –repository testpypi dist/*)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span></code></p></td>
 <td><p>Bump the project version everywhere (patch by default; use <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span> <span class="pre">part=minor</span></code> or <code class="docutils literal notranslate"><span class="pre">part=major</span></code> for other bumps). Uses bump2version and updates all relevant files.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-local</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-local</span></code></p></td>
 <td><p>Run gabm using local source (PYTHONPATH=src)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-installed</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-installed</span></code></p></td>
 <td><p>Run gabm using installed package</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-example-chat</span></code></p></td>
+<td><p>Run the chat example simulation with ONS-backed names from <code class="docutils literal notranslate"><span class="pre">data/input/abm/</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">compare-hpc-chat-runs</span> <span class="pre">RUN_A=...</span> <span class="pre">RUN_B=...</span></code></p></td>
+<td><p>Compare two HPC chat run directories via transcript/metadata/cache hashes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">summarize-hpc-concurrency</span> <span class="pre">INPUTS='...'</span></code></p></td>
+<td><p>Generate markdown rows from <code class="docutils literal notranslate"><span class="pre">launcher_summary.log</span></code> files</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">report-hpc-chat-runs</span> <span class="pre">INPUTS='...'</span> <span class="pre">[OUTPUT=...]</span></code></p></td>
+<td><p>Generate a single markdown reproducibility report for multiple HPC runs</p></td>
 </tr>
 </tbody>
 </table>
@@ -402,18 +629,39 @@ These warnings originate from upstream libraries (e.g., Google APIs) and do not 
 </section>
 <section id="developing-documentation">
 <h2>Developing Documentation<a class="headerlink" href="#developing-documentation" title="Link to this heading"></a></h2>
-<p>Markdown files in the root directory, each serving a specific purpose:</p>
+<p>Documentation now follows a split model:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">documentation/</span></code> contains maintained long-form project documentation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docs/</span></code> is the Sphinx build/navigation surface.</p></li>
+<li><p>Root Markdown files remain as compatibility entry points during migration.</p></li>
+</ul>
+<p>Where to place new documentation:</p>
+<ul class="simple">
+<li><p>Put authored/maintained narrative content in <code class="docutils literal notranslate"><span class="pre">documentation/</span></code> (for example handovers, process notes, research notes).</p></li>
+<li><p>Keep Sphinx structure/navigation and generated content in <code class="docutils literal notranslate"><span class="pre">docs/</span></code>.</p></li>
+<li><p>Only add new root-level Markdown docs when needed for compatibility or high-visibility entry points.</p></li>
+</ul>
+<p>Key markdown files and documentation entry points:</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="README.html"><span class="std std-doc">README.md</span></a>: A general <a class="reference external" href="https://en.wikipedia.org/wiki/README">README</a> that links to much of the documentation outlined below including the developer and user guides. It is included in the Sphinx documentation and forms the basis for the main Sphinx documentation page.</p></li>
 <li><p><a class="reference internal" href="CODE_OF_CONDUCT.html"><span class="std std-doc">CODE_OF_CONDUCT.md</span></a>: Provides details on expected behavior of developers and reporting procedures.</p></li>
-<li><p><a class="reference internal" href="USER_GUIDE.html"><span class="std std-doc">USER_GUIDE.md</span></a>: Provides step-by-step instructions for users to get set, and should provide guidance for using GABM.</p></li>
+<li><p><a class="reference internal" href="USER_GUIDE.html"><span class="std std-doc">USER_GUIDE.md</span></a>: Provides step-by-step instructions for users to get set up, and should provide guidance for using GABM.</p></li>
 <li><p><a class="reference internal" href="DEV_QUICKSTART.html"><span class="std std-doc">DEV_QUICKSTART.md</span></a> Provides step-by-step instructions for developers to get set up for contributing to GABM development.</p></li>
 <li><p><a class="reference internal" href="#"><span class="std std-doc">DEV_GUIDE.md</span></a>: Explains how to contribute to GABM as a developer. It provides details about project structure, and workflow guidance.</p></li>
 <li><p><a class="reference internal" href="API_KEYS.html"><span class="std std-doc">API_KEYS.md</span></a>: Explains how to create a file containing API keys for communicating with LLMs.</p></li>
-<li><p><a class="reference internal" href="ROADMAP.html"><span class="std std-doc">ROADMAP.md</span></a>: Document to outline planned features and future development goals.</p></li>
 <li><p><a class="reference internal" href="CHANGE_LOG.html"><span class="std std-doc">CHANGE_LOG.md</span></a>: Document to describe changes and updates.</p></li>
-<li><p>[DEVELOPMENT_HISTORY.md]: Document about development, milestones, and reflections.</p></li>
-<li><p>If you add a new Markdown file in the root directory, please update entries to <code class="docutils literal notranslate"><span class="pre">doc_assets.py</span></code> DOC_FILES and <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code> Project Documents to include them in Sphinx documentation.</p></li>
+<li><p><a class="reference internal" href="documentation/planning/ROADMAP.html"><span class="std std-doc">documentation/planning/ROADMAP.md</span></a>: Document to outline planned features and future development goals.</p></li>
+<li><p><a class="reference internal" href="documentation/history/DEVELOPMENT_HISTORY.html"><span class="std std-doc">documentation/history/DEVELOPMENT_HISTORY.md</span></a>: Document about development, milestones, and reflections.</p></li>
+<li><p><a class="reference internal" href="documentation/publication/JOSS_SUBMISSION.html"><span class="std std-doc">documentation/publication/JOSS_SUBMISSION.md</span></a>: JOSS submission planning notes.</p></li>
+<li><p>If you add a new Markdown file in the root directory, please update entries in <code class="docutils literal notranslate"><span class="pre">scripts/dev/docs_assets.py</span></code> (<code class="docutils literal notranslate"><span class="pre">DOC_FILES</span></code>) and <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code> Project Documents so Sphinx includes them.</p></li>
+</ul>
+<p>Documentation-organization approach (aligned with ClimateAction-GABM direction):</p>
+<ul class="simple">
+<li><p>Prefer <a class="reference internal" href="#documentation/"><span class="xref myst">documentation/</span></a> as the primary authored-docs home.</p></li>
+<li><p>Use <a class="reference internal" href="#docs/"><span class="xref myst">docs/</span></a> as the Sphinx build/navigation surface.</p></li>
+<li><p>Keep root-level canonical files during transition to avoid breaking existing links/workflows.</p></li>
+<li><p>Add new operational snapshots as dated files (for example handovers), and include them in <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code>.</p></li>
+<li><p>Migrate in stages by topic rather than doing a one-shot file move.</p></li>
 </ul>
 <section id="sphinx-documentation">
 <h3>Sphinx Documentation<a class="headerlink" href="#sphinx-documentation" title="Link to this heading"></a></h3>
@@ -422,7 +670,7 @@ These warnings originate from upstream libraries (e.g., Google APIs) and do not 
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>This effectively runs <code class="docutils literal notranslate"><span class="pre">scripts/docs.py</span></code> to copy key documentation files from the project root to the <code class="docutils literal notranslate"><span class="pre">docs/</span></code> directory, pre-processes them for building the Sphinx documentation, then delete those copied files once the build completes.</p></li>
+<li><p>This effectively runs <code class="docutils literal notranslate"><span class="pre">scripts/dev/docs.py</span></code> to copy key documentation files from the project root to the <code class="docutils literal notranslate"><span class="pre">docs/</span></code> directory and pre-process them for Sphinx builds.</p></li>
 </ul>
 <p><strong>Note on Sphinx/MyST Documentation Warnings:</strong></p>
 <p>When building the documentation with <a class="reference external" href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="reference external" href="https://mystmd.org/">MyST</a>, you may see warnings like:</p>
@@ -472,7 +720,7 @@ This file is preferred over setup.py for static, declarative configuration.</p><
 <li><p><strong>requirements-dev.txt</strong>: Lists development dependencies (testing, linting, docs) with version ranges for contributors.</p></li>
 <li><p><strong>dist/</strong>: Output directory for built distributions (.tar.gz and .whl files) after running the build process.</p></li>
 <li><p><strong>src/gabm.egg-info/</strong>: Metadata directory created by setuptools during build. Contains information about the package (version, dependencies, etc.). Safe to delete; will be recreated as needed.</p></li>
-<li><p><strong>venv-build-test/</strong>: Temporary virtual environment created by <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build-test</span></code> for testing the built package in isolation. This can be safely deleted after testing.</p></li>
+<li><p><strong>venv-build-test/</strong>: Temporary, Git-ignored virtual environment created by <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build-test</span></code> for testing the built package in isolation. This can be safely deleted after testing.</p></li>
 </ul>
 </section>
 <section id="branch-protection">
@@ -482,7 +730,7 @@ This file is preferred over setup.py for static, declarative configuration.</p><
 <li><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/test.yml</span></code> automatically runs <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code> on PRs to the main branch.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/gh-pages-deploy.yml</span></code> builds documentation for the gh-pages branch and is for automated docs deployment.</p></li>
 </ul>
-<p>PRs to the <a class="reference external" href="https://github.com/compolis/GABM/tree/main">GAB Repository main branch</a> must pass the test workflow before merging.</p>
+<p>PRs to the <a class="reference external" href="https://github.com/compolis/GABM/tree/main">GABM Repository main branch</a> must pass the test workflow before merging.</p>
 <p>The gh-pages branch is protected from deletion.</p>
 </section>
 <section id="maintainer-guide">
@@ -539,21 +787,37 @@ You will need to have an account on https://pypi.org and have created an API key
 </section>
 <section id="branch-and-documentation-deployment">
 <h3>Branch and Documentation Deployment<a class="headerlink" href="#branch-and-documentation-deployment" title="Link to this heading"></a></h3>
-<p>Sphinx documentation is built and deployed using <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code>. If the upstream <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch is out of sync or needs to be replaced, use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">--force</span> <span class="pre">upstream</span> <span class="pre">gh-pages</span></code> to overwrite it with the correct local version. This should be done with care, as it replaces the branch history.</p>
+<p>Sphinx documentation is built and deployed using <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code>. If no local or remote <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch exists yet, the deploy script bootstraps one automatically (as an orphan branch) on first deploy. If the upstream <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch is out of sync or needs to be replaced, use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">--force</span> <span class="pre">upstream</span> <span class="pre">gh-pages</span></code> to overwrite it with the correct local version. This should be done with care, as it replaces the branch history.
+The deployment script also writes a <code class="docutils literal notranslate"><span class="pre">.nojekyll</span></code> marker at the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> root so GitHub Pages serves Sphinx underscore paths such as <code class="docutils literal notranslate"><span class="pre">_static/</span></code>.</p>
 <p>When deploying documentation with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code>, you may encounter an error like:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">fatal</span><span class="p">:</span> <span class="s1">&#39;gh-pages&#39;</span> <span class="ow">is</span> <span class="n">already</span> <span class="n">used</span> <span class="n">by</span> <span class="n">worktree</span> <span class="n">at</span> <span class="s1">&#39;/tmp/gh-pages-xxxx...&#39;</span>
 </pre></div>
 </div>
-<p>This occurs if a previous deployment left a lingering worktree directory for the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch. The deployment script should automatically check for and removes any existing worktree before adding a new one. If you encounter this error, manually remove the worktree:</p>
+<p>This occurs if a previous deployment left a lingering worktree directory for the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch. The deployment script should automatically check for and remove any existing worktree before adding a new one. If you encounter this error, manually remove the worktree:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">worktree</span> <span class="n">remove</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">gh</span><span class="o">-</span><span class="n">pages</span><span class="o">-</span><span class="n">xxxx</span><span class="o">...</span>
 </pre></div>
 </div>
 <p>For more details, see the comments in the Makefile and the deployment script.</p>
 </section>
 </section>
+<section id="archiving-historical-notes">
+<h2>Archiving Historical Notes<a class="headerlink" href="#archiving-historical-notes" title="Link to this heading"></a></h2>
+<p>To keep root-level documentation focused on active guidance:</p>
+<ul class="simple">
+<li><p>Keep current/active operational and developer guidance in root markdown files.</p></li>
+<li><p>Move time-bound snapshots (for example handover notes, dated experiment summaries, or superseded one-off runbooks) into <a class="reference internal" href="#archive/"><span class="xref myst">archive/</span></a>.</p></li>
+<li><p>Mirror archived markdown files in <a class="reference internal" href="#docs/archive/"><span class="xref myst">docs/archive/</span></a> when they should appear in built Sphinx documentation navigation.</p></li>
+<li><p>If preserving old links is useful, keep a short root-level stub page that points to:</p>
+<ul>
+<li><p>the active guide, and</p></li>
+<li><p>the archived snapshot.</p></li>
+</ul>
+</li>
+</ul>
+</section>
 <section id="github-copilot">
 <h2>GitHub Copilot<a class="headerlink" href="#github-copilot" title="Link to this heading"></a></h2>
-<p>Using <a class="reference external" href="https://github.com/features/copilot">GitHub Copilot</a>) for <a class="reference external" href="https://en.wikipedia.org/wiki/Vibe_coding">vibe coding</a>, can help with understanding workflows and developing documentation, code and tests.</p>
+<p>Using <a class="reference external" href="https://github.com/features/copilot">GitHub Copilot</a> for <a class="reference external" href="https://en.wikipedia.org/wiki/Vibe_coding">vibe coding</a>, can help with understanding workflows and developing documentation, code and tests.</p>
 <p>GitHub Copilot uses limited context and the chat context does not currently persist between sessions. As a result, it is good to develop/update documentation along with changes. GitHub Copilot can be asked to read the <a class="reference internal" href="README.html"><span class="std std-doc">README</span></a> and <a class="reference internal" href="#"><span class="std std-doc">Developer Guide</span></a> at the start of a session so as to be more context aware and provide better support.</p>
 </section>
 <section id="managing-logs-and-caches">
@@ -577,7 +841,7 @@ data/logs/llm/          # LLM module logs (OpenAI, DeepSeek, GenAI, etc.)
 <p>Certain files and directories are intentionally excluded from the repository via <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> to keep the project clean and secure:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">data/logs/</span></code> — All log files generated by scripts and modules (can be large and environment-specific)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">data/io/llm/*/prompt_response_cache.pkl</span></code> — LLM response cache files</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data/llm/*/prompt_response_cache.pkl</span></code> — LLM response cache files</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">data/api_key.csv</span></code> — API keys (never commit secrets)</p></li>
 </ul>
 </section>
@@ -620,7 +884,7 @@ data/logs/llm/          # LLM module logs (OpenAI, DeepSeek, GenAI, etc.)
 <section id="additional-resources">
 <h2>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="#Apertus.md"><span class="xref myst">Apertus LLM Setup and Usage</span></a> — for details on obtaining and using local Apertus LLM models</p></li>
+<li><p><a class="reference internal" href="documentation/guides/Hugging_Face.html"><span class="std std-doc">Hugging_Face.md</span></a> — for details on obtaining and using local Apertus and other Hugging Face models</p></li>
 </ul>
 </section>
 </section>

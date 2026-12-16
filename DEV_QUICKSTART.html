@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Requirements (Developer)" href="requirements-dev.html" />
+    <link rel="next" title="Documentation Directory" href="documentation/README.html" />
     <link rel="prev" title="Developer Guide" href="DEV_GUIDE.html" /> 
 </head>
 
@@ -61,15 +61,23 @@
 <li class="toctree-l2"><a class="reference internal" href="#additional-resources">Additional Resources</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/README.html">Documentation Directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/handovers/HANDOVER_2026-11-10.html">Handover Note (2026-11-10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/reproducibility/REPRODUCIBILITY_QWEN3_14B.html">Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/release/RELEASE_PREP.html">Release Preparation (0.6 track)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/hpc/Running_On_HPC_Systems.html">Running On HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/experiments/Running_Chat_Ensembles.html">Running Chat Ensembles and HPC Comparisons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/experiments/Runtime_Planning_and_Benchmarking.html">Runtime Planning and Benchmarking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="requirements-dev.html">Requirements (Developer)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="requirements.html">Requirements</a></li>
 <li class="toctree-l1"><a class="reference internal" href="requirements-local-llm.html">Requirements for Local LLMs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API_KEYS.html">API Key Setup</a></li>
-<li class="toctree-l1"><a class="reference internal" href="HUGGING_FACE.html">Hugging Face Model Usage Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/guides/Hugging_Face.html">Hugging Face Model Usage Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/planning/ROADMAP.html">Roadmap</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CHANGE_LOG.html">Change Log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="DEVELOPMENT_HISTORY.html">Development History</a></li>
-<li class="toctree-l1"><a class="reference internal" href="JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/history/DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/publication/JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SECURITY.html">Security and Code of Conduct Reporting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CONTACT.html">Contact</a></li>
 </ul>
@@ -80,6 +88,7 @@
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.attribute.html">gabm.abm.attribute module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.environment.html">gabm.abm.environment module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.group.html">gabm.abm.group module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.networks.html">gabm.abm.networks module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.survey.html">gabm.abm.survey module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.attributes.html">gabm.abm.attributes package</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.democracy.html">gabm.abm.democracy package</a></li>
@@ -162,7 +171,7 @@
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>--version
 </pre></div>
 </div>
-<p>To check you GNU Make version run:</p>
+<p>To check your GNU Make version run:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>--version
 </pre></div>
 </div>
@@ -189,32 +198,31 @@
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
 </pre></div>
 </div>
-<p><strong>Important:</strong> The <code class="docutils literal notranslate"><span class="pre">torch</span></code> package (PyTorch) is required for Apertus LLM model inference and can take several minutes to install. The download size is typically hundreds of megabytes, and the installed package may require over 1 GB of disk space. Please ensure you have sufficient storage and bandwidth before installing. For GPU support, follow the instructions at <a class="reference external" href="https://pytorch.org/get-started/locally/">pytorch.org</a> to match your environment. Using local installs of Apertus models is optional.</p>
+<p><strong>Important:</strong> The <code class="docutils literal notranslate"><span class="pre">torch</span></code> package (PyTorch) is required for local LLM model inference and can take several minutes to install. The download size is typically hundreds of megabytes, and the installed package may require over 1 GB of disk space. Please ensure you have sufficient storage and bandwidth before installing. For GPU support, follow the instructions at <a class="reference external" href="https://pytorch.org/get-started/locally/">pytorch.org</a> to match your environment. Using locally installed LLMs is optional.</p>
 <p><strong>Warning about LLM model downloads:</strong></p>
-<p>If you want to use a local LLM (such as Apertus), see <a class="reference internal" href="HUGGING_FACE.html"><span class="std std-doc">HUGGING_FACE.md</span></a> for full instructions, including authentication and troubleshooting. Downloading the model weights from Hugging Face can require a very large amount of disk space (10–20 GB or more per model) and a fast, stable internet connection. The download and setup of these models is <strong>optional</strong> for most users. If you only want to use API-based LLMs (OpenAI, GenAI, DeepSeek, etc.), you do not need to download any local models.</p>
-<p>If you do want to use a local LLM, ensure you have at least 20 GB of free disk space and be prepared for a long download time.</p>
+<p>To use a local LLM, see <a class="reference internal" href="documentation/guides/Hugging_Face.html"><span class="std std-doc">Hugging_Face.md</span></a> for full instructions, including authentication and troubleshooting. Downloading the model weights from Hugging Face can require a significant amount of disk space (10–20 GB or more per model) and a fast, stable internet connection. To use Web-based LLM Services, you do not need to download LLMs.</p>
 </section>
 <section id="set-up-llm-api-keys">
 <h2>3. Set Up LLM API Keys<a class="headerlink" href="#set-up-llm-api-keys" title="Link to this heading"></a></h2>
-<p>Create <code class="docutils literal notranslate"><span class="pre">data/api_key.csv</span></code> with your API keys for LLM providers. For all supported providers (including PublicAI/Apertus), see <a class="reference internal" href="API_KEYS.html"><span class="std std-doc">API_KEYS.md</span></a> for format and details.</p>
+<p>Create <code class="docutils literal notranslate"><span class="pre">data/api_key.csv</span></code> with your API keys for LLM providers, see <a class="reference internal" href="API_KEYS.html"><span class="std std-doc">API_KEYS.md</span></a> for format and details.</p>
 <p>To initialize your environment, test your API keys, and generate model lists and caches for all supported LLMs, run:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>setup-llms
 </pre></div>
 </div>
-<p>This will:</p>
+<p>This:</p>
 <ul class="simple">
-<li><p>Check for all required API keys (OpenAI, GenAI, DeepSeek, PublicAI)</p></li>
-<li><p>Test each key with a default prompt and model</p></li>
-<li><p>Populate <code class="docutils literal notranslate"><span class="pre">data/llm/</span></code> directories with:</p>
+<li><p>Checks API keys exist for supported services</p></li>
+<li><p>Tests these keys with a default prompt and model</p></li>
+<li><p>Populates <code class="docutils literal notranslate"><span class="pre">data/llm/</span></code> directories with:</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">models.json</span></code> and <code class="docutils literal notranslate"><span class="pre">models.txt</span></code> files for each LLM, detailing available models</p></li>
 <li><p>Response caches: <code class="docutils literal notranslate"><span class="pre">prompt_response_cache.pkl</span></code> and <code class="docutils literal notranslate"><span class="pre">prompt_response_cache.jsonl</span></code> for test prompts sent to the default model of each service</p></li>
 </ul>
 </li>
-<li><p>Create log files in <code class="docutils literal notranslate"><span class="pre">data/logs/llm</span></code> and <code class="docutils literal notranslate"><span class="pre">data/logs/setup_llms.log</span></code> for diagnostics</p></li>
-<li><p>Report any issues, such as missing or malformed <code class="docutils literal notranslate"><span class="pre">api_key.csv</span></code>, or problems with API keys/services</p></li>
+<li><p>Creates log files in <code class="docutils literal notranslate"><span class="pre">data/logs/llm</span></code> and <code class="docutils literal notranslate"><span class="pre">data/logs/setup_llms.log</span></code> for diagnostics</p></li>
+<li><p>Reports any issues, such as missing or malformed <code class="docutils literal notranslate"><span class="pre">api_key.csv</span></code>, or problems with API keys/services</p></li>
 </ul>
-<p>If you need to clear all caches and model lists (for a fresh start or troubleshooting), use:</p>
+<p>To clear all caches and model lists for a fresh start or troubleshooting, use:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>clear-caches
 </pre></div>
 </div>
@@ -240,7 +248,7 @@
 </section>
 <section id="troubleshooting">
 <h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
-<p>If you encounter errors, double-check your setup steps above. If you want help, <a class="reference external" href="https://github.com/compolis/GABM/issues/new/choose">open an issue on GitHub</a>.</p>
+<p>If you encounter errors, double-check your setup steps above then <a class="reference external" href="https://github.com/compolis/GABM/issues/new/choose">open an issue on GitHub</a>.</p>
 </section>
 <section id="additional-resources">
 <h2>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading"></a></h2>
@@ -257,7 +265,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="DEV_GUIDE.html" class="btn btn-neutral float-left" title="Developer Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="requirements-dev.html" class="btn btn-neutral float-right" title="Requirements (Developer)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="documentation/README.html" class="btn btn-neutral float-right" title="Documentation Directory" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

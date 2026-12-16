@@ -1,0 +1,269 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Development History &mdash; GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="JOSS Submission Planning and Draft" href="../publication/JOSS_SUBMISSION.html" />
+    <link rel="prev" title="Change Log" href="../../CHANGE_LOG.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">Documentation Directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../handovers/HANDOVER_2026-11-10.html">Handover Note (2026-11-10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reproducibility/REPRODUCIBILITY_QWEN3_14B.html">Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release/RELEASE_PREP.html">Release Preparation (0.6 track)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/hpc/Running_On_HPC_Systems.html">Running On HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/experiments/Running_Chat_Ensembles.html">Running Chat Ensembles and HPC Comparisons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/experiments/Runtime_Planning_and_Benchmarking.html">Runtime Planning and Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../requirements-local-llm.html">Requirements for Local LLMs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/Hugging_Face.html">Hugging Face Model Usage Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../planning/ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Development History</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#table-of-contents">Table of Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#contributors">Contributors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#development-timeline">Development Timeline</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../publication/JOSS_SUBMISSION.html">JOSS Submission Planning and Draft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.html">gabm.abm package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.agent.html">gabm.abm.agent module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.attribute.html">gabm.abm.attribute module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.environment.html">gabm.abm.environment module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.group.html">gabm.abm.group module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.networks.html">gabm.abm.networks module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.survey.html">gabm.abm.survey module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.attributes.html">gabm.abm.attributes package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.abm.democracy.html">gabm.abm.democracy package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.core.html">gabm.core package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.core.environment.html">gabm.core.environment module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.core.id.html">gabm.core.id module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.html">gabm.io package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.read_data.html">gabm.io.read_data module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.html">gabm.io.llm package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.apertus.html">gabm.io.llm.apertus module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.deepseek.html">gabm.io.llm.deepseek module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.genai.html">gabm.io.llm.genai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.llm_service.html">gabm.io.llm.llm_service module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.openai.html">gabm.io.llm.openai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.publicai.html">gabm.io.llm.publicai module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.io.llm.utils.html">gabm.io.llm.utils module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.utils.html">gabm.utils package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../_autosummary/gabm.utils.logging.html">gabm.utils.logging module</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Development History</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/documentation/history/DEVELOPMENT_HISTORY.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="development-history">
+<h1>Development History<a class="headerlink" href="#development-history" title="Link to this heading"></a></h1>
+<section id="table-of-contents">
+<h2>Table of Contents<a class="headerlink" href="#table-of-contents" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview"><span class="xref myst">Overview</span></a></p></li>
+<li><p><a class="reference internal" href="#contributors"><span class="xref myst">Contributors</span></a></p></li>
+<li><p><a class="reference internal" href="#development-timeline"><span class="xref myst">Development Timeline</span></a></p></li>
+</ul>
+</section>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>This document summarises the development of GABM, including key decisions, milestones, and collaborative experiences. A summary of changes is provided in the <a class="reference internal" href="#CHANGE_LOG.md"><span class="xref myst">Change Log</span></a>.</p>
+</section>
+<section id="contributors">
+<h2>Contributors<a class="headerlink" href="#contributors" title="Link to this heading"></a></h2>
+<p>See [CONTRIBUTORS].</p>
+</section>
+<section id="development-timeline">
+<h2>Development Timeline<a class="headerlink" href="#development-timeline" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>[2026-11-09] <a class="reference external" href="https://pypi.org/project/gabm/0.5.0">GABM version 0.5.0 Released on PyPI</a></p></li>
+<li><p>[2026-11-09] <a class="reference external" href="https://pypi.org/project/gabm/0.4.0">GABM version 0.4.0 Released on PyPI</a></p></li>
+<li><p>[2026-11-08] <a class="reference external" href="https://pypi.org/project/gabm/0.3.0">GABM version 0.3.0 Released on PyPI</a></p></li>
+<li><p>[2026-03-24] <a class="reference external" href="https://pypi.org/project/gabm/0.2.18">GABM version 0.2.18 Released on PyPI</a></p></li>
+<li><p>[2026-03-12] <a class="reference external" href="https://pypi.org/project/gabm/0.2.17">GABM version 0.2.17 Released on PyPI</a></p></li>
+<li><p>[2026-03-06] <a class="reference external" href="https://pypi.org/project/gabm/0.2.16">GABM version 0.2.16 Released on PyPI</a></p></li>
+<li><p>[2026-03-05] <a class="reference external" href="https://pypi.org/project/gabm/0.2.15">GABM version 0.2.15 Released on PyPI</a></p></li>
+<li><p>[2026-03-04] <a class="reference external" href="https://pypi.org/project/gabm/0.2.14">GABM version 0.2.14 Released on PyPI</a></p></li>
+<li><p>[2026-03-04] <a class="reference external" href="https://pypi.org/project/gabm/0.2.13">GABM version 0.2.13 Released on PyPI</a></p></li>
+<li><p>[2026-02-28] <a class="reference external" href="https://pypi.org/project/gabm/0.2.12">GABM version 0.2.12 Released on PyPI</a></p></li>
+<li><p>[2026-02-28] <a class="reference external" href="https://pypi.org/project/gabm/0.2.11">GABM version 0.2.11 Released on PyPI</a></p></li>
+<li><p>[2026-02-27] <a class="reference external" href="https://pypi.org/project/gabm/0.2.10">GABM version 0.2.10 Released on PyPI</a></p></li>
+<li><p>[2026-02-27] <a class="reference external" href="https://pypi.org/project/gabm/0.2.9">GABM version 0.2.9 Released on PyPI</a></p></li>
+<li><p>[2026-02-26] <a class="reference external" href="https://pypi.org/project/gabm/0.2.8">GABM version 0.2.8 Released on PyPI</a></p></li>
+<li><p>[2026-02-20] <a class="reference external" href="https://pypi.org/project/gabm/0.2.6">GABM version 0.2.6 Released on PyPI</a></p></li>
+<li><p>[2026-02-19] <a class="reference external" href="https://pypi.org/project/gabm/0.2.5">GABM version 0.2.5 Released on PyPI</a></p></li>
+<li><p>[2026-02-18] <a class="reference external" href="https://pypi.org/project/gabm/0.2.2">GABM version 0.2.2 Released on PyPI</a></p></li>
+<li><p>[2026-02-17] <a class="reference external" href="https://pypi.org/project/gabm/0.2.1">GABM version 0.2.1 Released on PyPI</a></p></li>
+<li><p>[2026-02-17] <a class="reference external" href="https://pypi.org/project/gabm/0.2.0">GABM version 0.2.0 Released on PyPI</a></p></li>
+<li><p>[2026-02-16] GABM Project meeting</p>
+<ul>
+<li><p>Viktoria, Ajay, Andy</p></li>
+<li><p>Plan to release GABM 0.2 and Climate-Action-GABM 0.1</p></li>
+</ul>
+</li>
+<li><p>[2026-02-13] GABM Meeting</p>
+<ul>
+<li><p>Ajay and Andy</p></li>
+<li><p>Focused on Climate-Action GABM documentation and set up</p></li>
+</ul>
+</li>
+<li><p>[2026-02-14] <a class="reference external" href="https://pypi.org/project/gabm/0.1.4">GABM version 0.1.4 Released on PyPI</a></p></li>
+<li><p>[2026-02-11] <a class="reference external" href="https://pypi.org/project/gabm/0.1.3">GABM version 0.1.3 Released on PyPI</a></p></li>
+<li><p>[2026-02-11] <a class="reference external" href="https://pypi.org/project/gabm/0.1.2">GABM version 0.1.2 Released on PyPI</a></p></li>
+<li><p>[2026-02-11] <a class="reference external" href="https://pypi.org/project/gabm/0.1.1">GABM version 0.1.1 Released on PyPI</a></p></li>
+<li><p>[2026-02-09] GABM Meeting</p>
+<ul>
+<li><p>Ajay and Andy</p></li>
+<li><p>GABM Repository visibility changed from Private to Public</p></li>
+<li><p>Branch protection explained</p></li>
+<li><p>Climate-Action-GABM Repository code explanation and review</p></li>
+</ul>
+</li>
+<li><p>[2026-02-06] GABM Onboarding Session</p>
+<ul>
+<li><p>Ajay and Andy</p></li>
+<li><p>Andy presented the environment setup, workflow automation, and project structure.</p></li>
+<li><p>Ajay added details to <a class="reference internal" href="#CONTRIBUTORS"><span class="xref myst">CONTRIBUTORS</span></a>, and quickly learned the command line commit-push process and about creating GitHub Pull Requests to merge changes from a feature branch to the upstream repository main branch.</p></li>
+<li><p>Makefile targets for syncing and clearing up branches were introduced.</p></li>
+</ul>
+</li>
+<li><p>[2026-02-03] GABM Repository created in <a class="reference external" href="https://github.com/compolis/">compolis</a></p>
+<ul>
+<li><p>The idea is to develop GABM in part by abstracting general things from the Climate-Action-GABM Repository. Specific parts to do with Climate Action will remain in the Climate-Action-GABM Repository.</p></li>
+</ul>
+</li>
+<li><p>[2026-02-02] GABM Project meeting</p>
+<ul>
+<li><p>Viktoria, Ajay, Andy</p></li>
+<li><p>Climate-Action-GABM Repository transered to <a class="reference external" href="https://github.com/compolis/">compolis</a></p></li>
+</ul>
+</li>
+<li><p>[2026-01-25] Name of GitHub organisation agreed, <a class="reference external" href="https://github.com/compolis/">compolis</a> was set up in the <a class="reference external" href="https://github.com/enterprises/the-university-of-leeds">University of Leeds GitHub Enterprise</a> and ownership transferred to Andy and Viktoria with Ajay added as a member.</p></li>
+<li><p>[2026-01-21] GABM Project Meeting</p>
+<ul>
+<li><p>Viktoria, Ajay, Andy</p></li>
+<li><p>Key decision reached to get an organisation set up in the <a class="reference external" href="https://github.com/enterprises/the-university-of-leeds">University of Leeds GitHub Enterprise</a> for the project.</p></li>
+<li><p>Ajay agreed to transfer ownership of an existing GitHub repository into the new organisation.</p></li>
+<li><p>Retrieval Augmented Generation (RAG)</p>
+<ul>
+<li><p>https://www.promptingguide.ai/techniques/rag</p></li>
+<li><p>RAG takes an input and retrieves a set of relevant/supporting documents which are then also fed into the text generator which produces output. This makes RAG adaptive for situations where facts could evolve over time. RAG allows language models to bypass retraining, but allows new information to be input when deriving outputs via retrieval-based generation</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>[2025-10-16] GABM Kick-off Meeting</p>
+<ul>
+<li><p>Viktoria, Ajay, Andy</p></li>
+<li><p>Team decided to develop GABM primarily in Python</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../../CHANGE_LOG.html" class="btn btn-neutral float-left" title="Change Log" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../publication/JOSS_SUBMISSION.html" class="btn btn-neutral float-right" title="JOSS Submission Planning and Draft" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
