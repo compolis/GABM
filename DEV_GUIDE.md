@@ -3,6 +3,7 @@
 
 ## Table of Contents
 - [Overview](#overview)
+- [Hosted Documentation](#hosted-documentation)
 - [Planning and Active Workstreams](#planning-and-active-workstreams)
 - [Contributing and Communicating](#contributing-and-communicating)
 - [Project Directories](#project-directories)
@@ -29,6 +30,18 @@
 The GABM developer guide provides guidance for developers and maintainers.
 
 Please follow the [Developer Quick Start Guide](DEV_QUICKSTART.md) to get set up to contribute as a developer.
+
+
+## Hosted Documentation
+
+The published Sphinx site for the upstream repository is:
+- <https://compolis.github.io/GABM/>
+
+If you are working from a fork, the same built documentation is served from:
+- `https://<your-github-username>.github.io/<your-repository-name>/`
+
+For example, a fork named `GABM` under user `agdturner` is served at:
+- <https://agdturner.github.io/GABM/>
 
 
 ## Planning and Active Workstreams
@@ -349,9 +362,9 @@ The root directory contains a [Makefile](https://www.gnu.org/software/make/manua
 
 ### Target Chaining, DRY, and Consistency
 
-For maintainability, all Makefile targets that depend on other build steps should use Make's built-in dependency chaining (e.g., `gh-pages-deploy: docs`) rather than manually invoking `$(MAKE)` or shelling out to `make` within a target. This ensures:
+For maintainability, all Makefile targets that depend on other build steps should use Make's built-in dependency chaining (e.g., `docs-deploy: docs`) rather than manually invoking `$(MAKE)` or shelling out to `make` within a target. This ensures:
 - Each target is only responsible for its own logic.
-- Consistency: all targets use the same build steps, and changes to one target (like `docs`) automatically propagate to dependents (like `gh-pages-deploy`). The following is a presentation of the Makefile rules/targets:
+- Consistency: all targets use the same build steps, and changes to one target (like `docs`) automatically propagate to dependents (like `docs-deploy`). The following is a presentation of the Makefile rules/targets:
 
 | Target         | Usage/Description                                                                 |
 |--------------- |----------------------------------------------------------------------------------|
@@ -360,7 +373,8 @@ For maintainability, all Makefile targets that depend on other build steps shoul
 | `make docs`    | Build documentation (Sphinx) and clean auto-copied docs assets                    |
 | `make docs-build` | Build documentation (Sphinx)                                                      |
 | `make docs-clean` | Remove auto-copied documentation files from docs/                              |
-| `make gh-pages-deploy` | Build and deploy documentation to GitHub Pages (runs scripts/gh-pages-deploy.py) |
+| `make docs-deploy` | Build and deploy documentation to GitHub Pages (defaults to `REMOTE=origin`; override with `REMOTE=<name>` and optional `FORCE=1`) |
+| `make docs-deploy-upstream` | Build and force-deploy documentation to the `upstream` remote `gh-pages` branch |
 | `make clean`   | Remove build/test artifacts and Python caches                                     |
 | `make clear-caches` | Delete all LLM caches and model lists (for a clean slate)                    |
 | `make llm-drift-check` | Clear caches and run live LLM integration tests (for periodic drift checks) |
@@ -456,10 +470,22 @@ Preview the Sphinx documentation by opening `docs/_build/html/index.html` in a [
 To deploy the Sphinx Documentation run:
 
 ```bash
-make gh-pages-deploy
+make docs-deploy
 ```
 
 This should deploy/update the `gh-pages` branch on your origin Fork. If your Fork uses the `gh-pages` branch for [GitHub Pages](https://docs.github.com/en/pages), then the documentation should update there.
+
+To deploy to a different remote, pass `REMOTE`:
+
+```bash
+make docs-deploy REMOTE=upstream FORCE=1
+```
+
+Or use the dedicated target for upstream force deployment:
+
+```bash
+make docs-deploy-upstream
+```
 
 If it all looks good. Please submit a PR to incorporate documentation changes into main. A maintainer will subsequently update the upstream repository gh-pages branch.
 
@@ -499,7 +525,7 @@ The following files and directories are essential for building, testing, and dis
 
 [GitHub Actions](https://github.com/features/actions) workflows are used to help manage Pull Requests (PRs):
 - `.github/workflows/test.yml` automatically runs `make test` on PRs to the main branch.
-- `.github/workflows/gh-pages-deploy.yml` builds documentation for the gh-pages branch and is for automated docs deployment.
+- `.github/workflows/docs-deploy.yml` builds documentation for the gh-pages branch and is for automated docs deployment.
 
 PRs to the [GABM Repository main branch](https://github.com/compolis/GABM/tree/main) must pass the test workflow before merging.
 
@@ -559,10 +585,10 @@ For more details, see the [Python Packaging User Guide](https://packaging.python
 
 ### Branch and Documentation Deployment
 
-Sphinx documentation is built and deployed using `make gh-pages-deploy`. If no local or remote `gh-pages` branch exists yet, the deploy script bootstraps one automatically (as an orphan branch) on first deploy. If the upstream `gh-pages` branch is out of sync or needs to be replaced, use `git push --force upstream gh-pages` to overwrite it with the correct local version. This should be done with care, as it replaces the branch history.
+Sphinx documentation is built and deployed using `make docs-deploy` (default remote: `origin`). If no local or remote `gh-pages` branch exists yet, the deploy script bootstraps one automatically (as an orphan branch) on first deploy. To deploy to a different remote, run `make docs-deploy REMOTE=<remote-name>`. To force-deploy to upstream, use either `make docs-deploy REMOTE=upstream FORCE=1` or `make docs-deploy-upstream`. Force push should be done with care, as it replaces branch history.
 The deployment script also writes a `.nojekyll` marker at the `gh-pages` root so GitHub Pages serves Sphinx underscore paths such as `_static/`.
 
-When deploying documentation with `make gh-pages-deploy`, you may encounter an error like:
+When deploying documentation with `make docs-deploy`, you may encounter an error like:
 
 ```
 fatal: 'gh-pages' is already used by worktree at '/tmp/gh-pages-xxxx...'

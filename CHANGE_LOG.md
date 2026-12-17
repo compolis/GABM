@@ -10,10 +10,14 @@ A summary of changes are documented in this file.
   explicitly that changes should be made on feature branches and merged via PR
   (no direct commits to `main`) to keep `main` stable.
 - **gh-pages deploy reliability and asset serving notes.** Documented in
-  [DEV_GUIDE.md](DEV_GUIDE.md) that `make gh-pages-deploy` can bootstrap a
+  [DEV_GUIDE.md](DEV_GUIDE.md) that `make docs-deploy` can bootstrap a
   missing `gh-pages` branch and should write a `.nojekyll` marker at the
   published root so GitHub Pages serves Sphinx underscore paths such as
   `_static/`.
+- **Docs deployment target naming cleanup.** Renamed Makefile docs deployment
+  targets to `docs-deploy` / `docs-deploy-upstream` and removed the old
+  `gh-pages-deploy` / `gh-pages-deploy-upstream` targets. Updated
+  [DEV_GUIDE.md](DEV_GUIDE.md) accordingly.
 
 ## [0.6.2] - 2026-11-15
 - Fixed `python3 -m gabm --mode example` crash by supplying required

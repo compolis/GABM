@@ -2,6 +2,7 @@
 
 
 ## Table of Contents
+- [Hosted Documentation](#hosted-documentation)
 - [Getting Started](#getting-started)
 - [Run the Main Program](#run-the-main-program)
 - [Advanced Guides](#advanced-guides)
@@ -10,6 +11,18 @@
 - [Using LLM Modules](#using-llm-modules)
 - [Troubleshooting](#troubleshooting)
 - [Additional Resources](#additional-resources)
+
+
+## Hosted Documentation
+
+The published Sphinx site for the upstream repository is:
+- <https://compolis.github.io/GABM/>
+
+If you are working from a fork, the same built documentation is served from:
+- `https://<your-github-username>.github.io/<your-repository-name>/`
+
+For example, a fork named `GABM` under user `agdturner` is served at:
+- <https://agdturner.github.io/GABM/>
 
 
 ## Getting Started

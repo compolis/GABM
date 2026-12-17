@@ -1,4 +1,4 @@
-name: gh-pages-deploy
+name: docs-deploy
 
 on:
   push:

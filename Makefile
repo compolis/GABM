@@ -4,7 +4,8 @@
 #   make test            - Run tests (pytest)
 #   make docs            - Build documentation (Sphinx)
 #   make docs-clean      - Clean auto-copied documentation files from docs/
-#   make gh-pages-deploy - Build and deploy documentation to GitHub Pages
+#   make docs-deploy - Build and deploy documentation to GitHub Pages (default remote: origin)
+#   make docs-deploy-upstream - Build and force-deploy documentation to GitHub Pages on upstream
 #   make clean           - Remove build/test artifacts
 #   make clear-caches    - Delete all LLM caches and model lists (for a clean slate)
 #   make llm-drift-check - Clear caches and run live LLM integration tests
@@ -28,7 +29,7 @@
 # Caution: Some commands (like git-prune-origin, release, and delete-release) can delete remote branches/tags or modify shared history. Always review the scripts they call (in the scripts/ directory) to ensure they do what you expect before running these commands.
 
 # Phony targets (not actual files)
-.PHONY: help test docs docs-clean gh-pages-deploy gh-pages-deploy2 clean git-clean git-prune-local git-prune-origin setup-llms clear-caches llm-drift-check sync sync-feature release delete-release build build-test pypi-release testpypi-release bump-version run-local run-installed run-example-chat run-example-chat-ensemble run-example-chat-opinion run-example-chat-opinion-ensemble compare-example-chat compare-ensemble-sweeps compare-hpc-chat-runs summarize-hpc-concurrency report-hpc-chat-runs summarize-chat-opinion-runs
+.PHONY: help test docs docs-clean docs-deploy docs-deploy-upstream clean git-clean git-prune-local git-prune-origin setup-llms clear-caches llm-drift-check sync sync-feature release delete-release build build-test pypi-release testpypi-release bump-version run-local run-installed run-example-chat run-example-chat-ensemble run-example-chat-opinion run-example-chat-opinion-ensemble compare-example-chat compare-ensemble-sweeps compare-hpc-chat-runs summarize-hpc-concurrency report-hpc-chat-runs summarize-chat-opinion-runs
 
 # Show available Makefile commands
 help:
@@ -36,8 +37,8 @@ help:
 	@echo "  test             - Run tests (pytest)"
 	@echo "  docs             - Build documentation (Sphinx)"
 	@echo "  docs-clean       - Clean auto-copied documentation files from docs/"
-	@echo "  gh-pages-deploy  - Build and deploy documentation to GitHub Pages"
-	@echo "  gh-pages-deploy2 - Build and deploy documentation to GitHub Pages on upstream remote (force push)"
+	@echo "  docs-deploy      - Build and deploy documentation to GitHub Pages (REMOTE=origin by default)"
+	@echo "  docs-deploy-upstream - Build and force-deploy docs to upstream gh-pages"
 	@echo "  clean            - Remove build/test artifacts"
 	@echo "  clear-caches     - Delete all LLM caches and model lists (for a clean slate)"
 	@echo "  llm-drift-check  - Clear caches and run live LLM integration tests"
@@ -98,19 +99,22 @@ docs-clean:
 #
 # NOTE: This target uses Make's dependency chaining to ensure docs are always built before deployment.
 # This is preferred over calling $(MAKE) or make within a target.
-gh-pages-deploy: docs
+REMOTE ?= origin
+FORCE ?= 0
+
+docs-deploy: docs
 	@echo "Deploying documentation to GitHub Pages..."
 	# Deploys documentation to GitHub Pages.
 	# If you see a worktree error (gh-pages already used), the deployment script will attempt to clean up lingering worktrees automatically.
 	# Manual cleanup: git worktree remove /tmp/gh-pages-xxxx...
-	python3 scripts/dev/gh-pages-deploy.py
+	python3 scripts/dev/gh-pages-deploy.py --remote "$(REMOTE)" $(if $(filter 1 true yes on,$(FORCE)),--force,)
 	@echo "...done deploying documentation to GitHub Pages."
 
 # Deploy documentation to GitHub Pages on upstream remote (force push)
-# This is a more aggressive deployment that force pushes to the gh-pages branch on the upstream remote. Use with caution, as it will overwrite the gh-pages branch on upstream.
-gh-pages-deploy2: gh-pages-deploy
+# This is a more aggressive deployment that force pushes to the gh-pages branch on the upstream remote. Use with caution, as it will overwrite the branch history on upstream.
+docs-deploy-upstream: docs
 	@echo "Deploying documentation to GitHub Pages on upstream remote..."
-	git push --force upstream gh-pages
+	python3 scripts/dev/gh-pages-deploy.py --remote upstream --force
 	@echo "...done deploying documentation to GitHub Pages on upstream remote."
 
 # Remove build/test artifacts
