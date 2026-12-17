@@ -28,6 +28,8 @@ A summary of changes are documented in this file.
   `sync-feature` targets to `git-sync` and `git-sync-feature` to align with
   existing `git-*` maintenance target naming. Updated
   [DEV_GUIDE.md](DEV_GUIDE.md) target references accordingly.
+- **Sync helper script rename.** Renamed `scripts/dev/sync-feature.py` to
+  `scripts/dev/git-sync-feature.py` and updated Makefile usage accordingly.
 
 ## [0.6.2] - 2026-11-15
 - Fixed `python3 -m gabm --mode example` crash by supplying required

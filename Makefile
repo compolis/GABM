@@ -204,7 +204,7 @@ git-sync:
 # Usage: make git-sync-feature BRANCH=release/0.2.0
 git-sync-feature:
 	@echo "Syncing and rebasing branch $(BRANCH) with main..."
-	python3 scripts/dev/sync-feature.py --branch $(BRANCH)
+	python3 scripts/dev/git-sync-feature.py --branch $(BRANCH)
 	@echo "...done syncing and rebasing branch $(BRANCH) with main."
 
 
