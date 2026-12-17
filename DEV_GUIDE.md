@@ -18,7 +18,7 @@
 - [Branch Protection](#branch-protection)
 - [Maintainer Guide](#maintainer-guide)
 - [Branch and Documentation Deployment](#branch-and-documentation-deployment)
-- [GitHub Copilot](#gitHub-copilot)
+- [GitHub Copilot](#github-copilot)
 - [Managing Logs and Caches](#managing-logs-and-caches)
 - [Files and Directories Excluded from Version Control](#files-and-directories-excluded-from-version-control)
 - [LLM Service Architecture](#llm-service-architecture)
@@ -55,7 +55,7 @@ Use these documents instead:
 - Release decision gates:
   [documentation/release/RELEASE_PREP.md](documentation/release/RELEASE_PREP.md)
 - Dated handover snapshots:
-  [documentation/handovers/](documentation/handovers/)
+  [documentation/handovers/HANDOVER_2026-11-10.md](documentation/handovers/HANDOVER_2026-11-10.md)
 - HPC setup and launcher selection:
   [documentation/guides/hpc/Running_On_HPC_Systems.md](documentation/guides/hpc/Running_On_HPC_Systems.md)
 
@@ -120,7 +120,7 @@ git push origin my_feature
 ```
 
 - Open a PR on GitHub to merge your `my_feature` branch into the the `main` branch of the upstream GABM Repository.
-  - Use the PR template in [.github/pull_request_template.md](.github/pull_request_template.md) to record:
+  - Use the PR template in [pull_request_template.md](https://github.com/compolis/GABM/blob/main/.github/pull_request_template.md) to record:
     - release-note-ready bullets grouped as Added / Changed / Fixed / Docs / Infra
     - validation commands and outcomes
     - whether [CHANGE_LOG.md](CHANGE_LOG.md) was updated
@@ -437,8 +437,8 @@ Key markdown files and documentation entry points:
 - If you add a new Markdown file in the root directory, please update entries in `scripts/dev/docs_assets.py` (`DOC_FILES`) and `docs/index.md` Project Documents so Sphinx includes them.
 
 Documentation-organization approach (aligned with ClimateAction-GABM direction):
-- Prefer [documentation/](documentation/) as the primary authored-docs home.
-- Use [docs/](docs/) as the Sphinx build/navigation surface.
+- Prefer [documentation/README.md](documentation/README.md) as the primary authored-docs home.
+- Use `docs/index.md` as the Sphinx build/navigation surface.
 - Keep root-level canonical files during transition to avoid breaking existing links/workflows.
 - Add new operational snapshots as dated files (for example handovers), and include them in `docs/index.md`.
 - Migrate in stages by topic rather than doing a one-shot file move.
@@ -464,7 +464,7 @@ When building the documentation with [Sphinx](https://www.sphinx-doc.org/) and [
   WARNING: Field list ends without a blank line; unexpected unindent. [docutils]
   'myst' cross-reference target not found: ... [myst.xref_missing]
 
-These warnings are common with Sphinx/Autosummary/MyST and do not affect the rendered documentation if the HTML output looks correct. In particular, myst.xref_missing means that a Markdown/MyST cross-reference (e.g., {ref}`target`) could not be resolved. If the documentation renders correctly and the missing reference is not critical, these can be safely ignored. You can safely ignore all these warnings unless the formatting in the HTML output is incorrect or a critical feature is missing.
+These warnings are common with Sphinx/Autosummary/MyST and do not affect the rendered documentation if the HTML output looks correct. In particular, `myst.xref_missing` means that a Markdown/MyST cross-reference (for example ``{ref}`target` ``) could not be resolved. If the documentation renders correctly and the missing reference is not critical, these can be safely ignored. You can safely ignore all these warnings unless the formatting in the HTML output is incorrect or a critical feature is missing.
 
 
 Preview the Sphinx documentation by opening `docs/_build/html/index.html` in a [Web browser](https://en.wikipedia.org/wiki/Web_browser).
@@ -609,8 +609,8 @@ For more details, see the comments in the Makefile and the deployment script.
 To keep root-level documentation focused on active guidance:
 
 - Keep current/active operational and developer guidance in root markdown files.
-- Move time-bound snapshots (for example handover notes, dated experiment summaries, or superseded one-off runbooks) into [archive/](archive/).
-- Mirror archived markdown files in [docs/archive/](docs/archive/) when they should appear in built Sphinx documentation navigation.
+- Move time-bound snapshots (for example handover notes, dated experiment summaries, or superseded one-off runbooks) into [archive/HANDOVER_2026-10-30.md](archive/HANDOVER_2026-10-30.md).
+- Mirror archived markdown files in `docs/archive/HANDOVER_2026-10-30.md` when they should appear in built Sphinx documentation navigation.
 - If preserving old links is useful, keep a short root-level stub page that points to:
   - the active guide, and
   - the archived snapshot.

@@ -23,6 +23,7 @@ author = 'Andy Turner'
 
 extensions = ['sphinx.ext.autodoc', 'sphinx.ext.autosummary', 'myst_parser']
 autosummary_generate = True
+myst_heading_anchors = 6
 
 # Ensure full API details in autodoc
 autodoc_default_options = {

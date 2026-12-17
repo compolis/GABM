@@ -37,7 +37,7 @@ if not logger.hasHandlers():
     logger.addHandler(handler)
 
 # Map of original file names to their new relative links in docs/
-LINK_MAP = {name: name for name in DOC_FILES}
+LINK_MAP = {name: name for name in (DOC_FILES + GITHUB_DOC_FILES)}
 
 # Regex to match markdown links: [text](filename)
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
@@ -53,6 +53,14 @@ def update_links(text):
     """
     def repl(match):
         label, target = match.groups()
+        original_target = target
+        if target.startswith("docs/"):
+            target = target[len("docs/"):]
+        if target.startswith("../docs/"):
+            target = "../" + target[len("../docs/"):]
+        # Links to files that live under .github/ in the repo root are copied to docs/ root.
+        if target.startswith(".github/"):
+            target = target[len(".github/"):]
         # Special case: README.md should always link to the GitHub README in Sphinx
         if target == "README.md":
             logger.debug(f"Rewriting link to README.md as GitHub README")
@@ -69,6 +77,8 @@ def update_links(text):
         # If the link is a local anchor, keep as is
         if target.startswith('#'):
             return match.group(0)
+        if target != original_target:
+            return f"[{label}]({target})"
         return match.group(0)
     return LINK_RE.sub(repl, text)
 
@@ -101,7 +111,7 @@ def fix_header_levels(text):
     Returns:
         str: Markdown with demoted headings.
     """
-    # Special-case for SECURITY.md and CONTACT.md: if only one heading and it's H1, demote to H2
+    # Special-case for SECURITY.md and CONTACT.md: keep the single H1 heading as-is
     import inspect
     caller = inspect.stack()[1].function
     special_case = False
@@ -117,9 +127,7 @@ def fix_header_levels(text):
     lines = text.splitlines()
     headings = [i for i, l in enumerate(lines) if re.match(r'^# ', l)]
     if special_case and len(headings) == 1:
-        idx = headings[0]
-        lines[idx] = '#'+lines[idx]
-        return '\n'.join(lines)
+        return text
     # Only demote headings if the first non-blank line is a single H1 (# )
     first_heading_level = None
     for line in lines:
@@ -322,7 +330,7 @@ def main():
                     heading = "# Requirements for Local LLMs"
                     note = (
                         "> **Note:** These dependencies are only needed if you want to run LLMs locally.\n"
-                        "> Install from [requirements-local-llm.txt](requirements-local-llm.txt) in the project root, or use the [llm-local] extra as outlined in the [User Guide](USER_GUIDE.md#optional-local-llm-support).\n"
+                        "> Install from [requirements-local-llm.txt](requirements-local-llm.txt) in the project root, or use the [llm-local] extra as outlined in the [User Guide](USER_GUIDE.md#using-llm-modules).\n"
                     )
                 with open(dst_md, "w", encoding="utf-8") as f:
                     f.write(f"{heading}\n\n{note}\n\n````\n")

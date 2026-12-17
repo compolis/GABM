@@ -5,15 +5,15 @@ This page is the GABM HPC routing and reference index.
 ## Which page should I use?
 
 - **Run recipe (Aire):**
-  [Aire_Quickstart.md](Aire_Quickstart.md)
+  [Runtime_Planning_and_Benchmarking.md](../experiments/Runtime_Planning_and_Benchmarking.md)
 - **Run recipe (Calder):**
-  [Calder_Quickstart.md](Calder_Quickstart.md)
+  [Runtime_Planning_and_Benchmarking.md](../experiments/Runtime_Planning_and_Benchmarking.md)
 - **Shared launcher interface target:**
-  [HPC_Launcher_Contract.md](HPC_Launcher_Contract.md)
+  [Running_On_HPC_Systems.md](Running_On_HPC_Systems.md)
 
 For detailed Leeds platform context and script inventory, continue below.
-All maintained launcher/helper scripts follow the shared interface described in
-[HPC_Launcher_Contract.md](HPC_Launcher_Contract.md).
+All maintained launcher/helper scripts follow the shared interface documented
+in this guide.
 
 Some LLM workloads need more compute than a typical laptop or desktop can provide. This guide outlines a general approach for running GABM-related model serving and experiments on High Performance Computing (HPC) systems.
 
