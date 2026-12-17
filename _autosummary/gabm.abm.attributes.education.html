@@ -87,8 +87,8 @@
 <li class="toctree-l1 current"><a class="reference internal" href="gabm.abm.attributes.html">gabm.abm.attributes package</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="gabm.abm.attributes.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">gabm.abm.attributes.education module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.education.Education"><code class="docutils literal notranslate"><span class="pre">Education</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.education.EducationID"><code class="docutils literal notranslate"><span class="pre">EducationID</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.education.Education"><code class="docutils literal notranslate"><span class="pre">Education</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.education.EducationMap"><code class="docutils literal notranslate"><span class="pre">EducationMap</span></code></a></li>
 </ul>
 </li>
@@ -156,6 +156,47 @@
 <p>Education module for GABM.</p>
 <p>For attributing education levels to people, which can influence their behavior and interactions within the simulation.</p>
 <dl class="py class">
+<dt class="sig sig-object py" id="gabm.abm.attributes.education.EducationID">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.education.</span></span><span class="sig-name descname"><span class="pre">EducationID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.education.EducationID" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttributeID" title="gabm.abm.attribute.GABMAttributeID"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Identifier for Education attributes.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><p>id (int): The unique identifier.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.education.EducationID.UNKNOWN">
+<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#gabm.abm.attributes.education.EducationID.UNKNOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.education.EducationID.PRIMARY">
+<span class="sig-name descname"><span class="pre">PRIMARY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#gabm.abm.attributes.education.EducationID.PRIMARY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.education.EducationID.SECONDARY">
+<span class="sig-name descname"><span class="pre">SECONDARY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#gabm.abm.attributes.education.EducationID.SECONDARY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.education.EducationID.COLLEGE">
+<span class="sig-name descname"><span class="pre">COLLEGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#gabm.abm.attributes.education.EducationID.COLLEGE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.education.EducationID.UNIVERSITY">
+<span class="sig-name descname"><span class="pre">UNIVERSITY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#gabm.abm.attributes.education.EducationID.UNIVERSITY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.education.EducationID.DOCTORATE">
+<span class="sig-name descname"><span class="pre">DOCTORATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#gabm.abm.attributes.education.EducationID.DOCTORATE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="gabm.abm.attributes.education.Education">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.education.</span></span><span class="sig-name descname"><span class="pre">Education</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">education_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.education.EducationID" title="gabm.abm.attributes.education.EducationID"><span class="pre">EducationID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.education.Education" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttribute" title="gabm.abm.attribute.GABMAttribute"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttribute</span></code></a></p>
@@ -165,47 +206,6 @@
 description (str): The description of the education attribute.</p>
 </dd>
 </dl>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="gabm.abm.attributes.education.EducationID">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.education.</span></span><span class="sig-name descname"><span class="pre">EducationID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">education_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.education.EducationID" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttributeID" title="gabm.abm.attribute.GABMAttributeID"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code></a></p>
-<p>Identifier for Education attributes.</p>
-<dl class="simple">
-<dt>Attributes:</dt><dd><p>id (int): The unique identifier.</p>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.education.EducationID.COLLEGE">
-<span class="sig-name descname"><span class="pre">COLLEGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">EducationID(3)</span></span><a class="headerlink" href="#gabm.abm.attributes.education.EducationID.COLLEGE" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.education.EducationID.DOCTORATE">
-<span class="sig-name descname"><span class="pre">DOCTORATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">EducationID(5)</span></span><a class="headerlink" href="#gabm.abm.attributes.education.EducationID.DOCTORATE" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.education.EducationID.PRIMARY">
-<span class="sig-name descname"><span class="pre">PRIMARY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">EducationID(1)</span></span><a class="headerlink" href="#gabm.abm.attributes.education.EducationID.PRIMARY" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.education.EducationID.SECONDARY">
-<span class="sig-name descname"><span class="pre">SECONDARY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">EducationID(2)</span></span><a class="headerlink" href="#gabm.abm.attributes.education.EducationID.SECONDARY" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.education.EducationID.UNIVERSITY">
-<span class="sig-name descname"><span class="pre">UNIVERSITY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">EducationID(4)</span></span><a class="headerlink" href="#gabm.abm.attributes.education.EducationID.UNIVERSITY" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.education.EducationID.UNKNOWN">
-<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">EducationID(0)</span></span><a class="headerlink" href="#gabm.abm.attributes.education.EducationID.UNKNOWN" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
 </dd></dl>
 
 <dl class="py class">

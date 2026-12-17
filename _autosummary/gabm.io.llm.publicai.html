@@ -100,9 +100,9 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">gabm.io.llm.publicai module</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#gabm.io.llm.publicai.PublicAIService"><code class="docutils literal notranslate"><span class="pre">PublicAIService</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#gabm.io.llm.publicai.PublicAIService.SERVICE_NAME"><code class="docutils literal notranslate"><span class="pre">PublicAIService.SERVICE_NAME</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#gabm.io.llm.publicai.PublicAIService.list_available_models"><code class="docutils literal notranslate"><span class="pre">PublicAIService.list_available_models()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#gabm.io.llm.publicai.PublicAIService.send"><code class="docutils literal notranslate"><span class="pre">PublicAIService.send()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#gabm.io.llm.publicai.PublicAIService.simple_extract_text"><code class="docutils literal notranslate"><span class="pre">PublicAIService.simple_extract_text()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gabm.io.llm.publicai.PublicAIService.send"><code class="docutils literal notranslate"><span class="pre">PublicAIService.send()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gabm.io.llm.publicai.PublicAIService.list_available_models"><code class="docutils literal notranslate"><span class="pre">PublicAIService.list_available_models()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -157,16 +157,9 @@
 <dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="gabm.io.llm.publicai.PublicAIService.list_available_models">
-<span class="sig-name descname"><span class="pre">list_available_models</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api_key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.io.llm.publicai.PublicAIService.list_available_models" title="Link to this definition"></a></dt>
-<dd><p>List available PublicAI models and write them to JSON and TXT files. Returns the list.</p>
-<dl class="simple">
-<dt>Args:</dt><dd><p>api_key (str): PublicAI API key.</p>
-</dd>
-<dt>Returns:</dt><dd><p>list: List of model objects.</p>
-</dd>
-</dl>
-</dd></dl>
+<dt class="sig sig-object py" id="gabm.io.llm.publicai.PublicAIService.simple_extract_text">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">simple_extract_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.io.llm.publicai.PublicAIService.simple_extract_text" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="gabm.io.llm.publicai.PublicAIService.send">
@@ -184,9 +177,16 @@ model (str): Model name (default: “apertus-llm-7b”).</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="gabm.io.llm.publicai.PublicAIService.simple_extract_text">
-<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">simple_extract_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.io.llm.publicai.PublicAIService.simple_extract_text" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dt class="sig sig-object py" id="gabm.io.llm.publicai.PublicAIService.list_available_models">
+<span class="sig-name descname"><span class="pre">list_available_models</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api_key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.io.llm.publicai.PublicAIService.list_available_models" title="Link to this definition"></a></dt>
+<dd><p>List available PublicAI models and write them to JSON and TXT files. Returns the list.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>api_key (str): PublicAI API key.</p>
+</dd>
+<dt>Returns:</dt><dd><p>list: List of model objects.</p>
+</dd>
+</dl>
+</dd></dl>
 
 </dd></dl>
 

@@ -97,10 +97,10 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">gabm.io.llm.genai module</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#gabm.io.llm.genai.GenAIService"><code class="docutils literal notranslate"><span class="pre">GenAIService</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#gabm.io.llm.genai.GenAIService.SERVICE_NAME"><code class="docutils literal notranslate"><span class="pre">GenAIService.SERVICE_NAME</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#gabm.io.llm.genai.GenAIService.extract_text_from_response"><code class="docutils literal notranslate"><span class="pre">GenAIService.extract_text_from_response()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#gabm.io.llm.genai.GenAIService.list_available_models"><code class="docutils literal notranslate"><span class="pre">GenAIService.list_available_models()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#gabm.io.llm.genai.GenAIService.send"><code class="docutils literal notranslate"><span class="pre">GenAIService.send()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#gabm.io.llm.genai.GenAIService.simple_extract_text"><code class="docutils literal notranslate"><span class="pre">GenAIService.simple_extract_text()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gabm.io.llm.genai.GenAIService.send"><code class="docutils literal notranslate"><span class="pre">GenAIService.send()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gabm.io.llm.genai.GenAIService.list_available_models"><code class="docutils literal notranslate"><span class="pre">GenAIService.list_available_models()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gabm.io.llm.genai.GenAIService.extract_text_from_response"><code class="docutils literal notranslate"><span class="pre">GenAIService.extract_text_from_response()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -159,19 +159,9 @@ Handles prompt sending, response caching, logging, and model listing.</p>
 <dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="gabm.io.llm.genai.GenAIService.extract_text_from_response">
-<span class="sig-name descname"><span class="pre">extract_text_from_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.io.llm.genai.GenAIService.extract_text_from_response" title="Link to this definition"></a></dt>
-<dd><p>Extract the text content from a GenAI response object for logging.
-Recursively searches for the first ‘text’ value in any nested structure.
-Logs a warning if no text is found.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="gabm.io.llm.genai.GenAIService.list_available_models">
-<span class="sig-name descname"><span class="pre">list_available_models</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api_key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.io.llm.genai.GenAIService.list_available_models" title="Link to this definition"></a></dt>
-<dd><p>Dynamically fetches the list of available Gemini models using the OpenAI-compatible API.
-Requires the openai package and a valid Gemini API key.</p>
-</dd></dl>
+<dt class="sig sig-object py" id="gabm.io.llm.genai.GenAIService.simple_extract_text">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">simple_extract_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.io.llm.genai.GenAIService.simple_extract_text" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="gabm.io.llm.genai.GenAIService.send">
@@ -189,9 +179,19 @@ model (str): Model name (default: “models/gemini-2.5-pro”).</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="gabm.io.llm.genai.GenAIService.simple_extract_text">
-<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">simple_extract_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.io.llm.genai.GenAIService.simple_extract_text" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dt class="sig sig-object py" id="gabm.io.llm.genai.GenAIService.list_available_models">
+<span class="sig-name descname"><span class="pre">list_available_models</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api_key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.io.llm.genai.GenAIService.list_available_models" title="Link to this definition"></a></dt>
+<dd><p>Dynamically fetches the list of available Gemini models using the OpenAI-compatible API.
+Requires the openai package and a valid Gemini API key.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gabm.io.llm.genai.GenAIService.extract_text_from_response">
+<span class="sig-name descname"><span class="pre">extract_text_from_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.io.llm.genai.GenAIService.extract_text_from_response" title="Link to this definition"></a></dt>
+<dd><p>Extract the text content from a GenAI response object for logging.
+Recursively searches for the first ‘text’ value in any nested structure.
+Logs a warning if no text is found.</p>
+</dd></dl>
 
 </dd></dl>
 

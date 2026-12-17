@@ -84,17 +84,17 @@
 <li class="toctree-l1"><a class="reference internal" href="gabm.abm.group.html">gabm.abm.group module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gabm.abm.networks.html">gabm.abm.networks module</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">gabm.abm.survey module</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#gabm.abm.survey.Answer"><code class="docutils literal notranslate"><span class="pre">Answer</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#gabm.abm.survey.AnswerID"><code class="docutils literal notranslate"><span class="pre">AnswerID</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gabm.abm.survey.Answer"><code class="docutils literal notranslate"><span class="pre">Answer</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gabm.abm.survey.QuestionID"><code class="docutils literal notranslate"><span class="pre">QuestionID</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#gabm.abm.survey.Question"><code class="docutils literal notranslate"><span class="pre">Question</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#gabm.abm.survey.Question.add_answer"><code class="docutils literal notranslate"><span class="pre">Question.add_answer()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#gabm.abm.survey.Question.get_prompt"><code class="docutils literal notranslate"><span class="pre">Question.get_prompt()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gabm.abm.survey.Question.add_answer"><code class="docutils literal notranslate"><span class="pre">Question.add_answer()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#gabm.abm.survey.QuestionID"><code class="docutils literal notranslate"><span class="pre">QuestionID</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#gabm.abm.survey.Survey"><code class="docutils literal notranslate"><span class="pre">Survey</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#gabm.abm.survey.Survey.add_question"><code class="docutils literal notranslate"><span class="pre">Survey.add_question()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#gabm.abm.survey.Survey.get_question"><code class="docutils literal notranslate"><span class="pre">Survey.get_question()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gabm.abm.survey.Survey.add_question"><code class="docutils literal notranslate"><span class="pre">Survey.add_question()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#gabm.abm.survey.SurveyConversation"><code class="docutils literal notranslate"><span class="pre">SurveyConversation</span></code></a><ul>
@@ -102,8 +102,8 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#gabm.abm.survey.TwoStageSurveyResult"><code class="docutils literal notranslate"><span class="pre">TwoStageSurveyResult</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#gabm.abm.survey.TwoStageSurveyResult.answer"><code class="docutils literal notranslate"><span class="pre">TwoStageSurveyResult.answer</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#gabm.abm.survey.TwoStageSurveyResult.reasoning"><code class="docutils literal notranslate"><span class="pre">TwoStageSurveyResult.reasoning</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gabm.abm.survey.TwoStageSurveyResult.answer"><code class="docutils literal notranslate"><span class="pre">TwoStageSurveyResult.answer</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#gabm.abm.survey.execute_two_stage_question"><code class="docutils literal notranslate"><span class="pre">execute_two_stage_question()</span></code></a></li>
@@ -158,6 +158,17 @@
 <p>Survey module for GABM.</p>
 <p>This module provides classes and logic for defining and conducting surveys within the GABM framework.</p>
 <dl class="py class">
+<dt class="sig sig-object py" id="gabm.abm.survey.AnswerID">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.survey.</span></span><span class="sig-name descname"><span class="pre">AnswerID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">answer_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.survey.AnswerID" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="gabm.core.id.html#gabm.core.id.GABMID" title="gabm.core.id.GABMID"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMID</span></code></a></p>
+<p>A unique identifier for a Answer instance.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><p>id (int): The unique identifier for the answer.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="gabm.abm.survey.Answer">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.survey.</span></span><span class="sig-name descname"><span class="pre">Answer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">answer_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.survey.AnswerID" title="gabm.abm.survey.AnswerID"><span class="pre">AnswerID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.survey.Answer" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
@@ -171,12 +182,12 @@ answers (List[Answer]): List of available Answers.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="gabm.abm.survey.AnswerID">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.survey.</span></span><span class="sig-name descname"><span class="pre">AnswerID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">answer_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.survey.AnswerID" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="gabm.abm.survey.QuestionID">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.survey.</span></span><span class="sig-name descname"><span class="pre">QuestionID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">question_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.survey.QuestionID" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="gabm.core.id.html#gabm.core.id.GABMID" title="gabm.core.id.GABMID"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMID</span></code></a></p>
-<p>A unique identifier for a Answer instance.</p>
+<p>A unique identifier for a Question instance.</p>
 <dl class="simple">
-<dt>Attributes:</dt><dd><p>id (int): The unique identifier for the answer.</p>
+<dt>Attributes:</dt><dd><p>id (int): The unique identifier for the question.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -193,16 +204,6 @@ answers (List[Answer]): List of available Answers.</p>
 </dd>
 </dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="gabm.abm.survey.Question.add_answer">
-<span class="sig-name descname"><span class="pre">add_answer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">answer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.survey.Answer" title="gabm.abm.survey.Answer"><span class="pre">Answer</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.survey.Question.add_answer" title="Link to this definition"></a></dt>
-<dd><p>Add an answer to the question.</p>
-<dl class="simple">
-<dt>Args:</dt><dd><p>answer: The Answer instance to add.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="gabm.abm.survey.Question.get_prompt">
 <span class="sig-name descname"><span class="pre">get_prompt</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#gabm.abm.survey.Question.get_prompt" title="Link to this definition"></a></dt>
 <dd><p>Get the LLM prompt for the question - the text and available answers.</p>
@@ -212,17 +213,16 @@ answers (List[Answer]): List of available Answers.</p>
 </dl>
 </dd></dl>
 
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="gabm.abm.survey.QuestionID">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.survey.</span></span><span class="sig-name descname"><span class="pre">QuestionID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">question_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.survey.QuestionID" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="gabm.core.id.html#gabm.core.id.GABMID" title="gabm.core.id.GABMID"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMID</span></code></a></p>
-<p>A unique identifier for a Question instance.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="gabm.abm.survey.Question.add_answer">
+<span class="sig-name descname"><span class="pre">add_answer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">answer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.survey.Answer" title="gabm.abm.survey.Answer"><span class="pre">Answer</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.survey.Question.add_answer" title="Link to this definition"></a></dt>
+<dd><p>Add an answer to the question.</p>
 <dl class="simple">
-<dt>Attributes:</dt><dd><p>id (int): The unique identifier for the question.</p>
+<dt>Args:</dt><dd><p>answer: The Answer instance to add.</p>
 </dd>
 </dl>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -237,13 +237,13 @@ description (str): Description of the survey.</p>
 </dd>
 </dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="gabm.abm.survey.Survey.add_question">
-<span class="sig-name descname"><span class="pre">add_question</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">question</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.survey.Question" title="gabm.abm.survey.Question"><span class="pre">Question</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.survey.Survey.add_question" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="gabm.abm.survey.Survey.get_question">
+<span class="sig-name descname"><span class="pre">get_question</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#gabm.abm.survey.Question" title="gabm.abm.survey.Question"><span class="pre">Question</span></a></span></span><a class="headerlink" href="#gabm.abm.survey.Survey.get_question" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="gabm.abm.survey.Survey.get_question">
-<span class="sig-name descname"><span class="pre">get_question</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#gabm.abm.survey.Question" title="gabm.abm.survey.Question"><span class="pre">Question</span></a></span></span><a class="headerlink" href="#gabm.abm.survey.Survey.get_question" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="gabm.abm.survey.Survey.add_question">
+<span class="sig-name descname"><span class="pre">add_question</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">question</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.survey.Question" title="gabm.abm.survey.Question"><span class="pre">Question</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.survey.Survey.add_question" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -283,13 +283,13 @@ normalization).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.survey.TwoStageSurveyResult.answer">
-<span class="sig-name descname"><span class="pre">answer</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#gabm.abm.survey.TwoStageSurveyResult.answer" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="gabm.abm.survey.TwoStageSurveyResult.reasoning">
+<span class="sig-name descname"><span class="pre">reasoning</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#gabm.abm.survey.TwoStageSurveyResult.reasoning" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.survey.TwoStageSurveyResult.reasoning">
-<span class="sig-name descname"><span class="pre">reasoning</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#gabm.abm.survey.TwoStageSurveyResult.reasoning" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="gabm.abm.survey.TwoStageSurveyResult.answer">
+<span class="sig-name descname"><span class="pre">answer</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#gabm.abm.survey.TwoStageSurveyResult.answer" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>

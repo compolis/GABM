@@ -99,10 +99,10 @@
 <li class="toctree-l4"><a class="reference internal" href="#conceptual-distinction">Conceptual distinction</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#research-informed-framing">Research-informed framing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#important-modeling-note">Important modeling note</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.values.ValueTopicID"><code class="docutils literal notranslate"><span class="pre">ValueTopicID</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.values.ValueTopic"><code class="docutils literal notranslate"><span class="pre">ValueTopic</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.values.ValueStrength"><code class="docutils literal notranslate"><span class="pre">ValueStrength</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.values.ValueStrengthMap"><code class="docutils literal notranslate"><span class="pre">ValueStrengthMap</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.values.ValueTopic"><code class="docutils literal notranslate"><span class="pre">ValueTopic</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.values.ValueTopicID"><code class="docutils literal notranslate"><span class="pre">ValueTopicID</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.values.Values"><code class="docutils literal notranslate"><span class="pre">Values</span></code></a></li>
 </ul>
 </li>
@@ -195,6 +195,32 @@ individuals. They encode broad aggregate tendencies (age, gender, and economic
 security effects) while preserving overlap and within-group variation.</p>
 </section>
 <dl class="py class">
+<dt class="sig sig-object py" id="gabm.abm.attributes.values.ValueTopicID">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.values.</span></span><span class="sig-name descname"><span class="pre">ValueTopicID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.values.ValueTopicID" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttributeID" title="gabm.abm.attribute.GABMAttributeID"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code></a></p>
+<p>Unique identifier for a value topic.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gabm.abm.attributes.values.ValueTopic">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.values.</span></span><span class="sig-name descname"><span class="pre">ValueTopic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.values.ValueTopicID" title="gabm.abm.attributes.values.ValueTopicID"><span class="pre">ValueTopicID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">topic</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.values.ValueTopic" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A value topic with plain-language label and description.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="gabm.abm.attributes.values.ValueTopic.default_topics">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">default_topics</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gabm.abm.attributes.values.ValueTopicID" title="gabm.abm.attributes.values.ValueTopicID"><span class="pre">ValueTopicID</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#gabm.abm.attributes.values.ValueTopic" title="gabm.abm.attributes.values.ValueTopic"><span class="pre">ValueTopic</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#gabm.abm.attributes.values.ValueTopic.default_topics" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical default value topic catalog.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gabm.abm.attributes.values.ValueTopic.default_topic_ids">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">default_topic_ids</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gabm.abm.attributes.values.ValueTopicID" title="gabm.abm.attributes.values.ValueTopicID"><span class="pre">ValueTopicID</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#gabm.abm.attributes.values.ValueTopic.default_topic_ids" title="Link to this definition"></a></dt>
+<dd><p>Return default topic IDs in deterministic order.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="gabm.abm.attributes.values.ValueStrength">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.values.</span></span><span class="sig-name descname"><span class="pre">ValueStrength</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.values.ValueTopicID" title="gabm.abm.attributes.values.ValueTopicID"><span class="pre">ValueTopicID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.values.ValueStrength" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
@@ -215,38 +241,28 @@ security effects) while preserving overlap and within-group variation.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="gabm.abm.attributes.values.ValueTopic">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.values.</span></span><span class="sig-name descname"><span class="pre">ValueTopic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.values.ValueTopicID" title="gabm.abm.attributes.values.ValueTopicID"><span class="pre">ValueTopicID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">topic</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.values.ValueTopic" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>A value topic with plain-language label and description.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="gabm.abm.attributes.values.ValueTopic.default_topic_ids">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">default_topic_ids</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gabm.abm.attributes.values.ValueTopicID" title="gabm.abm.attributes.values.ValueTopicID"><span class="pre">ValueTopicID</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#gabm.abm.attributes.values.ValueTopic.default_topic_ids" title="Link to this definition"></a></dt>
-<dd><p>Return default topic IDs in deterministic order.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="gabm.abm.attributes.values.ValueTopic.default_topics">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">default_topics</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gabm.abm.attributes.values.ValueTopicID" title="gabm.abm.attributes.values.ValueTopicID"><span class="pre">ValueTopicID</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#gabm.abm.attributes.values.ValueTopic" title="gabm.abm.attributes.values.ValueTopic"><span class="pre">ValueTopic</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#gabm.abm.attributes.values.ValueTopic.default_topics" title="Link to this definition"></a></dt>
-<dd><p>Return the canonical default value topic catalog.</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="gabm.abm.attributes.values.ValueTopicID">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.values.</span></span><span class="sig-name descname"><span class="pre">ValueTopicID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.values.ValueTopicID" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttributeID" title="gabm.abm.attribute.GABMAttributeID"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code></a></p>
-<p>Unique identifier for a value topic.</p>
-</dd></dl>
-
-<dl class="py class">
 <dt class="sig sig-object py" id="gabm.abm.attributes.values.Values">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.values.</span></span><span class="sig-name descname"><span class="pre">Values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.values.ValueTopicID" title="gabm.abm.attributes.values.ValueTopicID"><span class="pre">ValueTopicID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_strengths</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.values.ValueStrengthMap" title="gabm.abm.attributes.values.ValueStrengthMap"><span class="pre">ValueStrengthMap</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.values.Values" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Value priority for a specific value topic.</p>
 <p>Convention used here is a 1..5 priority scale:
 1 = very low priority, 5 = very high priority.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="gabm.abm.attributes.values.Values.get_description">
+<span class="sig-name descname"><span class="pre">get_description</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#gabm.abm.attributes.values.Values.get_description" title="Link to this definition"></a></dt>
+<dd><p>Get mapped description for current value, or None if unmatched.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gabm.abm.attributes.values.Values.get_value">
+<span class="sig-name descname"><span class="pre">get_value</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#gabm.abm.attributes.values.Values.get_value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gabm.abm.attributes.values.Values.set_value">
+<span class="sig-name descname"><span class="pre">set_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.values.Values.set_value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="gabm.abm.attributes.values.Values.default_profile">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">default_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">age</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gender</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">economic_security</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'medium'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stochastic</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gabm.abm.attributes.values.ValueTopicID" title="gabm.abm.attributes.values.ValueTopicID"><span class="pre">ValueTopicID</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#gabm.abm.attributes.values.Values" title="gabm.abm.attributes.values.Values"><span class="pre">Values</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#gabm.abm.attributes.values.Values.default_profile" title="Link to this definition"></a></dt>
@@ -265,22 +281,6 @@ stochastic: If True, add small random jitter to preserve variation.</p>
 </dd>
 </dl>
 </dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="gabm.abm.attributes.values.Values.get_description">
-<span class="sig-name descname"><span class="pre">get_description</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#gabm.abm.attributes.values.Values.get_description" title="Link to this definition"></a></dt>
-<dd><p>Get mapped description for current value, or None if unmatched.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="gabm.abm.attributes.values.Values.get_value">
-<span class="sig-name descname"><span class="pre">get_value</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#gabm.abm.attributes.values.Values.get_value" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="gabm.abm.attributes.values.Values.set_value">
-<span class="sig-name descname"><span class="pre">set_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.values.Values.set_value" title="Link to this definition"></a></dt>
-<dd></dd></dl>
 
 </dd></dl>
 

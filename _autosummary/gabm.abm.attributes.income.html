@@ -91,8 +91,8 @@
 <li class="toctree-l3"><a class="reference internal" href="gabm.abm.attributes.gender.html">gabm.abm.attributes.gender module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gabm.abm.attributes.health.html">gabm.abm.attributes.health module</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">gabm.abm.attributes.income module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.income.Income"><code class="docutils literal notranslate"><span class="pre">Income</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.income.IncomeID"><code class="docutils literal notranslate"><span class="pre">IncomeID</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.income.Income"><code class="docutils literal notranslate"><span class="pre">Income</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.income.IncomeMap"><code class="docutils literal notranslate"><span class="pre">IncomeMap</span></code></a></li>
 </ul>
 </li>
@@ -155,6 +155,67 @@
 <span id="gabm-abm-attributes-income-module"></span><h1>gabm.abm.attributes.income module<a class="headerlink" href="#module-gabm.abm.attributes.income" title="Link to this heading"></a></h1>
 <p>Income module for GABM.</p>
 <dl class="py class">
+<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.income.</span></span><span class="sig-name descname"><span class="pre">IncomeID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttributeID" title="gabm.abm.attribute.GABMAttributeID"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>A unique identifier for an Income attribute.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><p>id (int): The unique identifier for the income.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.UNKNOWN">
+<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.UNKNOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.ZERO_TO_Q1">
+<span class="sig-name descname"><span class="pre">ZERO_TO_Q1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.ZERO_TO_Q1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.Q1_TO_MEDIAN">
+<span class="sig-name descname"><span class="pre">Q1_TO_MEDIAN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.Q1_TO_MEDIAN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.MEDIAN_TO_Q3">
+<span class="sig-name descname"><span class="pre">MEDIAN_TO_Q3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.MEDIAN_TO_Q3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.Q3_TO_TOP_10">
+<span class="sig-name descname"><span class="pre">Q3_TO_TOP_10</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.Q3_TO_TOP_10" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.TOP_10_TO_TOP_1">
+<span class="sig-name descname"><span class="pre">TOP_10_TO_TOP_1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.TOP_10_TO_TOP_1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.TOP_1_TO_TOP_0_1">
+<span class="sig-name descname"><span class="pre">TOP_1_TO_TOP_0_1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.TOP_1_TO_TOP_0_1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.TOP_0_1_TO_TOP_0_01">
+<span class="sig-name descname"><span class="pre">TOP_0_1_TO_TOP_0_01</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.TOP_0_1_TO_TOP_0_01" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.TOP_0_01_TO_TOP_0_001">
+<span class="sig-name descname"><span class="pre">TOP_0_01_TO_TOP_0_001</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.TOP_0_01_TO_TOP_0_001" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.TOP_0_001">
+<span class="sig-name descname"><span class="pre">TOP_0_001</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.TOP_0_001" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="gabm.abm.attributes.income.Income">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.income.</span></span><span class="sig-name descname"><span class="pre">Income</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">income_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.income.IncomeID" title="gabm.abm.attributes.income.IncomeID"><span class="pre">IncomeID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.income.Income" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttribute" title="gabm.abm.attribute.GABMAttribute"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttribute</span></code></a></p>
@@ -164,67 +225,6 @@
 description (str): The description of the income.</p>
 </dd>
 </dl>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.income.</span></span><span class="sig-name descname"><span class="pre">IncomeID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">income_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttributeID" title="gabm.abm.attribute.GABMAttributeID"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code></a></p>
-<p>A unique identifier for an Income attribute.</p>
-<dl class="simple">
-<dt>Attributes:</dt><dd><p>id (int): The unique identifier for the income.</p>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.MEDIAN_TO_Q3">
-<span class="sig-name descname"><span class="pre">MEDIAN_TO_Q3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">IncomeID(3)</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.MEDIAN_TO_Q3" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.Q1_TO_MEDIAN">
-<span class="sig-name descname"><span class="pre">Q1_TO_MEDIAN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">IncomeID(2)</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.Q1_TO_MEDIAN" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.Q3_TO_TOP_10">
-<span class="sig-name descname"><span class="pre">Q3_TO_TOP_10</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">IncomeID(4)</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.Q3_TO_TOP_10" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.TOP_0_001">
-<span class="sig-name descname"><span class="pre">TOP_0_001</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">IncomeID(9)</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.TOP_0_001" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.TOP_0_01_TO_TOP_0_001">
-<span class="sig-name descname"><span class="pre">TOP_0_01_TO_TOP_0_001</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">IncomeID(8)</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.TOP_0_01_TO_TOP_0_001" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.TOP_0_1_TO_TOP_0_01">
-<span class="sig-name descname"><span class="pre">TOP_0_1_TO_TOP_0_01</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">IncomeID(7)</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.TOP_0_1_TO_TOP_0_01" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.TOP_10_TO_TOP_1">
-<span class="sig-name descname"><span class="pre">TOP_10_TO_TOP_1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">IncomeID(5)</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.TOP_10_TO_TOP_1" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.TOP_1_TO_TOP_0_1">
-<span class="sig-name descname"><span class="pre">TOP_1_TO_TOP_0_1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">IncomeID(6)</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.TOP_1_TO_TOP_0_1" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.UNKNOWN">
-<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">IncomeID(0)</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.UNKNOWN" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.income.IncomeID.ZERO_TO_Q1">
-<span class="sig-name descname"><span class="pre">ZERO_TO_Q1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">IncomeID(1)</span></span><a class="headerlink" href="#gabm.abm.attributes.income.IncomeID.ZERO_TO_Q1" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
 </dd></dl>
 
 <dl class="py class">

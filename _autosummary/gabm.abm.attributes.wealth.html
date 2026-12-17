@@ -97,8 +97,8 @@
 <li class="toctree-l3"><a class="reference internal" href="gabm.abm.attributes.trait.html">gabm.abm.attributes.trait module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gabm.abm.attributes.values.html">gabm.abm.attributes.values module</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">gabm.abm.attributes.wealth module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.wealth.Wealth"><code class="docutils literal notranslate"><span class="pre">Wealth</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.wealth.WealthID"><code class="docutils literal notranslate"><span class="pre">WealthID</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.wealth.Wealth"><code class="docutils literal notranslate"><span class="pre">Wealth</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.wealth.WealthMap"><code class="docutils literal notranslate"><span class="pre">WealthMap</span></code></a></li>
 </ul>
 </li>
@@ -155,6 +155,72 @@
 <span id="gabm-abm-attributes-wealth-module"></span><h1>gabm.abm.attributes.wealth module<a class="headerlink" href="#module-gabm.abm.attributes.wealth" title="Link to this heading"></a></h1>
 <p>Wealth module for GABM.</p>
 <dl class="py class">
+<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.wealth.</span></span><span class="sig-name descname"><span class="pre">WealthID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttributeID" title="gabm.abm.attribute.GABMAttributeID"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>A unique identifier for a Wealth attribute.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><p>wealth_id (int): The unique identifier for the wealth attribute.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.UNKNOWN">
+<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.UNKNOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.NEGATIVE">
+<span class="sig-name descname"><span class="pre">NEGATIVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.NEGATIVE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.ZERO_TO_Q1">
+<span class="sig-name descname"><span class="pre">ZERO_TO_Q1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.ZERO_TO_Q1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.Q1_TO_MEDIAN">
+<span class="sig-name descname"><span class="pre">Q1_TO_MEDIAN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.Q1_TO_MEDIAN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.MEDIAN_TO_Q3">
+<span class="sig-name descname"><span class="pre">MEDIAN_TO_Q3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.MEDIAN_TO_Q3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.Q3_TO_TOP_10">
+<span class="sig-name descname"><span class="pre">Q3_TO_TOP_10</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.Q3_TO_TOP_10" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.TOP_10_TO_TOP_1">
+<span class="sig-name descname"><span class="pre">TOP_10_TO_TOP_1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.TOP_10_TO_TOP_1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.TOP_1_TO_TOP_0_1">
+<span class="sig-name descname"><span class="pre">TOP_1_TO_TOP_0_1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.TOP_1_TO_TOP_0_1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.TOP_0_1_TO_TOP_0_01">
+<span class="sig-name descname"><span class="pre">TOP_0_1_TO_TOP_0_01</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.TOP_0_1_TO_TOP_0_01" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.TOP_0_01_TO_TOP_0_001">
+<span class="sig-name descname"><span class="pre">TOP_0_01_TO_TOP_0_001</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.TOP_0_01_TO_TOP_0_001" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.TOP_0_001">
+<span class="sig-name descname"><span class="pre">TOP_0_001</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.TOP_0_001" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="gabm.abm.attributes.wealth.Wealth">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.wealth.</span></span><span class="sig-name descname"><span class="pre">Wealth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wealth_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.wealth.WealthID" title="gabm.abm.attributes.wealth.WealthID"><span class="pre">WealthID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.wealth.Wealth" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttribute" title="gabm.abm.attribute.GABMAttribute"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttribute</span></code></a></p>
@@ -164,72 +230,6 @@
 description (str): The description of the wealth.</p>
 </dd>
 </dl>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.wealth.</span></span><span class="sig-name descname"><span class="pre">WealthID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wealth_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttributeID" title="gabm.abm.attribute.GABMAttributeID"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code></a></p>
-<p>A unique identifier for a Wealth attribute.</p>
-<dl class="simple">
-<dt>Attributes:</dt><dd><p>wealth_id (int): The unique identifier for the wealth attribute.</p>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.MEDIAN_TO_Q3">
-<span class="sig-name descname"><span class="pre">MEDIAN_TO_Q3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">WealthID(4)</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.MEDIAN_TO_Q3" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.NEGATIVE">
-<span class="sig-name descname"><span class="pre">NEGATIVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">WealthID(1)</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.NEGATIVE" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.Q1_TO_MEDIAN">
-<span class="sig-name descname"><span class="pre">Q1_TO_MEDIAN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">WealthID(3)</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.Q1_TO_MEDIAN" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.Q3_TO_TOP_10">
-<span class="sig-name descname"><span class="pre">Q3_TO_TOP_10</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">WealthID(5)</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.Q3_TO_TOP_10" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.TOP_0_001">
-<span class="sig-name descname"><span class="pre">TOP_0_001</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">WealthID(10)</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.TOP_0_001" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.TOP_0_01_TO_TOP_0_001">
-<span class="sig-name descname"><span class="pre">TOP_0_01_TO_TOP_0_001</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">WealthID(9)</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.TOP_0_01_TO_TOP_0_001" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.TOP_0_1_TO_TOP_0_01">
-<span class="sig-name descname"><span class="pre">TOP_0_1_TO_TOP_0_01</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">WealthID(8)</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.TOP_0_1_TO_TOP_0_01" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.TOP_10_TO_TOP_1">
-<span class="sig-name descname"><span class="pre">TOP_10_TO_TOP_1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">WealthID(6)</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.TOP_10_TO_TOP_1" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.TOP_1_TO_TOP_0_1">
-<span class="sig-name descname"><span class="pre">TOP_1_TO_TOP_0_1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">WealthID(7)</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.TOP_1_TO_TOP_0_1" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.UNKNOWN">
-<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">WealthID(0)</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.UNKNOWN" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.wealth.WealthID.ZERO_TO_Q1">
-<span class="sig-name descname"><span class="pre">ZERO_TO_Q1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">WealthID(2)</span></span><a class="headerlink" href="#gabm.abm.attributes.wealth.WealthID.ZERO_TO_Q1" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
 </dd></dl>
 
 <dl class="py class">

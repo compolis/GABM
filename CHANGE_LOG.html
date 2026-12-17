@@ -191,6 +191,15 @@ resolve in-document TOC links, and ensured <code class="docutils literal notrans
 <li><p><strong>README repository visibility.</strong> Added explicit GitHub repository and issue
 tracker links near the top of <a class="reference internal" href="README.html"><span class="std std-doc">README.md</span></a> to improve discoverability
 in rendered contexts such as PyPI and Sphinx.</p></li>
+<li><p><strong>Enum-backed attribute IDs for stable docs ordering.</strong> Refactored
+<code class="docutils literal notranslate"><span class="pre">EducationID</span></code>, <code class="docutils literal notranslate"><span class="pre">GenderID</span></code>, <code class="docutils literal notranslate"><span class="pre">HealthID</span></code>, <code class="docutils literal notranslate"><span class="pre">IncomeID</span></code>, <code class="docutils literal notranslate"><span class="pre">RegionID</span></code>,
+<code class="docutils literal notranslate"><span class="pre">EmploymentID</span></code>, and <code class="docutils literal notranslate"><span class="pre">WealthID</span></code> to use enum-backed declarations so canonical
+IDs are defined in-class (numeric/source order), retained compatibility for
+ad hoc integer IDs via <code class="docutils literal notranslate"><span class="pre">GABMAttributeID._missing_</span></code>, and enabled
+<code class="docutils literal notranslate"><span class="pre">autodoc_member_order</span> <span class="pre">=</span> <span class="pre">&quot;bysource&quot;</span></code> in <a class="reference internal" href="#docs/conf.py"><span class="xref myst">docs/conf.py</span></a> so
+generated docs preserve declaration order. Added contributor guidance in
+<a class="reference internal" href="DEV_GUIDE.html"><span class="std std-doc">DEV_GUIDE.md</span></a> for defining fixed numeric ID constants with
+enum-backed in-class declarations.</p></li>
 </ul>
 </section>
 <section id="id1">

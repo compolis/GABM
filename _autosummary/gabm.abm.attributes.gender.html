@@ -89,8 +89,8 @@
 <li class="toctree-l3"><a class="reference internal" href="gabm.abm.attributes.education.html">gabm.abm.attributes.education module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gabm.abm.attributes.employment.html">gabm.abm.attributes.employment module</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">gabm.abm.attributes.gender module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.gender.Gender"><code class="docutils literal notranslate"><span class="pre">Gender</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.gender.GenderID"><code class="docutils literal notranslate"><span class="pre">GenderID</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.gender.Gender"><code class="docutils literal notranslate"><span class="pre">Gender</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#gabm.abm.attributes.gender.GenderMap"><code class="docutils literal notranslate"><span class="pre">GenderMap</span></code></a></li>
 </ul>
 </li>
@@ -155,6 +155,37 @@
 <span id="gabm-abm-attributes-gender-module"></span><h1>gabm.abm.attributes.gender module<a class="headerlink" href="#module-gabm.abm.attributes.gender" title="Link to this heading"></a></h1>
 <p>Gender module for GABM.</p>
 <dl class="py class">
+<dt class="sig sig-object py" id="gabm.abm.attributes.gender.GenderID">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.gender.</span></span><span class="sig-name descname"><span class="pre">GenderID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.gender.GenderID" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttributeID" title="gabm.abm.attribute.GABMAttributeID"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>A unique identifier for a Gender attribute.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><p>id (int): The unique identifier for the gender.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.gender.GenderID.UNKNOWN">
+<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#gabm.abm.attributes.gender.GenderID.UNKNOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.gender.GenderID.FEMALE">
+<span class="sig-name descname"><span class="pre">FEMALE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#gabm.abm.attributes.gender.GenderID.FEMALE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.gender.GenderID.MALE">
+<span class="sig-name descname"><span class="pre">MALE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#gabm.abm.attributes.gender.GenderID.MALE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gabm.abm.attributes.gender.GenderID.NON_BINARY">
+<span class="sig-name descname"><span class="pre">NON_BINARY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#gabm.abm.attributes.gender.GenderID.NON_BINARY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="gabm.abm.attributes.gender.Gender">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.gender.</span></span><span class="sig-name descname"><span class="pre">Gender</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gender_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.gender.GenderID" title="gabm.abm.attributes.gender.GenderID"><span class="pre">GenderID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.gender.Gender" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttribute" title="gabm.abm.attribute.GABMAttribute"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttribute</span></code></a></p>
@@ -164,37 +195,6 @@
 description (str): The description of the gender.</p>
 </dd>
 </dl>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="gabm.abm.attributes.gender.GenderID">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.gender.</span></span><span class="sig-name descname"><span class="pre">GenderID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gender_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.gender.GenderID" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttributeID" title="gabm.abm.attribute.GABMAttributeID"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code></a></p>
-<p>A unique identifier for a Gender attribute.</p>
-<dl class="simple">
-<dt>Attributes:</dt><dd><p>id (int): The unique identifier for the gender.</p>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.gender.GenderID.FEMALE">
-<span class="sig-name descname"><span class="pre">FEMALE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">GenderID(1)</span></span><a class="headerlink" href="#gabm.abm.attributes.gender.GenderID.FEMALE" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.gender.GenderID.MALE">
-<span class="sig-name descname"><span class="pre">MALE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">GenderID(2)</span></span><a class="headerlink" href="#gabm.abm.attributes.gender.GenderID.MALE" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.gender.GenderID.NON_BINARY">
-<span class="sig-name descname"><span class="pre">NON_BINARY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">GenderID(3)</span></span><a class="headerlink" href="#gabm.abm.attributes.gender.GenderID.NON_BINARY" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="gabm.abm.attributes.gender.GenderID.UNKNOWN">
-<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">GenderID(0)</span></span><a class="headerlink" href="#gabm.abm.attributes.gender.GenderID.UNKNOWN" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
 </dd></dl>
 
 <dl class="py class">

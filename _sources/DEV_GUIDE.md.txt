@@ -501,6 +501,7 @@ GABM uses Sphinx with the autosummary extension to generate API documentation fo
 - You do not need to manually maintain individual `.rst` files for each module; autosummary will generate them automatically during `make docs`.
 - If you remove or rename modules, update both the `__init__.py` imports and the API Reference list in `docs/index.md`.
 - You may delete stale `.rst` files in `_autosummary` if they are no longer referenced.
+- For fixed numeric identifier types (for example `*ID` classes under `src/gabm/abm/attributes/`), prefer enum-backed in-class declarations (e.g., `UNKNOWN = 0`, `PRIMARY = 1`, ...) instead of post-class constant assignment. With `autodoc_member_order = "bysource"` in `docs/conf.py`, this keeps autosummary member lists in declaration/numeric order.
 
 Preview the Sphinx documentation by opening `docs/_build/html/index.html` in a web browser.
 
