@@ -54,6 +54,7 @@ help:
 	@echo "Available targets:"
 	@echo "  test             - Run tests (pytest)"
 	@echo "  docs             - Build documentation (Sphinx)"
+	@echo "  docs-make        - Build documentation with Sphinx (without docs cleanup)"
 	@echo "  docs-clean       - Clean auto-copied documentation files from docs/"
 	@echo "  docs-deploy      - Build and deploy documentation to GitHub Pages (REMOTE=origin by default)"
 	@echo "  docs-deploy-upstream - Build and force-deploy docs to upstream gh-pages"
