@@ -2,9 +2,6 @@
 Script to clear all LLM caches and model lists for a clean slate.
 This removes all cached responses and model lists for all LLMs, allowing you to start fresh with new API calls and model queries. Use this when you want to reset the state of your LLM interactions or if you encounter issues with stale cache data.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Standard library imports
 import os

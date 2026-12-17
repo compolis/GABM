@@ -2,9 +2,6 @@
 Centralized logging setup utility for GABM LLM modules.
 Import and call setup_module_logger(__name__, log_file_name) at the top of each module/script.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 import logging
 from pathlib import Path

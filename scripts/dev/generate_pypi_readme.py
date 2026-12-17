@@ -2,9 +2,6 @@
 """
 Script to generate a PyPI-friendly README.md by extracting key sections from README.md and USER_GUIDE.md.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 import re
 from pathlib import Path

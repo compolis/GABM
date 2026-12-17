@@ -1,9 +1,6 @@
 """
 Tests for mode resolution logic in gabm.__main__.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 from gabm import __main__ as main_mod
 

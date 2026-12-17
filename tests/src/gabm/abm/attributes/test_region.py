@@ -1,9 +1,6 @@
 """
 Tests for region module.
 """
-# Metadata
-__author__ = ["GitHub Copilot <copilot@github.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Local imports
 from gabm.abm.attributes.region import RegionID, Region, RegionMap

@@ -15,9 +15,6 @@ Five personality traits from (https://en.wikipedia.org/wiki/Personality) are:
   Neuroticism
     People high in this tend to be sad, moody, and emotionally unstable. They tend to experience mood swings, anxiety, irritability, and sadness. Those low in this trait tend to be more stable and emotionally resilient.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 
 # Standard library imports

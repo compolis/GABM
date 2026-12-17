@@ -11,9 +11,6 @@ run directories or job IDs.
 
 from __future__ import annotations
 
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 import argparse
 from datetime import datetime, timezone

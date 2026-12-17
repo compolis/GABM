@@ -5,9 +5,6 @@ This is meant to be run before building the documentation to ensure that any old
  update_docs_assets.py. This helps prevent confusion and ensures that the docs/ directory only contains the
  most up-to-date versions of these files.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Standard library imports
 import os

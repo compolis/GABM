@@ -1,16 +1,10 @@
 # Reproducibility Experiments for Qwen3-14B (Calder and Aire HPC)
 
-This document defines reproducibility experiments for `Qwen3-14B` in GABM using University of Leeds HPC environments (Calder and Aire).
-It is intended for release preparation and for ongoing model-behavior monitoring.
+This document outlines GABM reproducibility experiments using the LLM `Qwen3-14B` and University of Leeds HPC environments (Calder and Aire).
 
-Related documents:
+## Introduction
 
-- `../release/RELEASE_PREP.md`: release gates/checklist that consume evidence captured here.
-
-## Why this document exists
-
-LLM reproducibility is often partial rather than absolute.
-Even with fixed seeds and fixed prompts, exact-token replay may depend on:
+Documentation about contemporary LLMs state that the models are not guaranteed to generate the exact same response from a given prompt even when pseudo random sequence seeds are supplied.  and the model is running on the same hardware. Exact-token replay may depend on:
 
 - backend implementation details
 - kernel/runtime choices

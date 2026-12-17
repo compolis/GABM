@@ -1,9 +1,6 @@
 """
 Tests for education module.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Local imports
 from gabm.abm.attributes.education import EducationID, Education, EducationMap

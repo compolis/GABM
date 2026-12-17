@@ -7,9 +7,6 @@ accessible from the docs and can be linked to from the API documentation. The sc
 markdown links within these files to point to the correct locations in the docs/ directory. This is
 meant to be run before building the documentation to ensure all assets are up to date.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Standard library imports
 import os

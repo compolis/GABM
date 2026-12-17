@@ -2,9 +2,6 @@
 Script to sync requirements.txt with install_requires in setup.cfg and/or dependencies in pyproject.toml.
 Ensures PyPI packaging always uses up-to-date runtime dependencies.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 
 # Standard library imports

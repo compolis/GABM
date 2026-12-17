@@ -1,9 +1,6 @@
 """
 Tests for the optional two-stage survey executor.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Standard library imports
 from dataclasses import FrozenInstanceError

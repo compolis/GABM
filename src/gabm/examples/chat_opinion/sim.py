@@ -7,9 +7,6 @@ language model (LLM) service to generate the dialogue, and it
 produces output artifacts including a conversation transcript, 
 console output, and metadata about the run.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 import argparse
 import itertools
