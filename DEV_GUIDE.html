@@ -569,7 +569,13 @@ inheritance and is not the mandatory protocol for all surveys.</p>
 <td><p>Remove auto-copied documentation files from docs/</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code></p></td>
-<td><p>Build and deploy documentation to GitHub Pages (runs scripts/gh-pages-deploy.py)</p></td>
+<td><p>Build and deploy documentation to GitHub Pages (defaults to <code class="docutils literal notranslate"><span class="pre">REMOTE=origin</span></code>; override with <code class="docutils literal notranslate"><span class="pre">REMOTE=&lt;name&gt;</span></code> and optional <code class="docutils literal notranslate"><span class="pre">FORCE=1</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy-upstream</span></code></p></td>
+<td><p>Build and force-deploy documentation to the <code class="docutils literal notranslate"><span class="pre">upstream</span></code> remote <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy2</span></code></p></td>
+<td><p>Backward-compatible alias for <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy-upstream</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clean</span></code></p></td>
 <td><p>Remove build/test artifacts and Python caches</p></td>
@@ -703,6 +709,14 @@ WARNING: Field list ends without a blank line; unexpected unindent. [docutils]
 </pre></div>
 </div>
 <p>This should deploy/update the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch on your origin Fork. If your Fork uses the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch for <a class="reference external" href="https://docs.github.com/en/pages">GitHub Pages</a>, then the documentation should update there.</p>
+<p>To deploy to a different remote, pass <code class="docutils literal notranslate"><span class="pre">REMOTE</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>gh-pages-deploy<span class="w"> </span><span class="nv">REMOTE</span><span class="o">=</span>upstream<span class="w"> </span><span class="nv">FORCE</span><span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+<p>Or use the dedicated target for upstream force deployment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>gh-pages-deploy-upstream
+</pre></div>
+</div>
 <p>If it all looks good. Please submit a PR to incorporate documentation changes into main. A maintainer will subsequently update the upstream repository gh-pages branch.</p>
 <section id="sphinx-api-documentation-and-autosummary">
 <h4>Sphinx API Documentation and Autosummary<a class="headerlink" href="#sphinx-api-documentation-and-autosummary" title="Link to this heading"></a></h4>
@@ -804,7 +818,7 @@ You will need to have an account on https://pypi.org and have created an API key
 </section>
 <section id="branch-and-documentation-deployment">
 <h3>Branch and Documentation Deployment<a class="headerlink" href="#branch-and-documentation-deployment" title="Link to this heading"></a></h3>
-<p>Sphinx documentation is built and deployed using <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code>. If no local or remote <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch exists yet, the deploy script bootstraps one automatically (as an orphan branch) on first deploy. If the upstream <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch is out of sync or needs to be replaced, use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">--force</span> <span class="pre">upstream</span> <span class="pre">gh-pages</span></code> to overwrite it with the correct local version. This should be done with care, as it replaces the branch history.
+<p>Sphinx documentation is built and deployed using <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code> (default remote: <code class="docutils literal notranslate"><span class="pre">origin</span></code>). If no local or remote <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch exists yet, the deploy script bootstraps one automatically (as an orphan branch) on first deploy. To deploy to a different remote, run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span> <span class="pre">REMOTE=&lt;remote-name&gt;</span></code>. To force-deploy to upstream, use either <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span> <span class="pre">REMOTE=upstream</span> <span class="pre">FORCE=1</span></code> or <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy-upstream</span></code>. Force push should be done with care, as it replaces branch history.
 The deployment script also writes a <code class="docutils literal notranslate"><span class="pre">.nojekyll</span></code> marker at the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> root so GitHub Pages serves Sphinx underscore paths such as <code class="docutils literal notranslate"><span class="pre">_static/</span></code>.</p>
 <p>When deploying documentation with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code>, you may encounter an error like:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">fatal</span><span class="p">:</span> <span class="s1">&#39;gh-pages&#39;</span> <span class="ow">is</span> <span class="n">already</span> <span class="n">used</span> <span class="n">by</span> <span class="n">worktree</span> <span class="n">at</span> <span class="s1">&#39;/tmp/gh-pages-xxxx...&#39;</span>

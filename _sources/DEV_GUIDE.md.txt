@@ -373,7 +373,9 @@ For maintainability, all Makefile targets that depend on other build steps shoul
 | `make docs`    | Build documentation (Sphinx) and clean auto-copied docs assets                    |
 | `make docs-build` | Build documentation (Sphinx)                                                      |
 | `make docs-clean` | Remove auto-copied documentation files from docs/                              |
-| `make gh-pages-deploy` | Build and deploy documentation to GitHub Pages (runs scripts/gh-pages-deploy.py) |
+| `make gh-pages-deploy` | Build and deploy documentation to GitHub Pages (defaults to `REMOTE=origin`; override with `REMOTE=<name>` and optional `FORCE=1`) |
+| `make gh-pages-deploy-upstream` | Build and force-deploy documentation to the `upstream` remote `gh-pages` branch |
+| `make gh-pages-deploy2` | Backward-compatible alias for `make gh-pages-deploy-upstream` |
 | `make clean`   | Remove build/test artifacts and Python caches                                     |
 | `make clear-caches` | Delete all LLM caches and model lists (for a clean slate)                    |
 | `make llm-drift-check` | Clear caches and run live LLM integration tests (for periodic drift checks) |
@@ -474,6 +476,18 @@ make gh-pages-deploy
 
 This should deploy/update the `gh-pages` branch on your origin Fork. If your Fork uses the `gh-pages` branch for [GitHub Pages](https://docs.github.com/en/pages), then the documentation should update there.
 
+To deploy to a different remote, pass `REMOTE`:
+
+```bash
+make gh-pages-deploy REMOTE=upstream FORCE=1
+```
+
+Or use the dedicated target for upstream force deployment:
+
+```bash
+make gh-pages-deploy-upstream
+```
+
 If it all looks good. Please submit a PR to incorporate documentation changes into main. A maintainer will subsequently update the upstream repository gh-pages branch.
 
 #### Sphinx API Documentation and Autosummary
@@ -572,7 +586,7 @@ For more details, see the [Python Packaging User Guide](https://packaging.python
 
 ### Branch and Documentation Deployment
 
-Sphinx documentation is built and deployed using `make gh-pages-deploy`. If no local or remote `gh-pages` branch exists yet, the deploy script bootstraps one automatically (as an orphan branch) on first deploy. If the upstream `gh-pages` branch is out of sync or needs to be replaced, use `git push --force upstream gh-pages` to overwrite it with the correct local version. This should be done with care, as it replaces the branch history.
+Sphinx documentation is built and deployed using `make gh-pages-deploy` (default remote: `origin`). If no local or remote `gh-pages` branch exists yet, the deploy script bootstraps one automatically (as an orphan branch) on first deploy. To deploy to a different remote, run `make gh-pages-deploy REMOTE=<remote-name>`. To force-deploy to upstream, use either `make gh-pages-deploy REMOTE=upstream FORCE=1` or `make gh-pages-deploy-upstream`. Force push should be done with care, as it replaces branch history.
 The deployment script also writes a `.nojekyll` marker at the `gh-pages` root so GitHub Pages serves Sphinx underscore paths such as `_static/`.
 
 When deploying documentation with `make gh-pages-deploy`, you may encounter an error like:
