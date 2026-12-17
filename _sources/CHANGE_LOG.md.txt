@@ -15,9 +15,9 @@ A summary of changes are documented in this file.
   published root so GitHub Pages serves Sphinx underscore paths such as
   `_static/`.
 - **Docs deployment target naming cleanup.** Renamed Makefile docs deployment
-  targets to `docs-deploy` / `docs-deploy-upstream` and kept
-  `gh-pages-deploy` / `gh-pages-deploy-upstream` as backward-compatible
-  aliases. Updated [DEV_GUIDE.md](DEV_GUIDE.md) accordingly.
+  targets to `docs-deploy` / `docs-deploy-upstream` and removed the old
+  `gh-pages-deploy` / `gh-pages-deploy-upstream` targets. Updated
+  [DEV_GUIDE.md](DEV_GUIDE.md) accordingly.
 
 ## [0.6.2] - 2026-11-15
 - Fixed `python3 -m gabm --mode example` crash by supplying required
