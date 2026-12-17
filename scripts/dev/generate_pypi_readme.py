@@ -44,6 +44,36 @@ def extract_features(readme):
     match = re.search(r"## Features\n(.+?)(?:\n## |\Z)", readme, re.DOTALL)
     return match.group(1).strip() if match else ""
 
+def extract_non_pypi_badges(readme):
+    """Extract the top README badge block, excluding self-referential PyPI badges/links."""
+    badges_match = re.search(r"<!-- Badges -->(.*?</p>)", readme, re.DOTALL | re.IGNORECASE)
+    if not badges_match:
+        return ""
+
+    badges_block = "<!-- Badges -->" + badges_match.group(1)
+    anchor_pattern = re.compile(r"<a\s+href=\"[^\"]*\"[^>]*>.*?</a>", re.DOTALL | re.IGNORECASE)
+    anchors = anchor_pattern.findall(badges_block)
+
+    kept_anchors = []
+    for anchor in anchors:
+        if re.search(r"pypi\.org/project/gabm/?", anchor, re.IGNORECASE):
+            continue
+        if re.search(r"img\.shields\.io/pypi/", anchor, re.IGNORECASE):
+            continue
+        kept_anchors.append(anchor.strip())
+
+    if not kept_anchors:
+        return ""
+
+    lines = [
+        "<!-- Badges -->",
+        "<p align=\"left\">",
+    ]
+    for anchor in kept_anchors:
+        lines.append(f"  {anchor}")
+    lines.append("</p>")
+    return "\n".join(lines)
+
 def strip_pypi_self_links(text):
     """Remove self-referential links to the current PyPI project page."""
     if not text:
@@ -74,6 +104,7 @@ def main():
     quick_example = extract_quick_example(user_guide)
     features = extract_features(readme)
     acknowledgements = extract_acknowledgements(readme)
+    badges = extract_non_pypi_badges(readme)
 
     # Read API_KEYS.md and extract a summary (first 20 lines or up to first code block)
     API_KEYS_MD = ROOT / "API_KEYS.md"
@@ -115,6 +146,8 @@ def main():
     run_main_section = strip_pypi_self_links(run_main_section)
 
     pypi_readme = f"""
+{badges}
+
 {overview}
 
 ## Features
