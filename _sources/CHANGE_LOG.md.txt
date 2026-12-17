@@ -18,6 +18,16 @@ A summary of changes are documented in this file.
   targets to `docs-deploy` / `docs-deploy-upstream` and removed the old
   `gh-pages-deploy` / `gh-pages-deploy-upstream` targets. Updated
   [DEV_GUIDE.md](DEV_GUIDE.md) accordingly.
+- **Docs deploy script rename.** Renamed `scripts/dev/gh-pages-deploy.py` to
+  `scripts/dev/docs-deploy.py` and updated Makefile deployment targets to call
+  the new script path.
+- **Python file metadata cleanup.** Removed per-file `# Metadata`,
+  `__author__`, and `__copyright__` declarations from Python source, scripts,
+  and tests; updated the pull request template checklist accordingly.
+- **Git target naming consistency.** Renamed Makefile `sync` and
+  `sync-feature` targets to `git-sync` and `git-sync-feature` to align with
+  existing `git-*` maintenance target naming. Updated
+  [DEV_GUIDE.md](DEV_GUIDE.md) target references accordingly.
 
 ## [0.6.2] - 2026-11-15
 - Fixed `python3 -m gabm --mode example` crash by supplying required

@@ -159,6 +159,16 @@ published root so GitHub Pages serves Sphinx underscore paths such as
 targets to <code class="docutils literal notranslate"><span class="pre">docs-deploy</span></code> / <code class="docutils literal notranslate"><span class="pre">docs-deploy-upstream</span></code> and removed the old
 <code class="docutils literal notranslate"><span class="pre">gh-pages-deploy</span></code> / <code class="docutils literal notranslate"><span class="pre">gh-pages-deploy-upstream</span></code> targets. Updated
 <a class="reference internal" href="DEV_GUIDE.html"><span class="std std-doc">DEV_GUIDE.md</span></a> accordingly.</p></li>
+<li><p><strong>Docs deploy script rename.</strong> Renamed <code class="docutils literal notranslate"><span class="pre">scripts/dev/gh-pages-deploy.py</span></code> to
+<code class="docutils literal notranslate"><span class="pre">scripts/dev/docs-deploy.py</span></code> and updated Makefile deployment targets to call
+the new script path.</p></li>
+<li><p><strong>Python file metadata cleanup.</strong> Removed per-file <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">Metadata</span></code>,
+<code class="docutils literal notranslate"><span class="pre">__author__</span></code>, and <code class="docutils literal notranslate"><span class="pre">__copyright__</span></code> declarations from Python source, scripts,
+and tests; updated the pull request template checklist accordingly.</p></li>
+<li><p><strong>Git target naming consistency.</strong> Renamed Makefile <code class="docutils literal notranslate"><span class="pre">sync</span></code> and
+<code class="docutils literal notranslate"><span class="pre">sync-feature</span></code> targets to <code class="docutils literal notranslate"><span class="pre">git-sync</span></code> and <code class="docutils literal notranslate"><span class="pre">git-sync-feature</span></code> to align with
+existing <code class="docutils literal notranslate"><span class="pre">git-*</span></code> maintenance target naming. Updated
+<a class="reference internal" href="DEV_GUIDE.html"><span class="std std-doc">DEV_GUIDE.md</span></a> target references accordingly.</p></li>
 </ul>
 </section>
 <section id="id1">

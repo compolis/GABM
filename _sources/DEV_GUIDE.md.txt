@@ -381,8 +381,8 @@ For maintainability, all Makefile targets that depend on other build steps shoul
 | `make git-clean` | Clean up merged local branches and prune deleted remotes                        |
 | `make git-prune-local` | Delete local branches merged into `main` (keeps `main` and `gh-pages`) |
 | `make git-prune-origin` | Delete `origin/*` branches merged into `origin/main` (keeps `origin/main` and `origin/gh-pages`) |
-| `make sync`    | Sync main branch with upstream                                                    |
-| `make sync-feature BRANCH=release/0.2.0` | Sync and rebase a feature/release branch onto main     |
+| `make git-sync`    | Sync main branch with upstream                                                    |
+| `make git-sync-feature BRANCH=release/0.2.0` | Sync and rebase a feature/release branch onto main     |
 | `make setup-llms` | Run onboarding/setup for all LLMs (API key check, model lists, cache init)     |
 | `make release VERSION=x.y.z BRANCH=release/x.y.z` | Tag and push a release (platform-agnostic)     |
 | `make delete-release VERSION=x.y.z` | Delete a release tag locally and on remotes (origin, upstream) |
