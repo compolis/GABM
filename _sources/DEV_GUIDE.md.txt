@@ -3,6 +3,7 @@
 
 ## Table of Contents
 - [Overview](#overview)
+- [Hosted Documentation](#hosted-documentation)
 - [Planning and Active Workstreams](#planning-and-active-workstreams)
 - [Contributing and Communicating](#contributing-and-communicating)
 - [Project Directories](#project-directories)
@@ -29,6 +30,18 @@
 The GABM developer guide provides guidance for developers and maintainers.
 
 Please follow the [Developer Quick Start Guide](DEV_QUICKSTART.md) to get set up to contribute as a developer.
+
+
+## Hosted Documentation
+
+The published Sphinx site for the upstream repository is:
+- <https://compolis.github.io/GABM/>
+
+If you are working from a fork, the same built documentation is served from:
+- `https://<your-github-username>.github.io/<your-repository-name>/`
+
+For example, a fork named `GABM` under user `agdturner` is served at:
+- <https://agdturner.github.io/GABM/>
 
 
 ## Planning and Active Workstreams
