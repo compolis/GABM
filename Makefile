@@ -4,7 +4,7 @@
 #   make test            - Run tests (pytest)
 #   make docs            - Build documentation (Sphinx)
 #   make docs-clean      - Clean auto-copied documentation files from docs/
-#   make docs-deploy - Build and deploy documentation to GitHub Pages (default remote: origin)
+#   make docs-deploy      - Build and deploy documentation to GitHub Pages (default remote: origin)
 #   make docs-deploy-upstream - Build and force-deploy documentation to GitHub Pages on upstream
 #   make clean           - Remove build/test artifacts
 #   make clear-caches    - Delete all LLM caches and model lists (for a clean slate)
@@ -12,11 +12,29 @@
 #   make git-clean       - Clean up merged local branches and prune deleted remotes
 #   make git-prune-local - Delete local branches merged into main (except main/gh-pages)
 #   make git-prune-origin - Delete origin branches merged into origin/main (except main/gh-pages)
-#   make git-sync            - Sync main branch with upstream
-#   make git-sync-feature    - Sync and rebase a feature/release branch onto main (usage: make git-sync-feature BRANCH=release/0.2.0)
+#   make git-sync        - Sync main branch with upstream
+#   make git-sync-feature - Sync and rebase a feature/release branch onto main (usage: make git-sync-feature BRANCH=release/0.2.0)
 #   make setup-llms      - Run onboarding/setup for all LLMs (API key check, model lists, cache init)
 #   make release         - Tag and push a release (usage: make release VERSION=x.y.z BRANCH=release/x.y.z)
 #   make delete-release  - Delete a release tag locally and on remotes (usage: make delete-release VERSION=x.y.z)
+#   make build           - Build a distribution package for PyPI (python -m build)
+#   make build-test      - Build and test install the package in a fresh venv
+#   make pypi-release    - Upload the built package to PyPI (twine upload dist/*)
+#   make testpypi-release - Upload the built package to TestPyPI (twine upload --repository testpypi dist/*)
+#   make bump-version    - Bump the project version (usage: make bump-version part=patch|minor|major)
+#   make run-local       - Run gabm using local source (development mode)
+#   make run-installed   - Run gabm using installed package (production mode)
+#   make run-example-chat - Run chat example
+#   make run-example-chat-ensemble - Run chat ensemble sweep
+#   make run-example-chat-opinion - Run chat+opinion example
+#   make run-example-chat-opinion-ensemble - Run ensemble similarity sweep
+#   make summarize-chat-opinion-runs - Summarize chat_opinion run metadata
+#   make compare-ensemble-sweeps - Compare two ensemble sweep directories
+#   make compare-example-chat - Compare two chat run output directories
+#   make compare-hpc-chat-runs - Compare two HPC chat run directories
+#   make summarize-hpc-concurrency - Generate markdown rows from launcher summaries
+#   make report-hpc-chat-runs - Generate a full markdown comparison/concurrency report
+#   # For full argument details and exact command usage, run: make help
 #
 # Note: This Makefile assumes you have the necessary Python dependencies installed (e.g., pytest, Sphinx) and that you have set up git remotes correctly for syncing and releasing.
 #
