@@ -23,6 +23,8 @@ title: Project README
 
 # GABM: Generative Agent-Based Model
 
+Current stable version: **0.6.2** (see [CHANGE_LOG.md](CHANGE_LOG.md)).
+
 
 ## Overview
 [GABM](https://github.com/compolis/GABM/) is a flexible, extensible [Python](https://www.python.org/) framework for developing agent-based models that use Large Language Model (LLM) services and programs for reasoning. It implements persistent response caching and is designed to reproduce results where possible.

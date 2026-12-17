@@ -562,8 +562,8 @@ inheritance and is not the mandatory protocol for all surveys.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs</span></code></p></td>
 <td><p>Build documentation (Sphinx) and clean auto-copied docs assets</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-build</span></code></p></td>
-<td><p>Build documentation (Sphinx)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-make</span></code></p></td>
+<td><p>Build documentation (Sphinx) <em>(internal helper; usually invoked via <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs</span></code>)</em></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-clean</span></code></p></td>
 <td><p>Remove auto-copied documentation files from docs/</p></td>
@@ -642,7 +642,8 @@ inheritance and is not the mandatory protocol for all surveys.</p>
 </tr>
 </tbody>
 </table>
-<p>All Python scripts used by Makefile targets are in the <code class="docutils literal notranslate"><span class="pre">scripts/</span></code> directory and are named consistently with their Makefile targets (e.g., <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-clean</span></code> runs <code class="docutils literal notranslate"><span class="pre">scripts/docs-clean.py</span></code>).</p>
+<p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">help</span></code> is the canonical user-facing command list. Some helper targets (for example <code class="docutils literal notranslate"><span class="pre">docs-make</span></code> or <code class="docutils literal notranslate"><span class="pre">pypi-prep</span></code>) exist for dependency chaining and are typically invoked by higher-level targets.</p>
+<p>All Python scripts used by Makefile targets are in the <code class="docutils literal notranslate"><span class="pre">scripts/</span></code> directory and are named consistently with their Makefile targets (e.g., <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-clean</span></code> runs <code class="docutils literal notranslate"><span class="pre">scripts/dev/docs-clean.py</span></code>).</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">delete-release</span></code> target automates deleting a release tag locally and on both remotes (origin, upstream).</p>
 <p>Please refer to the Makefile for full details.</p>
 </section>

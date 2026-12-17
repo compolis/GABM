@@ -171,6 +171,12 @@ existing <code class="docutils literal notranslate"><span class="pre">git-*</spa
 <a class="reference internal" href="DEV_GUIDE.html"><span class="std std-doc">DEV_GUIDE.md</span></a> target references accordingly.</p></li>
 <li><p><strong>Sync helper script rename.</strong> Renamed <code class="docutils literal notranslate"><span class="pre">scripts/dev/sync-feature.py</span></code> to
 <code class="docutils literal notranslate"><span class="pre">scripts/dev/git-sync-feature.py</span></code> and updated Makefile usage accordingly.</p></li>
+<li><p><strong>README version visibility.</strong> Added a current stable version line in
+<a class="reference internal" href="README.html"><span class="std std-doc">README.md</span></a> and wired it into <code class="docutils literal notranslate"><span class="pre">.bumpversion.cfg</span></code> so
+<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span></code> updates it automatically.</p></li>
+<li><p><strong>Makefile usage/header completeness.</strong> Expanded the Makefile <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">Usage</span></code>
+header so it mirrors the user-facing target coverage in <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">help</span></code>, with a
+pointer to <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">help</span></code> for full argument-level usage details.</p></li>
 </ul>
 </section>
 <section id="id1">
