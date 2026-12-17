@@ -42,6 +42,9 @@ A summary of changes are documented in this file.
   `docs/index.md`, removed duplicate `docs/index.rst` to avoid dual-index
   selection warnings, enabled MyST heading anchors in `docs/conf.py` to
   resolve in-document TOC links, and ensured `docs/_static/` exists.
+- **README repository visibility.** Added explicit GitHub repository and issue
+  tracker links near the top of [README.md](README.md) to improve discoverability
+  in rendered contexts such as PyPI and Sphinx.
 
 ## [0.6.2] - 2026-11-15
 - Fixed `python3 -m gabm --mode example` crash by supplying required
