@@ -375,8 +375,6 @@ For maintainability, all Makefile targets that depend on other build steps shoul
 | `make docs-clean` | Remove auto-copied documentation files from docs/                              |
 | `make docs-deploy` | Build and deploy documentation to GitHub Pages (defaults to `REMOTE=origin`; override with `REMOTE=<name>` and optional `FORCE=1`) |
 | `make docs-deploy-upstream` | Build and force-deploy documentation to the `upstream` remote `gh-pages` branch |
-| `make gh-pages-deploy` | Deprecated alias for `make docs-deploy` |
-| `make gh-pages-deploy-upstream` | Deprecated alias for `make docs-deploy-upstream` |
 | `make clean`   | Remove build/test artifacts and Python caches                                     |
 | `make clear-caches` | Delete all LLM caches and model lists (for a clean slate)                    |
 | `make llm-drift-check` | Clear caches and run live LLM integration tests (for periodic drift checks) |
@@ -587,7 +585,7 @@ For more details, see the [Python Packaging User Guide](https://packaging.python
 
 ### Branch and Documentation Deployment
 
-Sphinx documentation is built and deployed using `make docs-deploy` (default remote: `origin`). If no local or remote `gh-pages` branch exists yet, the deploy script bootstraps one automatically (as an orphan branch) on first deploy. To deploy to a different remote, run `make docs-deploy REMOTE=<remote-name>`. To force-deploy to upstream, use either `make docs-deploy REMOTE=upstream FORCE=1` or `make docs-deploy-upstream`. Force push should be done with care, as it replaces branch history. Legacy aliases (`make gh-pages-deploy` and `make gh-pages-deploy-upstream`) are still available for backward compatibility.
+Sphinx documentation is built and deployed using `make docs-deploy` (default remote: `origin`). If no local or remote `gh-pages` branch exists yet, the deploy script bootstraps one automatically (as an orphan branch) on first deploy. To deploy to a different remote, run `make docs-deploy REMOTE=<remote-name>`. To force-deploy to upstream, use either `make docs-deploy REMOTE=upstream FORCE=1` or `make docs-deploy-upstream`. Force push should be done with care, as it replaces branch history.
 The deployment script also writes a `.nojekyll` marker at the `gh-pages` root so GitHub Pages serves Sphinx underscore paths such as `_static/`.
 
 When deploying documentation with `make docs-deploy`, you may encounter an error like:

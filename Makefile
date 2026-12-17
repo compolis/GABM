@@ -6,8 +6,6 @@
 #   make docs-clean      - Clean auto-copied documentation files from docs/
 #   make docs-deploy - Build and deploy documentation to GitHub Pages (default remote: origin)
 #   make docs-deploy-upstream - Build and force-deploy documentation to GitHub Pages on upstream
-#   make gh-pages-deploy - Deprecated alias for docs-deploy
-#   make gh-pages-deploy-upstream - Deprecated alias for docs-deploy-upstream
 #   make clean           - Remove build/test artifacts
 #   make clear-caches    - Delete all LLM caches and model lists (for a clean slate)
 #   make llm-drift-check - Clear caches and run live LLM integration tests
@@ -31,7 +29,7 @@
 # Caution: Some commands (like git-prune-origin, release, and delete-release) can delete remote branches/tags or modify shared history. Always review the scripts they call (in the scripts/ directory) to ensure they do what you expect before running these commands.
 
 # Phony targets (not actual files)
-.PHONY: help test docs docs-clean docs-deploy docs-deploy-upstream gh-pages-deploy gh-pages-deploy-upstream clean git-clean git-prune-local git-prune-origin setup-llms clear-caches llm-drift-check sync sync-feature release delete-release build build-test pypi-release testpypi-release bump-version run-local run-installed run-example-chat run-example-chat-ensemble run-example-chat-opinion run-example-chat-opinion-ensemble compare-example-chat compare-ensemble-sweeps compare-hpc-chat-runs summarize-hpc-concurrency report-hpc-chat-runs summarize-chat-opinion-runs
+.PHONY: help test docs docs-clean docs-deploy docs-deploy-upstream clean git-clean git-prune-local git-prune-origin setup-llms clear-caches llm-drift-check sync sync-feature release delete-release build build-test pypi-release testpypi-release bump-version run-local run-installed run-example-chat run-example-chat-ensemble run-example-chat-opinion run-example-chat-opinion-ensemble compare-example-chat compare-ensemble-sweeps compare-hpc-chat-runs summarize-hpc-concurrency report-hpc-chat-runs summarize-chat-opinion-runs
 
 # Show available Makefile commands
 help:
@@ -41,8 +39,6 @@ help:
 	@echo "  docs-clean       - Clean auto-copied documentation files from docs/"
 	@echo "  docs-deploy      - Build and deploy documentation to GitHub Pages (REMOTE=origin by default)"
 	@echo "  docs-deploy-upstream - Build and force-deploy docs to upstream gh-pages"
-	@echo "  gh-pages-deploy  - Deprecated alias for docs-deploy"
-	@echo "  gh-pages-deploy-upstream - Deprecated alias for docs-deploy-upstream"
 	@echo "  clean            - Remove build/test artifacts"
 	@echo "  clear-caches     - Delete all LLM caches and model lists (for a clean slate)"
 	@echo "  llm-drift-check  - Clear caches and run live LLM integration tests"
@@ -120,13 +116,6 @@ docs-deploy-upstream: docs
 	@echo "Deploying documentation to GitHub Pages on upstream remote..."
 	python3 scripts/dev/gh-pages-deploy.py --remote upstream --force
 	@echo "...done deploying documentation to GitHub Pages on upstream remote."
-
-# Backward-compatible aliases. Prefer docs-deploy and docs-deploy-upstream.
-gh-pages-deploy: docs-deploy
-	@echo "Note: 'gh-pages-deploy' is deprecated; use 'docs-deploy' instead."
-
-gh-pages-deploy-upstream: docs-deploy-upstream
-	@echo "Note: 'gh-pages-deploy-upstream' is deprecated; use 'docs-deploy-upstream' instead."
 
 # Remove build/test artifacts
 clean:
