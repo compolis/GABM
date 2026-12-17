@@ -1,15 +1,7 @@
-
-:no-index:
-
 gabm
 ====
 
-.. autosummary::
-   :toctree: .
+.. toctree::
+   :maxdepth: 4
 
    gabm
-
-.. automodule:: gabm
-   :members:
-   :undoc-members:
-   :show-inheritance:
