@@ -44,6 +44,25 @@ def extract_features(readme):
     match = re.search(r"## Features\n(.+?)(?:\n## |\Z)", readme, re.DOTALL)
     return match.group(1).strip() if match else ""
 
+def strip_pypi_self_links(text):
+    """Remove self-referential links to the current PyPI project page."""
+    if not text:
+        return text
+
+    text = re.sub(
+        r"\[([^\]]+)\]\(https?://pypi\.org/project/gabm/?\)",
+        r"\1",
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(
+        r"https?://pypi\.org/project/gabm/?",
+        "",
+        text,
+        flags=re.IGNORECASE,
+    )
+    return text
+
 def main():
     with open(README_SRC, encoding="utf-8") as f:
         readme = f.read()
@@ -55,10 +74,6 @@ def main():
     quick_example = extract_quick_example(user_guide)
     features = extract_features(readme)
     acknowledgements = extract_acknowledgements(readme)
-
-    # Extract badges block from README.md (first HTML block or <!-- Badges -->)
-    badges_match = re.search(r"<!-- Badges -->(.*?</p>)", readme, re.DOTALL | re.IGNORECASE)
-    badges = badges_match.group(0).strip() + "\n" if badges_match else ""
 
     # Read API_KEYS.md and extract a summary (first 20 lines or up to first code block)
     API_KEYS_MD = ROOT / "API_KEYS.md"
@@ -91,9 +106,15 @@ def main():
     if run_main_match:
         run_main_section = run_main_match.group(1).strip()
 
-    pypi_readme = f"""
-{badges}# GABM: Generative Agent-Based Model
+    overview = strip_pypi_self_links(overview)
+    install = strip_pypi_self_links(install)
+    quick_example = strip_pypi_self_links(quick_example)
+    features = strip_pypi_self_links(features)
+    acknowledgements = strip_pypi_self_links(acknowledgements)
+    api_keys_section_clean = strip_pypi_self_links(api_keys_section_clean)
+    run_main_section = strip_pypi_self_links(run_main_section)
 
+    pypi_readme = f"""
 {overview}
 
 ## Features
