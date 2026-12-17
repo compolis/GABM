@@ -4,19 +4,25 @@ Gender module for GABM.
 
 
 # Standard library imports
+from enum import Enum
 import logging
 from typing import Dict
 # Local imports
 from gabm.core.id import GABMID
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
-class GenderID(GABMAttributeID):
+class GenderID(GABMAttributeID, Enum):
     """
     A unique identifier for a Gender attribute.
 
     Attributes:
         id (int): The unique identifier for the gender.
     """
+    UNKNOWN = 0
+    FEMALE = 1
+    MALE = 2
+    NON_BINARY = 3
+
     def __init__(self, gender_id: int):
         """
         Initialize
@@ -24,12 +30,6 @@ class GenderID(GABMAttributeID):
             gender_id (int): The unique identifier for the gender.
         """
         super().__init__(gender_id)
-
-# Standard GenderID constants for clarity and maintainability
-GenderID.UNKNOWN = GenderID(0)  # type: GenderID
-GenderID.FEMALE = GenderID(1)   # type: GenderID
-GenderID.MALE = GenderID(2)     # type: GenderID
-GenderID.NON_BINARY = GenderID(3)  # type: GenderID
 
 class Gender(GABMAttribute):
     """

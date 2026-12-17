@@ -3,19 +3,32 @@ Wealth module for GABM.
 """
 
 # Standard library imports
+from enum import Enum
 import logging
 from typing import Dict
 # Local imports
 from gabm.core.id import GABMID
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
-class WealthID(GABMAttributeID):
+class WealthID(GABMAttributeID, Enum):
     """
     A unique identifier for a Wealth attribute.
 
     Attributes:
         wealth_id (int): The unique identifier for the wealth attribute.
     """
+    UNKNOWN = 0
+    NEGATIVE = 1
+    ZERO_TO_Q1 = 2
+    Q1_TO_MEDIAN = 3
+    MEDIAN_TO_Q3 = 4
+    Q3_TO_TOP_10 = 5
+    TOP_10_TO_TOP_1 = 6
+    TOP_1_TO_TOP_0_1 = 7
+    TOP_0_1_TO_TOP_0_01 = 8
+    TOP_0_01_TO_TOP_0_001 = 9
+    TOP_0_001 = 10
+
     def __init__(self, wealth_id: int):
         """
         Initialize the WealthID object.
@@ -24,19 +37,6 @@ class WealthID(GABMAttributeID):
             wealth_id (int): The unique identifier for the wealth attribute.
         """
         super().__init__(wealth_id)
-
-# Standard WealthID constants for clarity and maintainability
-WealthID.UNKNOWN = WealthID(0)
-WealthID.NEGATIVE = WealthID(1)
-WealthID.ZERO_TO_Q1 = WealthID(2)
-WealthID.Q1_TO_MEDIAN = WealthID(3)
-WealthID.MEDIAN_TO_Q3 = WealthID(4)
-WealthID.Q3_TO_TOP_10 = WealthID(5)
-WealthID.TOP_10_TO_TOP_1 = WealthID(6)
-WealthID.TOP_1_TO_TOP_0_1 = WealthID(7)
-WealthID.TOP_0_1_TO_TOP_0_01 = WealthID(8)
-WealthID.TOP_0_01_TO_TOP_0_001 = WealthID(9)
-WealthID.TOP_0_001 = WealthID(10)
 
 class Wealth(GABMAttribute):
     """

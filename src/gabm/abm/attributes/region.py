@@ -6,19 +6,31 @@ For attributing regions to agents, which can influence their behavior and intera
 
 
 # Standard library imports
+from enum import Enum
 import logging
 from typing import Dict
 # Local imports
 from gabm.core.id import GABMID
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
-class RegionID(GABMAttributeID):
+class RegionID(GABMAttributeID, Enum):
     """
     A unique identifier for a Region attribute.
 
     Attributes:
         id (int): The unique identifier for the region attribute.
     """
+    UNKNOWN = 0
+    NORTH_WEST = 1
+    NORTH = 2
+    NORTH_EAST = 3
+    WEST = 4
+    CENTRAL = 5
+    EAST = 6
+    SOUTH_WEST = 7
+    SOUTH = 8
+    SOUTH_EAST = 9
+
     def __init__(self, region_id: int):
         """
         Initialize
@@ -26,18 +38,6 @@ class RegionID(GABMAttributeID):
             region_id (int): The unique identifier for the region attribute.
         """
         super().__init__(region_id)
-
-# Standard RegionID constants for clarity and maintainability
-RegionID.UNKNOWN = RegionID(0)
-RegionID.NORTH_WEST = RegionID(1)
-RegionID.NORTH = RegionID(2)
-RegionID.NORTH_EAST = RegionID(3)
-RegionID.WEST = RegionID(4)
-RegionID.CENTRAL = RegionID(5)
-RegionID.EAST = RegionID(6)
-RegionID.SOUTH_WEST = RegionID(7)
-RegionID.SOUTH = RegionID(8)
-RegionID.SOUTH_EAST = RegionID(9)
 
 class Region(GABMAttribute):
     """

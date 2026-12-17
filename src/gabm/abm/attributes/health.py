@@ -3,19 +3,27 @@ Health module for GABM.
 """
 
 # Standard library imports
+from enum import Enum
 import logging
 from typing import Dict
 # Local imports
 from gabm.core.id import GABMID
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
-class HealthID(GABMAttributeID):
+class HealthID(GABMAttributeID, Enum):
     """
     A unique identifier for a Health attribute.
 
     Attributes:
         id (int): The unique identifier for the health attribute.
     """
+    UNKNOWN = 0
+    VERY_GOOD = 1
+    GOOD = 2
+    FAIR = 3
+    BAD = 4
+    VERY_BAD = 5
+
     def __init__(self, health_id: int):
         """
         Initialize
@@ -23,14 +31,6 @@ class HealthID(GABMAttributeID):
             health_id (int): The unique identifier for the health attribute.
         """
         super().__init__(health_id)
-
-# Standard HealthID constants for clarity and maintainability
-HealthID.UNKNOWN = HealthID(0)
-HealthID.VERY_GOOD = HealthID(1)
-HealthID.GOOD = HealthID(2)
-HealthID.FAIR = HealthID(3)
-HealthID.BAD = HealthID(4)
-HealthID.VERY_BAD = HealthID(5)
 
 class Health(GABMAttribute):
     """

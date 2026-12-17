@@ -25,6 +25,32 @@ class GABMAttributeID(GABMID):
         """
         super().__init__(attribute_id)
 
+    def __str__(self):
+        """
+        Return:
+            A string representation.
+        """
+        return f"{self.__class__.__name__}({self.id})"
+
+    @classmethod
+    def _missing_(cls, value):
+        """
+        Support enum-backed subclasses with ad hoc integer IDs.
+
+        For Enum subclasses of this base class, this preserves historic behavior
+        where calling ``SomeID(n)`` for an undefined ``n`` still returns a valid
+        identifier object instead of raising ``ValueError``.
+        """
+        if not isinstance(value, int):
+            return None
+
+        member = object.__new__(cls)
+        member._name_ = None
+        member._value_ = value
+        member.id = value
+        cls._value2member_map_[value] = member
+        return member
+
 class GABMAttribute:
     """
     Generic base class for attributes (e.g., Gender, Health).
