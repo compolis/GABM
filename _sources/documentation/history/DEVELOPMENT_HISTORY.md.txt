@@ -8,11 +8,11 @@
 
 
 ## Overview
-This document summarises the development of GABM, including key decisions, milestones, and collaborative experiences. A summary of changes is provided in the [Change Log](CHANGE_LOG.md).
+This document summarises the development of GABM, including key decisions, milestones, and collaborative experiences. A summary of changes is provided in the [Change Log](../../CHANGE_LOG.md).
 
 
 ## Contributors
-See [CONTRIBUTORS].
+See [CONTRIBUTORS](../../CONTRIBUTORS.md).
 
 
 ## Development Timeline
@@ -53,7 +53,7 @@ See [CONTRIBUTORS].
 - [2026-02-06] GABM Onboarding Session
   - Ajay and Andy
   - Andy presented the environment setup, workflow automation, and project structure.
-  - Ajay added details to [CONTRIBUTORS](CONTRIBUTORS), and quickly learned the command line commit-push process and about creating GitHub Pull Requests to merge changes from a feature branch to the upstream repository main branch.
+  - Ajay added details to [CONTRIBUTORS](../../CONTRIBUTORS.md), and quickly learned the command line commit-push process and about creating GitHub Pull Requests to merge changes from a feature branch to the upstream repository main branch.
   - Makefile targets for syncing and clearing up branches were introduced.
 - [2026-02-03] GABM Repository created in [compolis](https://github.com/compolis/)
   - The idea is to develop GABM in part by abstracting general things from the Climate-Action-GABM Repository. Specific parts to do with Climate Action will remain in the Climate-Action-GABM Repository.

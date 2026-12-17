@@ -45,5 +45,5 @@ Observed pattern:
 
 ## Notes on older handover
 
-- [HANDOVER_2026-10-30.md](./HANDOVER_2026-10-30.md) is retained as archival context only.
+- [HANDOVER_2026-10-30.md](../../archive/HANDOVER_2026-10-30.md) is retained as archival context only.
 - Treat this file as the active calibration-era handover.

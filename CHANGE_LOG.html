@@ -86,8 +86,13 @@
 <li class="toctree-l1"><a class="reference internal" href="SECURITY.html">Security and Code of Conduct Reporting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CONTACT.html">Contact</a></li>
 </ul>
+<p class="caption" role="heading"><span class="caption-text">Archived Notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="archive/HANDOVER_2026-10-30.html">Handover Note (2026-10-30)</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/modules.html">gabm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.html">gabm.abm package</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.agent.html">gabm.abm.agent module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/gabm.abm.attribute.html">gabm.abm.attribute module</a></li>
@@ -177,6 +182,12 @@ existing <code class="docutils literal notranslate"><span class="pre">git-*</spa
 <li><p><strong>Makefile usage/header completeness.</strong> Expanded the Makefile <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">Usage</span></code>
 header so it mirrors the user-facing target coverage in <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">help</span></code>, with a
 pointer to <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">help</span></code> for full argument-level usage details.</p></li>
+<li><p><strong>Sphinx warning cleanup (docs index/linking).</strong> Updated docs link rewriting
+so <code class="docutils literal notranslate"><span class="pre">.github/SECURITY.md</span></code>/<code class="docutils literal notranslate"><span class="pre">.github/CONTACT.md</span></code> links resolve to copied docs
+assets (<code class="docutils literal notranslate"><span class="pre">SECURITY.md</span></code>/<code class="docutils literal notranslate"><span class="pre">CONTACT.md</span></code>), fixed archived handover toctree path in
+<code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code>, removed duplicate <code class="docutils literal notranslate"><span class="pre">docs/index.rst</span></code> to avoid dual-index
+selection warnings, enabled MyST heading anchors in <code class="docutils literal notranslate"><span class="pre">docs/conf.py</span></code> to
+resolve in-document TOC links, and ensured <code class="docutils literal notranslate"><span class="pre">docs/_static/</span></code> exists.</p></li>
 </ul>
 </section>
 <section id="id1">
@@ -360,7 +371,7 @@ publication of a new GABM release.</p></li>
 <li><p>Implemented class architecture for LLM services.</p></li>
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">publicai</span></code> LLM service.</p></li>
 <li><p>LLM models from Hugging Face that can optionally be used locally.</p></li>
-<li><p>New scripts to compile <a class="reference internal" href="#README-pypi.md"><span class="xref myst">PyPI specific README</span></a>.</p></li>
+<li><p>New scripts to compile <a class="reference external" href="https://github.com/compolis/GABM/blob/main/README-pypi.md">PyPI specific README</a>.</p></li>
 </ul>
 </section>
 <section id="id12">
@@ -379,7 +390,7 @@ publication of a new GABM release.</p></li>
 <li><p>Documentation added:</p>
 <ul>
 <li><p><a class="reference internal" href="README.html"><span class="std std-doc">README</span></a></p></li>
-<li><p><a class="reference internal" href="#RoadMap.md"><span class="xref myst">Road Map</span></a></p></li>
+<li><p><a class="reference internal" href="documentation/planning/ROADMAP.html"><span class="std std-doc">Road Map</span></a></p></li>
 <li><p><a class="reference internal" href="USER_GUIDE.html"><span class="std std-doc">User Guide</span></a></p></li>
 <li><p><a class="reference internal" href="DEV_GUIDE.html"><span class="std std-doc">Developer Guide</span></a></p></li>
 </ul>

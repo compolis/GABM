@@ -36,6 +36,12 @@ A summary of changes are documented in this file.
 - **Makefile usage/header completeness.** Expanded the Makefile `# Usage`
   header so it mirrors the user-facing target coverage in `make help`, with a
   pointer to `make help` for full argument-level usage details.
+- **Sphinx warning cleanup (docs index/linking).** Updated docs link rewriting
+  so `.github/SECURITY.md`/`.github/CONTACT.md` links resolve to copied docs
+  assets (`SECURITY.md`/`CONTACT.md`), fixed archived handover toctree path in
+  `docs/index.md`, removed duplicate `docs/index.rst` to avoid dual-index
+  selection warnings, enabled MyST heading anchors in `docs/conf.py` to
+  resolve in-document TOC links, and ensured `docs/_static/` exists.
 
 ## [0.6.2] - 2026-11-15
 - Fixed `python3 -m gabm --mode example` crash by supplying required
@@ -184,7 +190,7 @@ A summary of changes are documented in this file.
 - Implemented class architecture for LLM services.
 - Added `publicai` LLM service.
 - LLM models from Hugging Face that can optionally be used locally.
-- New scripts to compile [PyPI specific README](README-pypi.md).
+- New scripts to compile [PyPI specific README](https://github.com/compolis/GABM/blob/main/README-pypi.md).
 
 
 ## [0.1.1] - 2026-02-11
@@ -198,7 +204,7 @@ A summary of changes are documented in this file.
 ## [0.1.0] - 2026-02-06
 - Documentation added:
   - [README](README.md)
-  - [Road Map](RoadMap.md)
+  - [Road Map](documentation/planning/ROADMAP.md)
   - [User Guide](USER_GUIDE.md)
   - [Developer Guide](DEV_GUIDE.md)
 - LLM setup tested and working.

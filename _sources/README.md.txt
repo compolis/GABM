@@ -45,7 +45,7 @@ See [LICENSE](LICENSE.md).
 ## Code of Conduct and Reporting
 Please see our [Code of Conduct](CODE_OF_CONDUCT.md) for guidelines on expected behavior and reporting issues.
 
-For security or conduct concerns, you can also use the `Contact maintainers` link on the GitHub repository, or see the [.github/SECURITY.md](.github/SECURITY.md) file in the documentation for details on confidential reporting.
+For security or conduct concerns, you can also use the `Contact maintainers` link on the GitHub repository, or see the [.github/SECURITY.md](SECURITY.md) file in the documentation for details on confidential reporting.
 
 
 ## User Guide

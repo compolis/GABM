@@ -1,4 +1,4 @@
-## Contact
+# Contact
 
 For questions, security issues, or confidential matters regarding the GABM project, please contact:
 
