@@ -151,10 +151,14 @@ candidates can be inspected before deletion. Updated
 explicitly that changes should be made on feature branches and merged via PR
 (no direct commits to <code class="docutils literal notranslate"><span class="pre">main</span></code>) to keep <code class="docutils literal notranslate"><span class="pre">main</span></code> stable.</p></li>
 <li><p><strong>gh-pages deploy reliability and asset serving notes.</strong> Documented in
-<a class="reference internal" href="DEV_GUIDE.html"><span class="std std-doc">DEV_GUIDE.md</span></a> that <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code> can bootstrap a
+<a class="reference internal" href="DEV_GUIDE.html"><span class="std std-doc">DEV_GUIDE.md</span></a> that <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-deploy</span></code> can bootstrap a
 missing <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch and should write a <code class="docutils literal notranslate"><span class="pre">.nojekyll</span></code> marker at the
 published root so GitHub Pages serves Sphinx underscore paths such as
 <code class="docutils literal notranslate"><span class="pre">_static/</span></code>.</p></li>
+<li><p><strong>Docs deployment target naming cleanup.</strong> Renamed Makefile docs deployment
+targets to <code class="docutils literal notranslate"><span class="pre">docs-deploy</span></code> / <code class="docutils literal notranslate"><span class="pre">docs-deploy-upstream</span></code> and kept
+<code class="docutils literal notranslate"><span class="pre">gh-pages-deploy</span></code> / <code class="docutils literal notranslate"><span class="pre">gh-pages-deploy-upstream</span></code> as backward-compatible
+aliases. Updated <a class="reference internal" href="DEV_GUIDE.html"><span class="std std-doc">DEV_GUIDE.md</span></a> accordingly.</p></li>
 </ul>
 </section>
 <section id="id1">

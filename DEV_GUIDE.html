@@ -541,10 +541,10 @@ inheritance and is not the mandatory protocol for all surveys.</p>
 <p>The root directory contains a <a class="reference external" href="https://www.gnu.org/software/make/manual/make.html#Introduction">Makefile</a>. This is set up to automate tasks using <a class="reference external" href="https://www.gnu.org/software/make">GNU Make</a>. This section explains the rules or targets in the Makefile. Please ensure any changes to the Makefile are platform agnostic.</p>
 <section id="target-chaining-dry-and-consistency">
 <h3>Target Chaining, DRY, and Consistency<a class="headerlink" href="#target-chaining-dry-and-consistency" title="Link to this heading"></a></h3>
-<p>For maintainability, all Makefile targets that depend on other build steps should use Make’s built-in dependency chaining (e.g., <code class="docutils literal notranslate"><span class="pre">gh-pages-deploy:</span> <span class="pre">docs</span></code>) rather than manually invoking <code class="docutils literal notranslate"><span class="pre">$(MAKE)</span></code> or shelling out to <code class="docutils literal notranslate"><span class="pre">make</span></code> within a target. This ensures:</p>
+<p>For maintainability, all Makefile targets that depend on other build steps should use Make’s built-in dependency chaining (e.g., <code class="docutils literal notranslate"><span class="pre">docs-deploy:</span> <span class="pre">docs</span></code>) rather than manually invoking <code class="docutils literal notranslate"><span class="pre">$(MAKE)</span></code> or shelling out to <code class="docutils literal notranslate"><span class="pre">make</span></code> within a target. This ensures:</p>
 <ul class="simple">
 <li><p>Each target is only responsible for its own logic.</p></li>
-<li><p>Consistency: all targets use the same build steps, and changes to one target (like <code class="docutils literal notranslate"><span class="pre">docs</span></code>) automatically propagate to dependents (like <code class="docutils literal notranslate"><span class="pre">gh-pages-deploy</span></code>). The following is a presentation of the Makefile rules/targets:</p></li>
+<li><p>Consistency: all targets use the same build steps, and changes to one target (like <code class="docutils literal notranslate"><span class="pre">docs</span></code>) automatically propagate to dependents (like <code class="docutils literal notranslate"><span class="pre">docs-deploy</span></code>). The following is a presentation of the Makefile rules/targets:</p></li>
 </ul>
 <table class="docutils align-default">
 <thead>
@@ -568,79 +568,82 @@ inheritance and is not the mandatory protocol for all surveys.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-clean</span></code></p></td>
 <td><p>Remove auto-copied documentation files from docs/</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-deploy</span></code></p></td>
 <td><p>Build and deploy documentation to GitHub Pages (defaults to <code class="docutils literal notranslate"><span class="pre">REMOTE=origin</span></code>; override with <code class="docutils literal notranslate"><span class="pre">REMOTE=&lt;name&gt;</span></code> and optional <code class="docutils literal notranslate"><span class="pre">FORCE=1</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy-upstream</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-deploy-upstream</span></code></p></td>
 <td><p>Build and force-deploy documentation to the <code class="docutils literal notranslate"><span class="pre">upstream</span></code> remote <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy2</span></code></p></td>
-<td><p>Backward-compatible alias for <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy-upstream</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code></p></td>
+<td><p>Deprecated alias for <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-deploy</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clean</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy-upstream</span></code></p></td>
+<td><p>Deprecated alias for <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-deploy-upstream</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clean</span></code></p></td>
 <td><p>Remove build/test artifacts and Python caches</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clear-caches</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clear-caches</span></code></p></td>
 <td><p>Delete all LLM caches and model lists (for a clean slate)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">llm-drift-check</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">llm-drift-check</span></code></p></td>
 <td><p>Clear caches and run live LLM integration tests (for periodic drift checks)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-clean</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-clean</span></code></p></td>
 <td><p>Clean up merged local branches and prune deleted remotes</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-prune-local</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-prune-local</span></code></p></td>
 <td><p>Delete local branches merged into <code class="docutils literal notranslate"><span class="pre">main</span></code> (keeps <code class="docutils literal notranslate"><span class="pre">main</span></code> and <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-prune-origin</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-prune-origin</span></code></p></td>
 <td><p>Delete <code class="docutils literal notranslate"><span class="pre">origin/*</span></code> branches merged into <code class="docutils literal notranslate"><span class="pre">origin/main</span></code> (keeps <code class="docutils literal notranslate"><span class="pre">origin/main</span></code> and <code class="docutils literal notranslate"><span class="pre">origin/gh-pages</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">sync</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">sync</span></code></p></td>
 <td><p>Sync main branch with upstream</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">sync-feature</span> <span class="pre">BRANCH=release/0.2.0</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">sync-feature</span> <span class="pre">BRANCH=release/0.2.0</span></code></p></td>
 <td><p>Sync and rebase a feature/release branch onto main</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">setup-llms</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">setup-llms</span></code></p></td>
 <td><p>Run onboarding/setup for all LLMs (API key check, model lists, cache init)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">release</span> <span class="pre">VERSION=x.y.z</span> <span class="pre">BRANCH=release/x.y.z</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">release</span> <span class="pre">VERSION=x.y.z</span> <span class="pre">BRANCH=release/x.y.z</span></code></p></td>
 <td><p>Tag and push a release (platform-agnostic)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">delete-release</span> <span class="pre">VERSION=x.y.z</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">delete-release</span> <span class="pre">VERSION=x.y.z</span></code></p></td>
 <td><p>Delete a release tag locally and on remotes (origin, upstream)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build</span></code></p></td>
 <td><p>Build a distribution package for PyPI (python -m build)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build-test</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build-test</span></code></p></td>
 <td><p>Build and test install the package in a fresh venv</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">pypi-release</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">pypi-release</span></code></p></td>
 <td><p>Upload the built package to PyPI (twine upload dist/*)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">testpypi-release</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">testpypi-release</span></code></p></td>
 <td><p>Upload the built package to TestPyPI (twine upload –repository testpypi dist/*)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span></code></p></td>
 <td><p>Bump the project version everywhere (patch by default; use <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span> <span class="pre">part=minor</span></code> or <code class="docutils literal notranslate"><span class="pre">part=major</span></code> for other bumps). Uses bump2version and updates all relevant files.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-local</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-local</span></code></p></td>
 <td><p>Run gabm using local source (PYTHONPATH=src)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-installed</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-installed</span></code></p></td>
 <td><p>Run gabm using installed package</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-example-chat</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-example-chat</span></code></p></td>
 <td><p>Run the chat example simulation with ONS-backed names from <code class="docutils literal notranslate"><span class="pre">data/input/abm/</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">compare-hpc-chat-runs</span> <span class="pre">RUN_A=...</span> <span class="pre">RUN_B=...</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">compare-hpc-chat-runs</span> <span class="pre">RUN_A=...</span> <span class="pre">RUN_B=...</span></code></p></td>
 <td><p>Compare two HPC chat run directories via transcript/metadata/cache hashes</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">summarize-hpc-concurrency</span> <span class="pre">INPUTS='...'</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">summarize-hpc-concurrency</span> <span class="pre">INPUTS='...'</span></code></p></td>
 <td><p>Generate markdown rows from <code class="docutils literal notranslate"><span class="pre">launcher_summary.log</span></code> files</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">report-hpc-chat-runs</span> <span class="pre">INPUTS='...'</span> <span class="pre">[OUTPUT=...]</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">report-hpc-chat-runs</span> <span class="pre">INPUTS='...'</span> <span class="pre">[OUTPUT=...]</span></code></p></td>
 <td><p>Generate a single markdown reproducibility report for multiple HPC runs</p></td>
 </tr>
 </tbody>
@@ -705,16 +708,16 @@ WARNING: Field list ends without a blank line; unexpected unindent. [docutils]
 <p>These warnings are common with Sphinx/Autosummary/MyST and do not affect the rendered documentation if the HTML output looks correct. In particular, myst.xref_missing means that a Markdown/MyST cross-reference (e.g., <span class="xref std std-ref">target</span>) could not be resolved. If the documentation renders correctly and the missing reference is not critical, these can be safely ignored. You can safely ignore all these warnings unless the formatting in the HTML output is incorrect or a critical feature is missing.</p>
 <p>Preview the Sphinx documentation by opening <code class="docutils literal notranslate"><span class="pre">docs/_build/html/index.html</span></code> in a <a class="reference external" href="https://en.wikipedia.org/wiki/Web_browser">Web browser</a>.</p>
 <p>To deploy the Sphinx Documentation run:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>gh-pages-deploy
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>docs-deploy
 </pre></div>
 </div>
 <p>This should deploy/update the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch on your origin Fork. If your Fork uses the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch for <a class="reference external" href="https://docs.github.com/en/pages">GitHub Pages</a>, then the documentation should update there.</p>
 <p>To deploy to a different remote, pass <code class="docutils literal notranslate"><span class="pre">REMOTE</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>gh-pages-deploy<span class="w"> </span><span class="nv">REMOTE</span><span class="o">=</span>upstream<span class="w"> </span><span class="nv">FORCE</span><span class="o">=</span><span class="m">1</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>docs-deploy<span class="w"> </span><span class="nv">REMOTE</span><span class="o">=</span>upstream<span class="w"> </span><span class="nv">FORCE</span><span class="o">=</span><span class="m">1</span>
 </pre></div>
 </div>
 <p>Or use the dedicated target for upstream force deployment:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>gh-pages-deploy-upstream
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>docs-deploy-upstream
 </pre></div>
 </div>
 <p>If it all looks good. Please submit a PR to incorporate documentation changes into main. A maintainer will subsequently update the upstream repository gh-pages branch.</p>
@@ -759,7 +762,7 @@ This file is preferred over setup.py for static, declarative configuration.</p><
 <p><a class="reference external" href="https://github.com/features/actions">GitHub Actions</a> workflows are used to help manage Pull Requests (PRs):</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/test.yml</span></code> automatically runs <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code> on PRs to the main branch.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/gh-pages-deploy.yml</span></code> builds documentation for the gh-pages branch and is for automated docs deployment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/docs-deploy.yml</span></code> builds documentation for the gh-pages branch and is for automated docs deployment.</p></li>
 </ul>
 <p>PRs to the <a class="reference external" href="https://github.com/compolis/GABM/tree/main">GABM Repository main branch</a> must pass the test workflow before merging.</p>
 <p>The gh-pages branch is protected from deletion.</p>
@@ -818,9 +821,9 @@ You will need to have an account on https://pypi.org and have created an API key
 </section>
 <section id="branch-and-documentation-deployment">
 <h3>Branch and Documentation Deployment<a class="headerlink" href="#branch-and-documentation-deployment" title="Link to this heading"></a></h3>
-<p>Sphinx documentation is built and deployed using <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code> (default remote: <code class="docutils literal notranslate"><span class="pre">origin</span></code>). If no local or remote <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch exists yet, the deploy script bootstraps one automatically (as an orphan branch) on first deploy. To deploy to a different remote, run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span> <span class="pre">REMOTE=&lt;remote-name&gt;</span></code>. To force-deploy to upstream, use either <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span> <span class="pre">REMOTE=upstream</span> <span class="pre">FORCE=1</span></code> or <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy-upstream</span></code>. Force push should be done with care, as it replaces branch history.
+<p>Sphinx documentation is built and deployed using <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-deploy</span></code> (default remote: <code class="docutils literal notranslate"><span class="pre">origin</span></code>). If no local or remote <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch exists yet, the deploy script bootstraps one automatically (as an orphan branch) on first deploy. To deploy to a different remote, run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-deploy</span> <span class="pre">REMOTE=&lt;remote-name&gt;</span></code>. To force-deploy to upstream, use either <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-deploy</span> <span class="pre">REMOTE=upstream</span> <span class="pre">FORCE=1</span></code> or <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-deploy-upstream</span></code>. Force push should be done with care, as it replaces branch history. Legacy aliases (<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code> and <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy-upstream</span></code>) are still available for backward compatibility.
 The deployment script also writes a <code class="docutils literal notranslate"><span class="pre">.nojekyll</span></code> marker at the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> root so GitHub Pages serves Sphinx underscore paths such as <code class="docutils literal notranslate"><span class="pre">_static/</span></code>.</p>
-<p>When deploying documentation with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code>, you may encounter an error like:</p>
+<p>When deploying documentation with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-deploy</span></code>, you may encounter an error like:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">fatal</span><span class="p">:</span> <span class="s1">&#39;gh-pages&#39;</span> <span class="ow">is</span> <span class="n">already</span> <span class="n">used</span> <span class="n">by</span> <span class="n">worktree</span> <span class="n">at</span> <span class="s1">&#39;/tmp/gh-pages-xxxx...&#39;</span>
 </pre></div>
 </div>
