@@ -2,7 +2,7 @@
 
 A summary of changes are documented in this file.
 
-## [unreleased]
+## [0.7.0] 2026-12-07
 - **Safer branch cleanup workflow.** Added Makefile preview targets
   `git-prune-local-preview` and `git-prune-origin-preview` so merged-branch
   candidates can be inspected before deletion. Updated
@@ -50,7 +50,7 @@ A summary of changes are documented in this file.
   `EmploymentID`, and `WealthID` to use enum-backed declarations so canonical
   IDs are defined in-class (numeric/source order), retained compatibility for
   ad hoc integer IDs via `GABMAttributeID._missing_`, and enabled
-  `autodoc_member_order = "bysource"` in [docs/conf.py](docs/conf.py) so
+  `autodoc_member_order = "bysource"` in `docs/conf.py` so
   generated docs preserve declaration order. Added contributor guidance in
   [DEV_GUIDE.md](DEV_GUIDE.md) for defining fixed numeric ID constants with
   enum-backed in-class declarations.
@@ -145,7 +145,7 @@ A summary of changes are documented in this file.
   changes recorded in the changelog.
 
 
-## [0.4.0] 2026-11-09
+## [0.4.0] - 2026-11-09
 - Added generic seeded network builders, structural diagnostics, and
   connectivity repair in `gabm.abm.networks`. Declared their runtime
   dependencies and documented the API; downstream CAG wiring remains pending

@@ -51,7 +51,6 @@ archive/HANDOVER_2026-10-30.md
 :maxdepth: 3
 :caption: API Reference
 
-_autosummary/modules
 _autosummary/gabm.abm
 _autosummary/gabm.abm.agent
 _autosummary/gabm.abm.attribute
