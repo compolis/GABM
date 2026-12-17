@@ -3,19 +3,31 @@ Income module for GABM.
 """
 
 # Standard library imports
+from enum import Enum
 import logging
 from typing import Dict
 # Local imports
 from gabm.core.id import GABMID
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
-class IncomeID(GABMAttributeID):
+class IncomeID(GABMAttributeID, Enum):
     """
     A unique identifier for an Income attribute.
 
     Attributes:
         id (int): The unique identifier for the income.
     """
+    UNKNOWN = 0
+    ZERO_TO_Q1 = 1
+    Q1_TO_MEDIAN = 2
+    MEDIAN_TO_Q3 = 3
+    Q3_TO_TOP_10 = 4
+    TOP_10_TO_TOP_1 = 5
+    TOP_1_TO_TOP_0_1 = 6
+    TOP_0_1_TO_TOP_0_01 = 7
+    TOP_0_01_TO_TOP_0_001 = 8
+    TOP_0_001 = 9
+
     def __init__(self, income_id: int):
         """
         Initialize
@@ -23,18 +35,6 @@ class IncomeID(GABMAttributeID):
             income_id (int): The unique identifier for the income.
         """
         super().__init__(income_id)
-
-# Standard IncomeID constants for clarity and maintainability
-IncomeID.UNKNOWN = IncomeID(0)
-IncomeID.ZERO_TO_Q1 = IncomeID(1)
-IncomeID.Q1_TO_MEDIAN = IncomeID(2)
-IncomeID.MEDIAN_TO_Q3 = IncomeID(3)
-IncomeID.Q3_TO_TOP_10 = IncomeID(4)
-IncomeID.TOP_10_TO_TOP_1 = IncomeID(5)
-IncomeID.TOP_1_TO_TOP_0_1 = IncomeID(6)
-IncomeID.TOP_0_1_TO_TOP_0_01 = IncomeID(7)
-IncomeID.TOP_0_01_TO_TOP_0_001 = IncomeID(8)
-IncomeID.TOP_0_001 = IncomeID(9)
 
 class Income(GABMAttribute):
     """

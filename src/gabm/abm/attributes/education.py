@@ -5,19 +5,27 @@ For attributing education levels to people, which can influence their behavior a
 """
 
 # Standard library imports
+from enum import Enum
 import logging
 from typing import Dict
 # Local imports
 from gabm.core.id import GABMID
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
-class EducationID(GABMAttributeID):
+class EducationID(GABMAttributeID, Enum):
     """
     Identifier for Education attributes.
 
     Attributes:
         id (int): The unique identifier.
     """
+    UNKNOWN = 0
+    PRIMARY = 1
+    SECONDARY = 2
+    COLLEGE = 3
+    UNIVERSITY = 4
+    DOCTORATE = 5
+
     def __init__(self, education_id: int):
         """
         Initialize.
@@ -28,14 +36,6 @@ class EducationID(GABMAttributeID):
 
         """
         super().__init__(education_id)
-
-# Standard EducationID constants for clarity and maintainability
-EducationID.UNKNOWN = EducationID(0)
-EducationID.PRIMARY = EducationID(1)
-EducationID.SECONDARY = EducationID(2)
-EducationID.COLLEGE = EducationID(3)
-EducationID.UNIVERSITY = EducationID(4)
-EducationID.DOCTORATE = EducationID(5)
 
 class Education(GABMAttribute):
     """

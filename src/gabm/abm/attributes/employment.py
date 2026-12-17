@@ -5,19 +5,28 @@ For attributing employment status to people, which can influence their behavior 
 """
 
 # Standard library imports
+from enum import Enum
 import logging
 from typing import Dict
 # Local imports
 from gabm.core.id import GABMID
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
-class EmploymentID(GABMAttributeID):
+class EmploymentID(GABMAttributeID, Enum):
     """
     A unique identifier for an Employment attribute.
 
     Attributes:
         id (int): The unique identifier for the employment class instance.
     """
+    UNKNOWN = 0
+    EMPLOYED_FULL_TIME = 1
+    EMPLOYED_PART_TIME = 2
+    UNEMPLOYED = 3
+    STUDENT = 4
+    RETIRED = 5
+    ECONOMICALLY_INACTIVE = 6
+
     def __init__(self, employment_id: int):
         """
         Initialize
@@ -25,15 +34,6 @@ class EmploymentID(GABMAttributeID):
             employment_id (int): The unique identifier for the employment class instance.
         """
         super().__init__(employment_id)
-
-# Standard EmploymentID constants for clarity and maintainability
-EmploymentID.UNKNOWN = EmploymentID(0)
-EmploymentID.EMPLOYED_FULL_TIME = EmploymentID(1)
-EmploymentID.EMPLOYED_PART_TIME = EmploymentID(2)
-EmploymentID.UNEMPLOYED = EmploymentID(3)
-EmploymentID.STUDENT = EmploymentID(4)
-EmploymentID.RETIRED = EmploymentID(5)
-EmploymentID.ECONOMICALLY_INACTIVE = EmploymentID(6)
 
 class Employment(GABMAttribute):
     """

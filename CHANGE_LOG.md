@@ -45,6 +45,15 @@ A summary of changes are documented in this file.
 - **README repository visibility.** Added explicit GitHub repository and issue
   tracker links near the top of [README.md](README.md) to improve discoverability
   in rendered contexts such as PyPI and Sphinx.
+- **Enum-backed attribute IDs for stable docs ordering.** Refactored
+  `EducationID`, `GenderID`, `HealthID`, `IncomeID`, `RegionID`,
+  `EmploymentID`, and `WealthID` to use enum-backed declarations so canonical
+  IDs are defined in-class (numeric/source order), retained compatibility for
+  ad hoc integer IDs via `GABMAttributeID._missing_`, and enabled
+  `autodoc_member_order = "bysource"` in [docs/conf.py](docs/conf.py) so
+  generated docs preserve declaration order. Added contributor guidance in
+  [DEV_GUIDE.md](DEV_GUIDE.md) for defining fixed numeric ID constants with
+  enum-backed in-class declarations.
 
 ## [0.6.2] - 2026-11-15
 - Fixed `python3 -m gabm --mode example` crash by supplying required
