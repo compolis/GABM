@@ -5,9 +5,6 @@ Setup utility for LLM onboarding: tests API keys, generates model lists, and ini
 Run with: python3 setup-llms.py
 Or use the provided Makefile target `make setup-llms`.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Standard library imports
 import re

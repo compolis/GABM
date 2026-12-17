@@ -1,9 +1,6 @@
 """
 Tests for ONS-backed name loading and selection helpers in ABM data.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 from pathlib import Path
 import random

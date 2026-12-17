@@ -7,9 +7,6 @@ Platform-agnostic build and test install script for GABM.
 - Imports gabm to verify install
 - (Optional) Runs 'python -m gabm --help' to check entry point
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Standard library imports
 import os

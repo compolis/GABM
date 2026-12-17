@@ -7,9 +7,6 @@ Utility functions for LLM API error handling, model listing, caching, and valida
 
 This supports a unified workflow for model management across all LLM providers in the project.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 
 # Standard library imports

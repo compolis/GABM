@@ -1,9 +1,6 @@
 """
 Tests for logging utility module.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 from pathlib import Path
 from uuid import uuid4

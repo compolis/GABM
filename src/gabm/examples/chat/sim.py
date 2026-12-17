@@ -3,9 +3,6 @@ Chat simulation example module.
 This module provides a simulation of a conversation between two person agents, optionally using a large language model (LLM) service for dialogue generation.
 The simulation can be run from the command line, and it generates output artifacts including a conversation transcript, console output, and metadata about the run.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 import argparse
 import importlib

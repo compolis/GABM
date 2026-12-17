@@ -2,9 +2,6 @@
 This script demonstrates how to use the Apertus models from the Hugging Face Transformers library.
 It loads the model and tokenizer, prepares a prompt, generates a response, and prints the output.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 
 # Standard library imports

@@ -2,9 +2,6 @@
 Script to clean the project by removing build artifacts and cache files.
 This includes removing the Sphinx build directory (docs/_build), all __pycache__ directories, and all .pyc files. This helps ensure that the project is in a clean state before building documentation or running tests, and prevents issues caused by stale build artifacts or cache files.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Standard library imports
 import os

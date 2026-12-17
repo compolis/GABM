@@ -6,9 +6,6 @@ Group module for GABM.
 
 For representing a collection of Agents that can interact with each other and the environment. The Group class is a base class for more specific group types, such as OpinionGroup.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 
 from typing import TYPE_CHECKING, Set

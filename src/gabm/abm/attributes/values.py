@@ -37,9 +37,6 @@ individuals. They encode broad aggregate tendencies (age, gender, and economic
 security effects) while preserving overlap and within-group variation.
 """
 
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 
 # Standard library imports

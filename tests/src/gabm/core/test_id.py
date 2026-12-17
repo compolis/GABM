@@ -1,9 +1,6 @@
 """
 Tests for core ID module.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 from gabm.core.id import GABMID
 

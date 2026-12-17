@@ -5,9 +5,6 @@
 Entry point for running the GABM application.
 To run: python3 -m gabm
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Standard library imports
 import argparse

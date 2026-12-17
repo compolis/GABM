@@ -3,9 +3,6 @@ Opinion module for GABM.
 
 For attributing opinions to agents, which can influence their behavior and interactions within the simulation.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 
 # Standard library imports

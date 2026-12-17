@@ -107,14 +107,14 @@ docs-deploy: docs
 	# Deploys documentation to GitHub Pages.
 	# If you see a worktree error (gh-pages already used), the deployment script will attempt to clean up lingering worktrees automatically.
 	# Manual cleanup: git worktree remove /tmp/gh-pages-xxxx...
-	python3 scripts/dev/gh-pages-deploy.py --remote "$(REMOTE)" $(if $(filter 1 true yes on,$(FORCE)),--force,)
+	python3 scripts/dev/docs-deploy.py --remote "$(REMOTE)" $(if $(filter 1 true yes on,$(FORCE)),--force,)
 	@echo "...done deploying documentation to GitHub Pages."
 
 # Deploy documentation to GitHub Pages on upstream remote (force push)
 # This is a more aggressive deployment that force pushes to the gh-pages branch on the upstream remote. Use with caution, as it will overwrite the branch history on upstream.
 docs-deploy-upstream: docs
 	@echo "Deploying documentation to GitHub Pages on upstream remote..."
-	python3 scripts/dev/gh-pages-deploy.py --remote upstream --force
+	python3 scripts/dev/docs-deploy.py --remote upstream --force
 	@echo "...done deploying documentation to GitHub Pages on upstream remote."
 
 # Remove build/test artifacts

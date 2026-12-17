@@ -2,9 +2,6 @@
 Base class for LLM service modules.
 Provides shared cache, logging, and path management utilities.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 
 # Standard library imports

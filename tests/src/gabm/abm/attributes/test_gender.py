@@ -1,9 +1,6 @@
 """
 Tests for gender module.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Third-party imports
 import pytest

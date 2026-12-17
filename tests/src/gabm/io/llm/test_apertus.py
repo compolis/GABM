@@ -7,9 +7,6 @@ Note:
     especially if the underlying library (e.g., PyTorch, Transformers) is executing C/CUDA code or subprocesses.
     If a test appears to hang or exceed the timeout, manual interruption may be required.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 
 # Standard library imports

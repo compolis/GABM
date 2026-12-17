@@ -1,8 +1,6 @@
 """Generic seeded network construction, diagnostics, and connectivity repair."""
 from __future__ import annotations
 
-__author__ = ["GABM contributors"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 import logging
 import math

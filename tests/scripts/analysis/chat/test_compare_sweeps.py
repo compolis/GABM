@@ -1,9 +1,6 @@
 """
 Tests for ensemble sweep comparison utility.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 import csv
 import json

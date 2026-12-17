@@ -4,9 +4,6 @@ Unit tests for scripts/docs.py Markdown transformation functions.
 These tests ensure that heading demotion, code block normalization, and link rewriting work as expected,
 helping to maintain Sphinx/MyST compatibility for automated documentation builds.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Third-party imports
 import pytest
