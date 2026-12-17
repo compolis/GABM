@@ -371,7 +371,7 @@ For maintainability, all Makefile targets that depend on other build steps shoul
 | `make help`    | Show available Makefile commands                                                  |
 | `make test`    | Run all tests (pytest)                                                            |
 | `make docs`    | Build documentation (Sphinx) and clean auto-copied docs assets                    |
-| `make docs-build` | Build documentation (Sphinx)                                                      |
+| `make docs-make` | Build documentation (Sphinx) *(internal helper; usually invoked via `make docs`)* |
 | `make docs-clean` | Remove auto-copied documentation files from docs/                              |
 | `make docs-deploy` | Build and deploy documentation to GitHub Pages (defaults to `REMOTE=origin`; override with `REMOTE=<name>` and optional `FORCE=1`) |
 | `make docs-deploy-upstream` | Build and force-deploy documentation to the `upstream` remote `gh-pages` branch |
@@ -399,7 +399,9 @@ For maintainability, all Makefile targets that depend on other build steps shoul
 | `make report-hpc-chat-runs INPUTS='...' [OUTPUT=...]` | Generate a single markdown reproducibility report for multiple HPC runs |
 
 
-All Python scripts used by Makefile targets are in the `scripts/` directory and are named consistently with their Makefile targets (e.g., `make docs-clean` runs `scripts/docs-clean.py`).
+`make help` is the canonical user-facing command list. Some helper targets (for example `docs-make` or `pypi-prep`) exist for dependency chaining and are typically invoked by higher-level targets.
+
+All Python scripts used by Makefile targets are in the `scripts/` directory and are named consistently with their Makefile targets (e.g., `make docs-clean` runs `scripts/dev/docs-clean.py`).
 
 The `delete-release` target automates deleting a release tag locally and on both remotes (origin, upstream).
 

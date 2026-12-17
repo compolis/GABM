@@ -30,6 +30,12 @@ A summary of changes are documented in this file.
   [DEV_GUIDE.md](DEV_GUIDE.md) target references accordingly.
 - **Sync helper script rename.** Renamed `scripts/dev/sync-feature.py` to
   `scripts/dev/git-sync-feature.py` and updated Makefile usage accordingly.
+- **README version visibility.** Added a current stable version line in
+  [README.md](README.md) and wired it into `.bumpversion.cfg` so
+  `make bump-version` updates it automatically.
+- **Makefile usage/header completeness.** Expanded the Makefile `# Usage`
+  header so it mirrors the user-facing target coverage in `make help`, with a
+  pointer to `make help` for full argument-level usage details.
 
 ## [0.6.2] - 2026-11-15
 - Fixed `python3 -m gabm --mode example` crash by supplying required
