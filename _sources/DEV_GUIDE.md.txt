@@ -573,6 +573,20 @@ To release a new version of GABM to [PyPI](https://pypi.org/), follow these step
 6. **Verify Release:**
 	- Check the PyPI page and test installation as a user ensuring the instructions in the [User Guide](USER_GUIDE.md) work.
 
+7. **Post-release verification checklist (recommended):**
+	- Confirm the Git tag exists on both `origin` and `upstream`:
+		```sh
+		git ls-remote --tags origin "refs/tags/vX.Y.Z"
+		git ls-remote --tags upstream "refs/tags/vX.Y.Z"
+		```
+	- Publish (or edit) the corresponding GitHub Release notes for the same tag.
+	- Smoke-test install in a clean environment:
+		```sh
+		pip install gabm==X.Y.Z
+		python -m gabm --help
+		```
+	- If docs changed for the release, verify the published GitHub Pages site updated as expected.
+
 To help recover from accidental corruption, template copies of the main packaging metadata files are provided:
 
 - `setup.cfg.template`

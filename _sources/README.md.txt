@@ -19,13 +19,20 @@ title: Project README
 <img src="https://img.shields.io/badge/docs-Sphinx-green" alt="Documentation" />
 
   </a>
+  <a href="https://pypi.org/project/gabm/" title="PyPI">
+
+<img src="https://img.shields.io/pypi/v/gabm" alt="PyPI" />
+
+  </a>
 </p>
 
 # GABM: Generative Agent-Based Model
 
-Current stable version: **0.7.0** (see [CHANGE_LOG.md](CHANGE_LOG.md)).
+Current stable version: **0.7.1** (see [CHANGE_LOG.md](CHANGE_LOG.md)).
 
 GitHub repository: <https://github.com/compolis/GABM/>
+
+PyPI package: <https://pypi.org/project/gabm/>
 
 Issue tracker: <https://github.com/compolis/GABM/issues>
 

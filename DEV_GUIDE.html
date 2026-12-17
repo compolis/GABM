@@ -809,6 +809,24 @@ You will need to have an account on https://pypi.org and have created an API key
 <li><p>Check the PyPI page and test installation as a user ensuring the instructions in the <a class="reference internal" href="USER_GUIDE.html"><span class="std std-doc">User Guide</span></a> work.</p></li>
 </ul>
 </li>
+<li><p><strong>Post-release verification checklist (recommended):</strong></p>
+<ul>
+<li><p>Confirm the Git tag exists on both <code class="docutils literal notranslate"><span class="pre">origin</span></code> and <code class="docutils literal notranslate"><span class="pre">upstream</span></code>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>ls-remote<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="s2">&quot;refs/tags/vX.Y.Z&quot;</span>
+git<span class="w"> </span>ls-remote<span class="w"> </span>--tags<span class="w"> </span>upstream<span class="w"> </span><span class="s2">&quot;refs/tags/vX.Y.Z&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Publish (or edit) the corresponding GitHub Release notes for the same tag.</p></li>
+<li><p>Smoke-test install in a clean environment:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">gabm</span><span class="o">==</span>X.Y.Z
+python<span class="w"> </span>-m<span class="w"> </span>gabm<span class="w"> </span>--help
+</pre></div>
+</div>
+</li>
+<li><p>If docs changed for the release, verify the published GitHub Pages site updated as expected.</p></li>
+</ul>
+</li>
 </ol>
 <p>To help recover from accidental corruption, template copies of the main packaging metadata files are provided:</p>
 <ul class="simple">
