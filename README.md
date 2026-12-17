@@ -13,6 +13,8 @@
 
 # GABM: Generative Agent-Based Model
 
+Current stable version: **0.6.2** (see [CHANGE_LOG.md](CHANGE_LOG.md)).
+
 
 ## Table of Contents
 - [Overview](#overview)
