@@ -17,7 +17,7 @@ For active operational workstreams, use the corresponding execution documents:
 - Release decision gates:
   [documentation/release/RELEASE_PREP.md](../release/RELEASE_PREP.md)
 - Dated handover snapshots:
-  [documentation/handovers/](../handovers/)
+  [documentation/handovers/HANDOVER_2026-11-10.md](../handovers/HANDOVER_2026-11-10.md)
 - HPC setup and launcher selection:
   [documentation/guides/hpc/Running_On_HPC_Systems.md](../guides/hpc/Running_On_HPC_Systems.md)
 

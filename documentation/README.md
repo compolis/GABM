@@ -10,20 +10,20 @@ Use this directory for:
 - research/process records
 - other narrative documentation that evolves over time
 
-Sphinx build inputs remain under [docs/](../docs/). Root-level docs remain
+Sphinx build inputs remain under `docs/index.md`. Root-level docs remain
 available during migration for compatibility and discoverability.
 
 ## Structure
 
-- [handovers/](./handovers/): dated handover notes
-- [reproducibility/](./reproducibility/): reproducibility protocols and experiment logs
-- [release/](./release/): release checklists and evidence gates
-- [guides/hpc/](./guides/hpc/): HPC operational guides and notes
-- [guides/](./guides/): practical user/developer operational guides (including local LLM setup)
-- [guides/experiments/](./guides/experiments/): advanced experiment/ensemble operation guides
-- [planning/](./planning/): roadmap and forward planning documents
-- [history/](./history/): project development history
-- [publication/](./publication/): publication planning/support documents (for example JOSS planning notes)
+- [handovers/HANDOVER_2026-11-10.md](./handovers/HANDOVER_2026-11-10.md): dated handover notes
+- [reproducibility/REPRODUCIBILITY_QWEN3_14B.md](./reproducibility/REPRODUCIBILITY_QWEN3_14B.md): reproducibility protocols and experiment logs
+- [release/RELEASE_PREP.md](./release/RELEASE_PREP.md): release checklists and evidence gates
+- [guides/hpc/Running_On_HPC_Systems.md](./guides/hpc/Running_On_HPC_Systems.md): HPC operational guides and notes
+- [guides/Local_LLM_Setup_Guide.md](./guides/Local_LLM_Setup_Guide.md): practical user/developer operational guides (including local LLM setup)
+- [guides/experiments/Running_Chat_Ensembles.md](./guides/experiments/Running_Chat_Ensembles.md): advanced experiment/ensemble operation guides
+- [planning/ROADMAP.md](./planning/ROADMAP.md): roadmap and forward planning documents
+- [history/DEVELOPMENT_HISTORY.md](./history/DEVELOPMENT_HISTORY.md): project development history
+- [publication/JOSS_SUBMISSION.md](./publication/JOSS_SUBMISSION.md): publication planning/support documents (for example JOSS planning notes)
 
 ## Handover retention guidance
 
