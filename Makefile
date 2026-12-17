@@ -3,8 +3,9 @@
 #   make help            - Show this help message
 #   make test            - Run tests (pytest)
 #   make docs            - Build documentation (Sphinx)
+#   make docs-make       - Build documentation with Sphinx (without docs cleanup)
 #   make docs-clean      - Clean auto-copied documentation files from docs/
-#   make docs-deploy      - Build and deploy documentation to GitHub Pages (default remote: origin)
+#   make docs-deploy     - Build and deploy documentation to GitHub Pages (default remote: origin)
 #   make docs-deploy-upstream - Build and force-deploy documentation to GitHub Pages on upstream
 #   make clean           - Remove build/test artifacts
 #   make clear-caches    - Delete all LLM caches and model lists (for a clean slate)
@@ -93,9 +94,6 @@ test:
 	@echo "Running tests with pytest..."
 	PYTHONPATH=src:scripts pytest
 	@echo "...done running tests with pytest."
-
-
-
 
 # Build documentation (requires Sphinx, in docs/)
 # This runs scripts/docs.py (which generates and post-processes .rst files), then builds with Sphinx, then cleans up auto-copied files.
@@ -255,7 +253,6 @@ delete-release:
 	git push origin :refs/tags/v$(VERSION)
 	git push upstream :refs/tags/v$(VERSION)
 	@echo "...done deleting release tag version $(VERSION) locally and on remotes."
-
 
 # Build a distribution package for PyPI (auto-sync README and requirements)
 build: clean pypi-prep
