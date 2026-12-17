@@ -12,8 +12,8 @@
 #   make git-clean       - Clean up merged local branches and prune deleted remotes
 #   make git-prune-local - Delete local branches merged into main (except main/gh-pages)
 #   make git-prune-origin - Delete origin branches merged into origin/main (except main/gh-pages)
-#   make sync            - Sync main branch with upstream
-#   make sync-feature    - Sync and rebase a feature/release branch onto main (usage: make sync-feature BRANCH=release/0.2.0)
+#   make git-sync            - Sync main branch with upstream
+#   make git-sync-feature    - Sync and rebase a feature/release branch onto main (usage: make git-sync-feature BRANCH=release/0.2.0)
 #   make setup-llms      - Run onboarding/setup for all LLMs (API key check, model lists, cache init)
 #   make release         - Tag and push a release (usage: make release VERSION=x.y.z BRANCH=release/x.y.z)
 #   make delete-release  - Delete a release tag locally and on remotes (usage: make delete-release VERSION=x.y.z)
@@ -29,7 +29,7 @@
 # Caution: Some commands (like git-prune-origin, release, and delete-release) can delete remote branches/tags or modify shared history. Always review the scripts they call (in the scripts/ directory) to ensure they do what you expect before running these commands.
 
 # Phony targets (not actual files)
-.PHONY: help test docs docs-clean docs-deploy docs-deploy-upstream clean git-clean git-prune-local git-prune-origin setup-llms clear-caches llm-drift-check sync sync-feature release delete-release build build-test pypi-release testpypi-release bump-version run-local run-installed run-example-chat run-example-chat-ensemble run-example-chat-opinion run-example-chat-opinion-ensemble compare-example-chat compare-ensemble-sweeps compare-hpc-chat-runs summarize-hpc-concurrency report-hpc-chat-runs summarize-chat-opinion-runs
+.PHONY: help test docs docs-clean docs-deploy docs-deploy-upstream clean git-clean git-prune-local git-prune-origin git-sync git-sync-feature setup-llms clear-caches llm-drift-check release delete-release build build-test pypi-release testpypi-release bump-version run-local run-installed run-example-chat run-example-chat-ensemble run-example-chat-opinion run-example-chat-opinion-ensemble compare-example-chat compare-ensemble-sweeps compare-hpc-chat-runs summarize-hpc-concurrency report-hpc-chat-runs summarize-chat-opinion-runs
 
 # Show available Makefile commands
 help:
@@ -45,8 +45,8 @@ help:
 	@echo "  git-clean        - Clean up merged local branches and prune deleted remotes"
 	@echo "  git-prune-local  - Delete local branches merged into main (except main/gh-pages)"
 	@echo "  git-prune-origin - Delete origin branches merged into origin/main (except main/gh-pages)"
-	@echo "  sync             - Sync main branch with upstream"
-	@echo "  sync-feature     - Sync and rebase a feature/release branch onto main (usage: make sync-feature BRANCH=release/0.2.0)"
+	@echo "  git-sync         - Sync main branch with upstream"
+	@echo "  git-sync-feature - Sync and rebase a feature/release branch onto main (usage: make git-sync-feature BRANCH=release/0.2.0)"
 	@echo "  setup-llms       - Run onboarding/setup for all LLMs (API key check, model lists, cache init)"
 	@echo "  release          - Tag and push a release (usage: make release VERSION=x.y.z BRANCH=release/x.y.z)"
 	@echo "  delete-release   - Delete a release tag locally and on remotes (usage: make delete-release VERSION=x.y.z)"
@@ -67,7 +67,7 @@ help:
 	@echo "  compare-hpc-chat-runs - Compare two HPC chat run directories (usage: make compare-hpc-chat-runs RUN_A=<run|id|path> RUN_B=<run|id|path> [WORKING_DIR=/flash-calder/users/<user>/gabm])"
 	@echo "  summarize-hpc-concurrency - Generate markdown rows from launcher summaries (usage: make summarize-hpc-concurrency INPUTS='--header --job-id 511621 --job-id 511679' [WORKING_DIR=...])"
 	@echo "  report-hpc-chat-runs - Generate a full markdown comparison/concurrency report (usage: make report-hpc-chat-runs INPUTS='--run /path/to/run_1 --run /path/to/run_2 [--title ...]' [OUTPUT=path] [WORKING_DIR=...])"
-	@echo "Use 'make <target>' to run a specific target. For targets that require additional variables (like release and sync-feature), include them as shown in the usage instructions."
+	@echo "Use 'make <target>' to run a specific target. For targets that require additional variables (like release and git-sync-feature), include them as shown in the usage instructions."
 
 # Run all tests (requires pytest)
 test:
@@ -190,7 +190,7 @@ git-prune-origin:
 
 
 # Sync your main branch with upstream
-sync:
+git-sync:
 	@echo "Syncing main branch with upstream and origin..."
 	git fetch upstream
 	git fetch origin
@@ -201,8 +201,8 @@ sync:
 	@echo "...done syncing main branch with upstream and origin."
 
 # Sync and rebase a feature/release branch with main
-# Usage: make sync-feature BRANCH=release/0.2.0
-sync-feature:
+# Usage: make git-sync-feature BRANCH=release/0.2.0
+git-sync-feature:
 	@echo "Syncing and rebasing branch $(BRANCH) with main..."
 	python3 scripts/dev/sync-feature.py --branch $(BRANCH)
 	@echo "...done syncing and rebasing branch $(BRANCH) with main."
@@ -216,7 +216,7 @@ setup-llms:
 
 
 # Make a tag release on GitHub (usage: make release VERSION=x.y.z BRANCH=release/x.y.z)
-release: sync-feature
+release: git-sync-feature
 	@echo "Making a tag release on GitHub for version $(VERSION) from branch $(BRANCH)..."
 	@if [ -z "$(VERSION)" ]; then \
 		echo "Error: VERSION variable not set. Usage: make release VERSION=x.y.z BRANCH=release/x.y.z"; \

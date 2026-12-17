@@ -24,6 +24,10 @@ A summary of changes are documented in this file.
 - **Python file metadata cleanup.** Removed per-file `# Metadata`,
   `__author__`, and `__copyright__` declarations from Python source, scripts,
   and tests; updated the pull request template checklist accordingly.
+- **Git target naming consistency.** Renamed Makefile `sync` and
+  `sync-feature` targets to `git-sync` and `git-sync-feature` to align with
+  existing `git-*` maintenance target naming. Updated
+  [DEV_GUIDE.md](DEV_GUIDE.md) target references accordingly.
 
 ## [0.6.2] - 2026-11-15
 - Fixed `python3 -m gabm --mode example` crash by supplying required
