@@ -505,6 +505,27 @@ GABM uses Sphinx with the autosummary extension to generate API documentation fo
 
 Preview the Sphinx documentation by opening `docs/_build/html/index.html` in a web browser.
 
+### Maintaining categorical attributes
+
+When adding or changing a fixed categorical attribute:
+
+- Keep existing numeric ID values stable and declare a distinct enum-backed ID
+  type. Add an explicit entry for each declared member to the module's
+  `*_DESCRIPTIONS` dictionary; descriptions may contain spaces and punctuation.
+- Construct the default map from that dictionary and specialize
+  `GABMAttributeMap` with the matching ID and attribute types. For example,
+  `EducationMap` uses `GABMAttributeMap[EducationID, Education[EducationID]]`.
+  Reusable attribute classes can be generic over their ID type when an
+  application has a separate codebook.
+- Update the tests to check the declared IDs, description coverage and
+  ordering, map lookups, and separation from other ID types. Preserve existing
+  descriptions and undefined-ID behavior unless a behavior change is intended.
+
+The generic annotations help static type checkers; they do not enforce a
+specific ID domain at runtime. Maps retain the supplied dictionary as backing
+storage, iterate over attribute values, and allow undefined integer IDs to be
+constructed without adding them to a default map.
+
 
 ## Packaging and Deployment
 

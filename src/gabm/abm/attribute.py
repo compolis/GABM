@@ -3,8 +3,8 @@ Generic attribute base classes for GABM.
 """
 
 # Standard library imports
-import logging
-from typing import Dict, TypeVar, Generic
+from collections.abc import ItemsView, Iterator, KeysView, ValuesView
+from typing import Any, Generic, TypeVar, cast
 # Local imports
 from gabm.core.id import GABMID
 
@@ -51,7 +51,10 @@ class GABMAttributeID(GABMID):
         cls._value2member_map_[value] = member
         return member
 
-class GABMAttribute:
+ID = TypeVar("ID", bound=GABMID)
+
+
+class GABMAttribute(Generic[ID]):
     """
     Generic base class for attributes (e.g., Gender, Health).
 
@@ -59,7 +62,7 @@ class GABMAttribute:
         id: Unique identifier object (e.g., GenderID, HealthID).
         description (str): Description of the attribute.
     """
-    def __init__(self, id: GABMID, description: str):
+    def __init__(self, id: ID, description: str):
         self.id = id
         self.description = description
 
@@ -77,23 +80,27 @@ class GABMAttribute:
         """
         return self.__str__()
 
-class GABMAttributeMap:
+Attribute = TypeVar("Attribute", bound=GABMAttribute[Any])
+
+
+class GABMAttributeMap(Generic[ID, Attribute]):
     """
     Generic base class for attribute maps (e.g., GenderMap, HealthMap).
+
+    Subclasses should pair their ID and attribute types. Iteration yields
+    attribute values, and the supplied dictionary remains the backing store.
 
     Attributes:
         _map (dict): Mapping from ID objects to attribute instances.
     """
-    def __init__(self, items: dict[GABMID, GABMAttribute]):
+    def __init__(self, items: dict[ID, Attribute]):
         """
         Initialize.
         
         Args:
-            items (dict[GABMID, GABMAttribute]): A dictionary mapping GABMID objects to GABMAttribute instances.
+            items: A dictionary mapping IDs to attribute instances.
         """
-        self._map: Dict[GABMID, T] = items
-
-    T = TypeVar('T', bound=GABMAttribute)
+        self._map = items
 
     def __str__(self):
         """
@@ -109,27 +116,27 @@ class GABMAttributeMap:
         """
         return self.__str__()
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[Attribute]:
         """
         Return:
             An iterator over the attribute instances in the map.
         """
         return iter(self._map.values())
 
-    def __len__(self):
+    def __len__(self) -> int:
         """
         Return:
             The number of attributes in the map.
         """
         return len(self._map)
 
-    def __contains__(self, id_obj):
+    def __contains__(self, id_obj: object) -> bool:
         """
         Return True if the ID object is a key in the map.
         """
         return id_obj in self._map
 
-    def __getitem__(self, id_obj):
+    def __getitem__(self, id_obj: ID) -> Attribute:
         """
         Override the [] operator to allow direct access to attributes by their ID objects.
         
@@ -144,28 +151,28 @@ class GABMAttributeMap:
             raise TypeError(f"Key must be a GABMID, got {type(id_obj)}")
         return self._map[id_obj]
 
-    def keys(self):
+    def keys(self) -> KeysView[ID]:
         """
         Return:
             An iterable of the ID objects in the map.
         """
         return self._map.keys()
 
-    def values(self):
+    def values(self) -> ValuesView[Attribute]:
         """
         Return:
             An iterable of the attribute instances in the map.
         """
         return self._map.values()
 
-    def items(self):
+    def items(self) -> ItemsView[ID, Attribute]:
         """
         Return:
             An iterable of (ID object, attribute instance) pairs in the map.
         """
         return self._map.items()
 
-    def get(self, id: GABMID):
+    def get(self, id: ID) -> Attribute | None:
         """
         Return:
             The attribute instance for the given ID object, or None if not found.
@@ -174,7 +181,7 @@ class GABMAttributeMap:
             raise TypeError(f"Key must be a GABMID, got {type(id)}")
         return self._map.get(id)
 
-    def add(self, attr: GABMAttribute):
+    def add(self, attr: Attribute) -> None:
         """
         Add an attribute to the map.
 
@@ -185,4 +192,5 @@ class GABMAttributeMap:
             raise TypeError(f"Value must be an GABMAttribute, got {type(attr)}")
         if not isinstance(attr.id, GABMID):
             raise TypeError(f"Attribute id must be a GABMID, got {type(attr.id)}")
-        self._map[attr.id] = attr
+        # Map specializations pair their attribute and ID types.
+        self._map[cast(ID, attr.id)] = attr

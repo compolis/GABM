@@ -4,10 +4,7 @@ Health module for GABM.
 
 # Standard library imports
 from enum import Enum
-import logging
-from typing import Dict
 # Local imports
-from gabm.core.id import GABMID
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
 class HealthID(GABMAttributeID, Enum):
@@ -24,15 +21,18 @@ class HealthID(GABMAttributeID, Enum):
     BAD = 4
     VERY_BAD = 5
 
-    def __init__(self, health_id: int):
-        """
-        Initialize
-        Args:
-            health_id (int): The unique identifier for the health attribute.
-        """
-        super().__init__(health_id)
+# Descriptions for each health status
+HEALTH_DESCRIPTIONS: dict[HealthID, str] = {
+    HealthID.UNKNOWN: "unknown",
+    HealthID.VERY_GOOD: "very good",
+    HealthID.GOOD: "good",
+    HealthID.FAIR: "fair",
+    HealthID.BAD: "bad",
+    HealthID.VERY_BAD: "very bad",
+}
 
-class Health(GABMAttribute):
+
+class Health(GABMAttribute[HealthID]):
     """
     For representing health.
 
@@ -49,41 +49,13 @@ class Health(GABMAttribute):
         """
         super().__init__(health_id, description)
 
-class HealthMap(GABMAttributeMap):
-    """
-    A mapping of HealthIds to Health.
+class HealthMap(GABMAttributeMap[HealthID, Health]):
+    """A mapping of HealthIds to Health.
 
-    By default, the map is initialized as follows::
-
-        h0 = HealthID(0)
-        h1 = HealthID(1)
-        h2 = HealthID(2)
-        h3 = HealthID(3)
-        h4 = HealthID(4)
-        h5 = HealthID(5)
-        items: Dict[HealthID, Health] = {
-            h0: Health(h0, "unknown"),
-            h1: Health(h1, "very good"),
-            h2: Health(h2, "good"),
-            h3: Health(h3, "fair"),
-            h4: Health(h4, "bad"),
-            h5: Health(h5, "very bad")
-        }
-        super().__init__(items)
+    Defaults are defined in ``HEALTH_DESCRIPTIONS``.
     """
     def __init__(self):
-        h0 = HealthID(0)
-        h1 = HealthID(1)
-        h2 = HealthID(2)
-        h3 = HealthID(3)
-        h4 = HealthID(4)
-        h5 = HealthID(5)
-        items: Dict[HealthID, Health] = {
-            h0: Health(h0, "unknown"),
-            h1: Health(h1, "very good"),
-            h2: Health(h2, "good"),
-            h3: Health(h3, "fair"),
-            h4: Health(h4, "bad"),
-            h5: Health(h5, "very bad")
-        }
-        super().__init__(items)
+        super().__init__({
+            health_id: Health(health_id, description)
+            for health_id, description in HEALTH_DESCRIPTIONS.items()
+        })
