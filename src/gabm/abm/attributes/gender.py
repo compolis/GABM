@@ -5,10 +5,7 @@ Gender module for GABM.
 
 # Standard library imports
 from enum import Enum
-import logging
-from typing import Dict
 # Local imports
-from gabm.core.id import GABMID
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
 class GenderID(GABMAttributeID, Enum):
@@ -23,13 +20,14 @@ class GenderID(GABMAttributeID, Enum):
     MALE = 2
     NON_BINARY = 3
 
-    def __init__(self, gender_id: int):
-        """
-        Initialize
-        Args:
-            gender_id (int): The unique identifier for the gender.
-        """
-        super().__init__(gender_id)
+# Descriptions for each gender
+GENDER_DESCRIPTIONS: dict[GenderID, str] = {
+    GenderID.UNKNOWN: "unknown",
+    GenderID.FEMALE: "female",
+    GenderID.MALE: "male",
+    GenderID.NON_BINARY: "non-binary",
+}
+
 
 class Gender(GABMAttribute):
     """
@@ -49,28 +47,13 @@ class Gender(GABMAttribute):
         super().__init__(gender_id, description)
 
 class GenderMap(GABMAttributeMap):
-    """
-    A mapping of GenderIds to Genders.
+    """A mapping of GenderIds to Genders.
 
-    By default, the map is initialized as follows::
-
-        items: Dict[GenderID, Gender] = {
-            GenderID.UNKNOWN: Gender(GenderID.UNKNOWN, "unknown"),
-            GenderID.FEMALE: Gender(GenderID.FEMALE, "female"),
-            GenderID.MALE: Gender(GenderID.MALE, "male"),
-            GenderID.NON_BINARY: Gender(GenderID.NON_BINARY, "non-binary"),
-        }
-        super().__init__(items)
+    Defaults are defined in ``GENDER_DESCRIPTIONS``.
     """
     def __init__(self):
-        """
-        Initialize the GenderMap object.
-        """
-        items: Dict[GenderID, Gender] = {
-            GenderID.UNKNOWN: Gender(GenderID.UNKNOWN, "unknown"),
-            GenderID.FEMALE: Gender(GenderID.FEMALE, "female"),
-            GenderID.MALE: Gender(GenderID.MALE, "male"),
-            GenderID.NON_BINARY: Gender(GenderID.NON_BINARY, "non-binary"),
-        }
-        super().__init__(items)
+        super().__init__({
+            gender_id: Gender(gender_id, description)
+            for gender_id, description in GENDER_DESCRIPTIONS.items()
+        })
     

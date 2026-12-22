@@ -6,6 +6,7 @@
 - [Getting Started](#getting-started)
 - [Run the Main Program](#run-the-main-program)
 - [Advanced Guides](#advanced-guides)
+- [Categorical Attribute Descriptions](#categorical-attribute-descriptions)
 - [Trait State Modeling](#trait-state-modeling)
 - [Managing Logs and Caches](#managing-logs-and-caches)
 - [Using LLM Modules](#using-llm-modules)
@@ -378,6 +379,26 @@ When you run GABM (e.g., with `python3 -m gabm`), the default behavior is to exe
 - The random seed is set for reproducibility, so results are consistent across runs unless you change the seed.
 
 This ABM demonstration is very basic and does not use LLMs.
+
+
+## Categorical Attribute Descriptions
+
+Categorical IDs have distinct enum types and stable numeric values. Their enum
+names are code-friendly identifiers; their human-readable descriptions are
+defined separately in each attribute module. For example:
+
+```python
+from gabm.abm.attributes.education import EducationID, EducationMap
+
+education_id = EducationID.PRIMARY
+print(education_id.name)                         # PRIMARY
+print(EducationMap()[education_id].description)  # primary
+```
+
+Default descriptions are available in the module's `*_DESCRIPTIONS` dictionary.
+Each new map constructs its own attribute objects from the descriptions. Unknown
+numeric IDs can still be constructed, but have no name or default map entry.
+`WealthMap` retains its existing `wealth_map` dictionary interface.
 
 
 ## Trait State Modeling

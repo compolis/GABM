@@ -6,10 +6,7 @@ For attributing employment status to people, which can influence their behavior 
 
 # Standard library imports
 from enum import Enum
-import logging
-from typing import Dict
 # Local imports
-from gabm.core.id import GABMID
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
 class EmploymentID(GABMAttributeID, Enum):
@@ -27,13 +24,17 @@ class EmploymentID(GABMAttributeID, Enum):
     RETIRED = 5
     ECONOMICALLY_INACTIVE = 6
 
-    def __init__(self, employment_id: int):
-        """
-        Initialize
-        Args:
-            employment_id (int): The unique identifier for the employment class instance.
-        """
-        super().__init__(employment_id)
+# Descriptions for each employment status
+EMPLOYMENT_DESCRIPTIONS: dict[EmploymentID, str] = {
+    EmploymentID.UNKNOWN: "unknown",
+    EmploymentID.EMPLOYED_FULL_TIME: "employed full time",
+    EmploymentID.EMPLOYED_PART_TIME: "employed part time",
+    EmploymentID.UNEMPLOYED: "unemployed",
+    EmploymentID.STUDENT: "student",
+    EmploymentID.RETIRED: "retired",
+    EmploymentID.ECONOMICALLY_INACTIVE: "economically inactive",
+}
+
 
 class Employment(GABMAttribute):
     """
@@ -53,31 +54,12 @@ class Employment(GABMAttribute):
         super().__init__(employment_id, description)
 
 class EmploymentMap(GABMAttributeMap):
-    """
-    A mapping of EmploymentIds to Employment.
+    """A mapping of EmploymentIDs to Employment.
 
-    By default, the map is initialized as follows::
-
-        items = {
-            EmploymentID.UNKNOWN: Employment(EmploymentID.UNKNOWN, "unknown"),
-            EmploymentID.EMPLOYED_FULL_TIME: Employment(EmploymentID.EMPLOYED_FULL_TIME, "employed full time"),
-            EmploymentID.EMPLOYED_PART_TIME: Employment(EmploymentID.EMPLOYED_PART_TIME, "employed part time"),
-            EmploymentID.UNEMPLOYED: Employment(EmploymentID.UNEMPLOYED, "unemployed"),
-            EmploymentID.STUDENT: Employment(EmploymentID.STUDENT, "student"),
-            EmploymentID.RETIRED: Employment(EmploymentID.RETIRED, "retired"),
-            EmploymentID.ECONOMICALLY_INACTIVE: Employment(EmploymentID.ECONOMICALLY_INACTIVE, "economically inactive")
-        }
-        super().__init__(items)
-
+    Defaults are defined in ``EMPLOYMENT_DESCRIPTIONS``.
     """
     def __init__(self):
-        items = {
-            EmploymentID.UNKNOWN: Employment(EmploymentID.UNKNOWN, "unknown"),
-            EmploymentID.EMPLOYED_FULL_TIME: Employment(EmploymentID.EMPLOYED_FULL_TIME, "employed full time"),
-            EmploymentID.EMPLOYED_PART_TIME: Employment(EmploymentID.EMPLOYED_PART_TIME, "employed part time"),
-            EmploymentID.UNEMPLOYED: Employment(EmploymentID.UNEMPLOYED, "unemployed"),
-            EmploymentID.STUDENT: Employment(EmploymentID.STUDENT, "student"),
-            EmploymentID.RETIRED: Employment(EmploymentID.RETIRED, "retired"),
-            EmploymentID.ECONOMICALLY_INACTIVE: Employment(EmploymentID.ECONOMICALLY_INACTIVE, "economically inactive")
-        }
-        super().__init__(items)
+        super().__init__({
+            employment_id: Employment(employment_id, description)
+            for employment_id, description in EMPLOYMENT_DESCRIPTIONS.items()
+        })

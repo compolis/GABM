@@ -6,10 +6,7 @@ For attributing education levels to people, which can influence their behavior a
 
 # Standard library imports
 from enum import Enum
-import logging
-from typing import Dict
 # Local imports
-from gabm.core.id import GABMID
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
 class EducationID(GABMAttributeID, Enum):
@@ -26,16 +23,16 @@ class EducationID(GABMAttributeID, Enum):
     UNIVERSITY = 4
     DOCTORATE = 5
 
-    def __init__(self, education_id: int):
-        """
-        Initialize.
+# Descriptions for each education level
+EDUCATION_DESCRIPTIONS: dict[EducationID, str] = {
+    EducationID.UNKNOWN: "unknown",
+    EducationID.PRIMARY: "primary",
+    EducationID.SECONDARY: "secondary",
+    EducationID.COLLEGE: "college",
+    EducationID.UNIVERSITY: "university",
+    EducationID.DOCTORATE: "doctorate",
+}
 
-        Args:
-            education_id (int):
-                The unique identifier for the education.
-
-        """
-        super().__init__(education_id)
 
 class Education(GABMAttribute):
     """
@@ -56,27 +53,12 @@ class Education(GABMAttribute):
 
 class EducationMap(GABMAttributeMap):
     """
-    A mapping of EducationIds to Education.
+    A mapping of EducationIDs to Education.
 
-    By default, the map is initialized as follows::
-
-        items: Dict[EducationID, Education] = {
-            EducationID.UNKNOWN: Education(EducationID.UNKNOWN, "unknown"),
-            EducationID.PRIMARY: Education(EducationID.PRIMARY, "primary"),
-            EducationID.SECONDARY: Education(EducationID.SECONDARY, "secondary"),
-            EducationID.COLLEGE: Education(EducationID.COLLEGE, "college"),
-            EducationID.UNIVERSITY: Education(EducationID.UNIVERSITY, "university"),
-            EducationID.DOCTORATE: Education(EducationID.DOCTORATE, "doctorate")
-        }
-        super().__init__(items)
+    Defaults are defined in ``EDUCATION_DESCRIPTIONS``.
     """
     def __init__(self):
-        items: Dict[EducationID, Education] = {
-            EducationID.UNKNOWN: Education(EducationID.UNKNOWN, "unknown"),
-            EducationID.PRIMARY: Education(EducationID.PRIMARY, "primary"),
-            EducationID.SECONDARY: Education(EducationID.SECONDARY, "secondary"),
-            EducationID.COLLEGE: Education(EducationID.COLLEGE, "college"),
-            EducationID.UNIVERSITY: Education(EducationID.UNIVERSITY, "university"),
-            EducationID.DOCTORATE: Education(EducationID.DOCTORATE, "doctorate")
-        }
-        super().__init__(items)
+        super().__init__({
+            education_id: Education(education_id, description)
+            for education_id, description in EDUCATION_DESCRIPTIONS.items()
+        })
