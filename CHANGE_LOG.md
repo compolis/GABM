@@ -2,6 +2,22 @@
 
 A summary of changes are documented in this file.
 
+## [Unreleased]
+- **Categorical attribute descriptions.** Defined explicit ID-to-description
+  catalogs and construct the default education, employment, gender, health,
+  income, region, and wealth maps from them. Existing numeric IDs and
+  descriptions are unchanged.
+- **Typed attribute maps.** Added generic ID and value annotations to the
+  attribute and map base classes and their categorical specializations.
+  Education, income, and region attributes can be typed with distinct
+  application-specific ID types. Existing runtime ID checks and value
+  iteration behavior remain unchanged.
+- **Wealth map lookup.** Initialized the shared map storage so inherited
+  lookup and iteration work on `WealthMap`, while retaining the existing
+  `wealth_map` dictionary interface.
+- Added regression tests and user-guide documentation for attribute
+  descriptions, map typing, compatibility, and undefined enum IDs.
+
 ## [0.7.0] 2026-12-07
 - **Safer branch cleanup workflow.** Added Makefile preview targets
   `git-prune-local-preview` and `git-prune-origin-preview` so merged-branch

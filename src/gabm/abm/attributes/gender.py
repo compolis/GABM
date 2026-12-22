@@ -29,7 +29,7 @@ GENDER_DESCRIPTIONS: dict[GenderID, str] = {
 }
 
 
-class Gender(GABMAttribute):
+class Gender(GABMAttribute[GenderID]):
     """
     A Gender.
 
@@ -46,7 +46,7 @@ class Gender(GABMAttribute):
         """
         super().__init__(gender_id, description)
 
-class GenderMap(GABMAttributeMap):
+class GenderMap(GABMAttributeMap[GenderID, Gender]):
     """A mapping of GenderIds to Genders.
 
     Defaults are defined in ``GENDER_DESCRIPTIONS``.

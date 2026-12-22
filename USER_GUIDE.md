@@ -398,7 +398,13 @@ print(EducationMap()[education_id].description)  # primary
 Default descriptions are available in the module's `*_DESCRIPTIONS` dictionary.
 Each new map constructs its own attribute objects from the descriptions. Unknown
 numeric IDs can still be constructed, but have no name or default map entry.
-`WealthMap` retains its existing `wealth_map` dictionary interface.
+`WealthMap` supports the same lookup interface and retains its existing
+`wealth_map` dictionary interface.
+
+Attribute maps use type annotations to associate the map's ID and attribute
+types. For example, an `EducationMap` accepts `EducationID` keys and returns
+`Education[EducationID]` values. These annotations help static type checkers;
+runtime checks still accept other `GABMID` types for compatibility.
 
 
 ## Trait State Modeling

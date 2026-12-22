@@ -6,6 +6,7 @@ For attributing education levels to people, which can influence their behavior a
 
 # Standard library imports
 from enum import Enum
+from typing import TypeVar
 # Local imports
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
@@ -34,7 +35,10 @@ EDUCATION_DESCRIPTIONS: dict[EducationID, str] = {
 }
 
 
-class Education(GABMAttribute):
+EducationIDType = TypeVar("EducationIDType", bound=GABMAttributeID)
+
+
+class Education(GABMAttribute[EducationIDType]):
     """
     For representing education attributes.
 
@@ -42,7 +46,7 @@ class Education(GABMAttribute):
         id (EducationID): Unique identifier for the education attribute.
         description (str): The description of the education attribute.
     """
-    def __init__(self, education_id: EducationID, description: str):
+    def __init__(self, education_id: EducationIDType, description: str):
         """
         Initialize
         Args:
@@ -51,7 +55,7 @@ class Education(GABMAttribute):
         """
         super().__init__(education_id, description)
 
-class EducationMap(GABMAttributeMap):
+class EducationMap(GABMAttributeMap[EducationID, Education[EducationID]]):
     """
     A mapping of EducationIDs to Education.
 

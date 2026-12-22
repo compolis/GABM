@@ -7,6 +7,7 @@ For attributing regions to agents, which can influence their behavior and intera
 
 # Standard library imports
 from enum import Enum
+from typing import TypeVar
 # Local imports
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
@@ -43,7 +44,10 @@ REGION_DESCRIPTIONS: dict[RegionID, str] = {
 }
 
 
-class Region(GABMAttribute):
+RegionIDType = TypeVar("RegionIDType", bound=GABMAttributeID)
+
+
+class Region(GABMAttribute[RegionIDType]):
     """
     A Region.
 
@@ -51,7 +55,7 @@ class Region(GABMAttribute):
         id (RegionID): Unique identifier for the region.
         description (str): The description of the region.
     """
-    def __init__(self, region_id: RegionID, description: str):
+    def __init__(self, region_id: RegionIDType, description: str):
         """
         Initialize
         Args:
@@ -60,7 +64,7 @@ class Region(GABMAttribute):
         """
         super().__init__(region_id, description)
 
-class RegionMap(GABMAttributeMap):
+class RegionMap(GABMAttributeMap[RegionID, Region[RegionID]]):
     """A mapping of RegionIds to Region.
 
     Defaults are defined in ``REGION_DESCRIPTIONS``.

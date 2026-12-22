@@ -42,7 +42,7 @@ WEALTH_DESCRIPTIONS: dict[WealthID, str] = {
 }
 
 
-class Wealth(GABMAttribute):
+class Wealth(GABMAttribute[WealthID]):
     """
     For representing wealth.
 
@@ -60,13 +60,22 @@ class Wealth(GABMAttribute):
         self.id = wealth_id
         self.description = description
 
-class WealthMap(GABMAttributeMap):
+class WealthMap(GABMAttributeMap[WealthID, Wealth]):
     """A mapping of WealthIds to Wealth.
 
     Defaults are defined in ``WEALTH_DESCRIPTIONS``.
     """
     def __init__(self):
-        self.wealth_map: dict[WealthID, Wealth] = {
+        super().__init__({
             wealth_id: Wealth(wealth_id, description)
             for wealth_id, description in WEALTH_DESCRIPTIONS.items()
-        }
+        })
+
+    @property
+    def wealth_map(self) -> dict[WealthID, Wealth]:
+        """The underlying map, retained for compatibility."""
+        return self._map
+
+    @wealth_map.setter
+    def wealth_map(self, items: dict[WealthID, Wealth]) -> None:
+        self._map = items

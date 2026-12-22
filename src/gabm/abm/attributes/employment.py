@@ -36,7 +36,7 @@ EMPLOYMENT_DESCRIPTIONS: dict[EmploymentID, str] = {
 }
 
 
-class Employment(GABMAttribute):
+class Employment(GABMAttribute[EmploymentID]):
     """
     Employment class.
 
@@ -53,7 +53,7 @@ class Employment(GABMAttribute):
         """
         super().__init__(employment_id, description)
 
-class EmploymentMap(GABMAttributeMap):
+class EmploymentMap(GABMAttributeMap[EmploymentID, Employment]):
     """A mapping of EmploymentIDs to Employment.
 
     Defaults are defined in ``EMPLOYMENT_DESCRIPTIONS``.

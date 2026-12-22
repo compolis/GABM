@@ -32,7 +32,7 @@ HEALTH_DESCRIPTIONS: dict[HealthID, str] = {
 }
 
 
-class Health(GABMAttribute):
+class Health(GABMAttribute[HealthID]):
     """
     For representing health.
 
@@ -49,7 +49,7 @@ class Health(GABMAttribute):
         """
         super().__init__(health_id, description)
 
-class HealthMap(GABMAttributeMap):
+class HealthMap(GABMAttributeMap[HealthID, Health]):
     """A mapping of HealthIds to Health.
 
     Defaults are defined in ``HEALTH_DESCRIPTIONS``.
