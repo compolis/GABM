@@ -3,6 +3,10 @@
 A summary of changes are documented in this file.
 
 ## [Unreleased]
+- **Release workflow.** Clarified version, tag, GitHub Release, and PyPI
+  publishing steps. The release tag command now reports missing branches and
+  conflicting tags, reuses matching local tags, and checks both remotes before
+  pushing. Added an explicit target for creating draft GitHub Releases.
 
 ## [0.8.0] 2026-12-22
 - **Categorical attribute descriptions.** Defined explicit ID-to-description

@@ -17,6 +17,7 @@
 #   make git-sync-feature - Sync and rebase a feature/release branch onto main (usage: make git-sync-feature BRANCH=release/0.2.0)
 #   make setup-llms      - Run onboarding/setup for all LLMs (API key check, model lists, cache init)
 #   make release         - Tag and push a release (usage: make release VERSION=x.y.z BRANCH=release/x.y.z)
+#   make github-release-draft - Create a draft GitHub Release from an existing remote tag (VERSION=x.y.z REPO=owner/repo)
 #   make delete-release  - Delete a release tag locally and on remotes (usage: make delete-release VERSION=x.y.z)
 #   make build           - Build a distribution package for PyPI (python -m build)
 #   make build-test      - Build and test install the package in a fresh venv
@@ -48,7 +49,7 @@
 # Caution: Some commands (like git-prune-origin, release, and delete-release) can delete remote branches/tags or modify shared history. Always review the scripts they call (in the scripts/ directory) to ensure they do what you expect before running these commands.
 
 # Phony targets (not actual files)
-.PHONY: help test docs docs-clean docs-deploy docs-deploy-upstream clean git-clean git-prune-local git-prune-origin git-sync git-sync-feature setup-llms clear-caches llm-drift-check release delete-release build build-test pypi-release testpypi-release bump-version run-local run-installed run-example-chat run-example-chat-ensemble run-example-chat-opinion run-example-chat-opinion-ensemble compare-example-chat compare-ensemble-sweeps compare-hpc-chat-runs summarize-hpc-concurrency report-hpc-chat-runs summarize-chat-opinion-runs
+.PHONY: help test docs docs-clean docs-deploy docs-deploy-upstream clean git-clean git-prune-local git-prune-origin git-sync git-sync-feature setup-llms clear-caches llm-drift-check release github-release-draft delete-release build build-test pypi-release testpypi-release bump-version run-local run-installed run-example-chat run-example-chat-ensemble run-example-chat-opinion run-example-chat-opinion-ensemble compare-example-chat compare-ensemble-sweeps compare-hpc-chat-runs summarize-hpc-concurrency report-hpc-chat-runs summarize-chat-opinion-runs
 
 # Show available Makefile commands
 help:
@@ -69,6 +70,7 @@ help:
 	@echo "  git-sync-feature - Sync and rebase a feature/release branch onto main (usage: make git-sync-feature BRANCH=release/0.2.0)"
 	@echo "  setup-llms       - Run onboarding/setup for all LLMs (API key check, model lists, cache init)"
 	@echo "  release          - Tag and push a release (usage: make release VERSION=x.y.z BRANCH=release/x.y.z)"
+	@echo "  github-release-draft - Draft a GitHub Release (usage: make github-release-draft VERSION=x.y.z REPO=owner/repo)"
 	@echo "  delete-release   - Delete a release tag locally and on remotes (usage: make delete-release VERSION=x.y.z)"
 	@echo "  build            - Build a distribution package for PyPI (python -m build)"
 	@echo "  build-test       - Build and test install the package in a fresh venv"
@@ -233,14 +235,38 @@ setup-llms:
 
 
 # Make a tag release on GitHub (usage: make release VERSION=x.y.z BRANCH=release/x.y.z)
-release: git-sync-feature
-	@echo "Making a tag release on GitHub for version $(VERSION) from branch $(BRANCH)..."
+release:
 	@if [ -z "$(VERSION)" ]; then \
 		echo "Error: VERSION variable not set. Usage: make release VERSION=x.y.z BRANCH=release/x.y.z"; \
 		exit 1; \
 	fi
-	python3 scripts/dev/release.py --version $(VERSION) --branch $(BRANCH)
-	@echo "...done making a tag release on GitHub for version $(VERSION) from branch $(BRANCH)."
+	@if [ -z "$(BRANCH)" ]; then \
+		echo "Error: BRANCH variable not set. Usage: make release VERSION=x.y.z BRANCH=release/x.y.z"; \
+		exit 1; \
+	fi
+	@python3 -c 'import re, sys; sys.exit(0 if re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", sys.argv[1]) else 1)' "$(VERSION)" || { \
+		echo "Error: VERSION must be a numeric X.Y.Z release version."; \
+		exit 1; \
+	}
+	@git show-ref --verify --quiet "refs/heads/$(BRANCH)" || { \
+		echo "Error: local branch $(BRANCH) does not exist. Create it from the intended release commit first."; \
+		exit 1; \
+	}
+	@if [ -n "$$(git status --porcelain)" ]; then \
+		echo "Error: worktree is not clean. Commit or stash changes before releasing."; \
+		exit 1; \
+	fi
+	python3 scripts/dev/git-sync-feature.py --branch "$(BRANCH)"
+	python3 scripts/dev/release.py --version "$(VERSION)" --branch "$(BRANCH)"
+	@echo "...done pushing release tag $(VERSION)."
+
+# Create a draft release in one explicitly selected GitHub repository
+github-release-draft:
+	@if [ -z "$(VERSION)" ] || [ -z "$(REPO)" ]; then \
+		echo "Error: specify VERSION=x.y.z and REPO=owner/repo."; \
+		exit 1; \
+	fi
+	gh release create "v$(VERSION)" --repo "$(REPO)" --verify-tag --draft --generate-notes
 
 # Delete a release tag locally and on remotes (usage: make delete-release VERSION=x.y.z)
 delete-release:
