@@ -385,6 +385,7 @@ For maintainability, all Makefile targets that depend on other build steps shoul
 | `make git-sync-feature BRANCH=release/0.2.0` | Sync and rebase a feature/release branch onto main     |
 | `make setup-llms` | Run onboarding/setup for all LLMs (API key check, model lists, cache init)     |
 | `make release VERSION=x.y.z BRANCH=release/x.y.z` | Tag and push a release (platform-agnostic)     |
+| `make github-release-draft VERSION=x.y.z REPO=owner/repo` | Create a draft GitHub Release from an existing remote tag |
 | `make delete-release VERSION=x.y.z` | Delete a release tag locally and on remotes (origin, upstream) |
 | `make build`    | Build a distribution package for PyPI (python -m build)                            |
 | `make build-test` | Build and test install the package in a fresh venv                               |
@@ -505,6 +506,27 @@ GABM uses Sphinx with the autosummary extension to generate API documentation fo
 
 Preview the Sphinx documentation by opening `docs/_build/html/index.html` in a web browser.
 
+### Maintaining categorical attributes
+
+When adding or changing a fixed categorical attribute:
+
+- Keep existing numeric ID values stable and declare a distinct enum-backed ID
+  type. Add an explicit entry for each declared member to the module's
+  `*_DESCRIPTIONS` dictionary; descriptions may contain spaces and punctuation.
+- Construct the default map from that dictionary and specialize
+  `GABMAttributeMap` with the matching ID and attribute types. For example,
+  `EducationMap` uses `GABMAttributeMap[EducationID, Education[EducationID]]`.
+  Reusable attribute classes can be generic over their ID type when an
+  application has a separate codebook.
+- Update the tests to check the declared IDs, description coverage and
+  ordering, map lookups, and separation from other ID types. Preserve existing
+  descriptions and undefined-ID behavior unless a behavior change is intended.
+
+The generic annotations help static type checkers; they do not enforce a
+specific ID domain at runtime. Maps retain the supplied dictionary as backing
+storage, iterate over attribute values, and allow undefined integer IDs to be
+constructed without adding them to a default map.
+
 
 ## Packaging and Deployment
 
@@ -540,52 +562,68 @@ The gh-pages branch is protected from deletion.
 This section is aimed at developers that are maintainers. Developers that are not maintainers are requested to refrain from publishing releases to PyPI so maintainers can ensure project integrity and security.
 
 
-### PyPI Release Process
+### Release process
 
-To release a new version of GABM to [PyPI](https://pypi.org/), follow these steps:
+A Git tag identifies a commit; a GitHub Release is a separate page with notes;
+and a PyPI publication is a separate package upload. None of these steps
+automatically performs the others. Maintainers should:
 
-1. **Update Version**: Run `make bump-version` to update the version everywhere (including setup.cfg, pyproject.toml, src/gabm/__init__.py, requirements-dev.txt, and all occurrences in [User Guide](USER_GUIDE.md)). Use `make bump-version part=minor` or `part=major` for non-patch bumps. Commit and push the changes before continuing.
-2. **Build the Package**:
-	```sh
-	make build
-	```
-	This creates .tar.gz and .whl files in the dist/ directory.
-3. **Test the Build**:
-	```sh
-	make build-test
-	```
-	This installs the built package in a clean environment and runs the test suite.
-4. **Upload to TestPyPI (optional but recommended):**
-	```sh
-	make testpypi-release
-	```
-	This uploads the package to TestPyPI. Test installation from TestPyPI in a clean environment:
-	```sh
-	pip install --index-url https://test.pypi.org/simple/ gabm
-	```
-	You will need to have an account on https://test.pypi.org and have created an API key for this to work.
-5. **Upload to PyPI:**
-	```sh
-	make pypi-release
-	```
-	This uploads the package to the official PyPI repository.
-	You will need to have an account on https://pypi.org and have created an API key for this to work.
-6. **Verify Release:**
-	- Check the PyPI page and test installation as a user ensuring the instructions in the [User Guide](USER_GUIDE.md) work.
+1. **Prepare the release on a feature branch.** Update `CHANGE_LOG.md` with the
+   version and release notes. Run `bump2version --no-tag --list patch` (or
+   `minor` / `major`) to update the files listed in `.bumpversion.cfg` and
+   create the configured version commit without creating a premature tag.
+   Review, commit any remaining changes, push, and merge through a PR. Sync
+   local `main` with the intended merged release commit.
 
-7. **Post-release verification checklist (recommended):**
-	- Confirm the Git tag exists on both `origin` and `upstream`:
-		```sh
-		git ls-remote --tags origin "refs/tags/vX.Y.Z"
-		git ls-remote --tags upstream "refs/tags/vX.Y.Z"
-		```
-	- Publish (or edit) the corresponding GitHub Release notes for the same tag.
-	- Smoke-test install in a clean environment:
-		```sh
-		pip install gabm==X.Y.Z
-		python -m gabm --help
-		```
-	- If docs changed for the release, verify the published GitHub Pages site updated as expected.
+   `make bump-version` instead creates both a commit **and a local tag**.
+   If that tag predates the final release commit, inspect it carefully: the
+   release target will stop rather than move it. Never overwrite or delete a
+   published tag without a separate, deliberate recovery decision.
+
+2. **Validate.** Run `make test`, `make docs`, and `make build-test`. The
+   build-test target builds distributions and verifies installation and import;
+   it does not run the test suite. Resolve failures before release.
+
+3. **Tag the merged commit.** Start with a clean worktree and create the local
+   release branch, substituting the intended version:
+
+   ```sh
+   git switch main
+   git switch -c release/X.Y.Z
+   make release VERSION=X.Y.Z BRANCH=release/X.Y.Z
+   ```
+
+   The target requires an existing local branch, syncs and rebases it onto
+   `main`, and pushes an annotated tag to **both** `origin` and `upstream`.
+   It reuses an existing local tag only when it points to the release commit;
+   conflicting local or remote tags cause an error rather than being moved.
+   A push can still fail after another remote has succeeded; inspect both
+   remotes before retrying. The target does not push the branch, create a
+   GitHub Release, or publish to PyPI.
+
+4. **Draft the GitHub Release.** With `gh` installed and authenticated for
+   the intended repository, run:
+
+   ```sh
+   make github-release-draft VERSION=X.Y.Z REPO=compolis/GABM
+   ```
+
+   Select `REPO` explicitly: a release on the upstream repository does not
+   create one on a fork. The target requires the tag to exist in that
+   repository, creates a **draft** with generated notes, and does not upload
+   assets. Review the notes against `CHANGE_LOG.md`, then publish the draft
+   deliberately in GitHub. For an already-tagged version such as 0.8.0, use
+   this step directly; do not rerun tagging just to create a release page.
+
+5. **Publish to PyPI.** Optionally run `make testpypi-release` and validate an
+   installation from TestPyPI first. Then run `make pypi-release` with the
+   appropriate PyPI credentials. Both targets build and upload packages;
+   publishing is a separate, irreversible operation.
+
+6. **Verify.** Check the tag on both remotes with
+   `git ls-remote --tags origin "refs/tags/vX.Y.Z"` and the same command for
+   `upstream`; verify the GitHub Release, the PyPI page and an installed
+   `gabm==X.Y.Z`, and the published documentation if it changed.
 
 To help recover from accidental corruption, template copies of the main packaging metadata files are provided:
 

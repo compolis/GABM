@@ -84,12 +84,13 @@
 <li class="toctree-l4"><a class="reference internal" href="#sphinx-api-documentation-and-autosummary">Sphinx API Documentation and Autosummary</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#maintaining-categorical-attributes">Maintaining categorical attributes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#packaging-and-deployment">Packaging and Deployment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#branch-protection">Branch Protection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#maintainer-guide">Maintainer Guide</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#pypi-release-process">PyPI Release Process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#release-process">Release process</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#branch-and-documentation-deployment">Branch and Documentation Deployment</a></li>
 </ul>
 </li>
@@ -608,40 +609,43 @@ inheritance and is not the mandatory protocol for all surveys.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">release</span> <span class="pre">VERSION=x.y.z</span> <span class="pre">BRANCH=release/x.y.z</span></code></p></td>
 <td><p>Tag and push a release (platform-agnostic)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">delete-release</span> <span class="pre">VERSION=x.y.z</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">github-release-draft</span> <span class="pre">VERSION=x.y.z</span> <span class="pre">REPO=owner/repo</span></code></p></td>
+<td><p>Create a draft GitHub Release from an existing remote tag</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">delete-release</span> <span class="pre">VERSION=x.y.z</span></code></p></td>
 <td><p>Delete a release tag locally and on remotes (origin, upstream)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build</span></code></p></td>
 <td><p>Build a distribution package for PyPI (python -m build)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build-test</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build-test</span></code></p></td>
 <td><p>Build and test install the package in a fresh venv</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">pypi-release</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">pypi-release</span></code></p></td>
 <td><p>Upload the built package to PyPI (twine upload dist/*)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">testpypi-release</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">testpypi-release</span></code></p></td>
 <td><p>Upload the built package to TestPyPI (twine upload –repository testpypi dist/*)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span></code></p></td>
 <td><p>Bump the project version everywhere (patch by default; use <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span> <span class="pre">part=minor</span></code> or <code class="docutils literal notranslate"><span class="pre">part=major</span></code> for other bumps). Uses bump2version and updates all relevant files.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-local</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-local</span></code></p></td>
 <td><p>Run gabm using local source (PYTHONPATH=src)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-installed</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-installed</span></code></p></td>
 <td><p>Run gabm using installed package</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-example-chat</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-example-chat</span></code></p></td>
 <td><p>Run the chat example simulation with ONS-backed names from <code class="docutils literal notranslate"><span class="pre">data/input/abm/</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">compare-hpc-chat-runs</span> <span class="pre">RUN_A=...</span> <span class="pre">RUN_B=...</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">compare-hpc-chat-runs</span> <span class="pre">RUN_A=...</span> <span class="pre">RUN_B=...</span></code></p></td>
 <td><p>Compare two HPC chat run directories via transcript/metadata/cache hashes</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">summarize-hpc-concurrency</span> <span class="pre">INPUTS='...'</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">summarize-hpc-concurrency</span> <span class="pre">INPUTS='...'</span></code></p></td>
 <td><p>Generate markdown rows from <code class="docutils literal notranslate"><span class="pre">launcher_summary.log</span></code> files</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">report-hpc-chat-runs</span> <span class="pre">INPUTS='...'</span> <span class="pre">[OUTPUT=...]</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">report-hpc-chat-runs</span> <span class="pre">INPUTS='...'</span> <span class="pre">[OUTPUT=...]</span></code></p></td>
 <td><p>Generate a single markdown reproducibility report for multiple HPC runs</p></td>
 </tr>
 </tbody>
@@ -734,6 +738,27 @@ WARNING: Field list ends without a blank line; unexpected unindent. [docutils]
 <p>Preview the Sphinx documentation by opening <code class="docutils literal notranslate"><span class="pre">docs/_build/html/index.html</span></code> in a web browser.</p>
 </section>
 </section>
+<section id="maintaining-categorical-attributes">
+<h3>Maintaining categorical attributes<a class="headerlink" href="#maintaining-categorical-attributes" title="Link to this heading"></a></h3>
+<p>When adding or changing a fixed categorical attribute:</p>
+<ul class="simple">
+<li><p>Keep existing numeric ID values stable and declare a distinct enum-backed ID
+type. Add an explicit entry for each declared member to the module’s
+<code class="docutils literal notranslate"><span class="pre">*_DESCRIPTIONS</span></code> dictionary; descriptions may contain spaces and punctuation.</p></li>
+<li><p>Construct the default map from that dictionary and specialize
+<code class="docutils literal notranslate"><span class="pre">GABMAttributeMap</span></code> with the matching ID and attribute types. For example,
+<code class="docutils literal notranslate"><span class="pre">EducationMap</span></code> uses <code class="docutils literal notranslate"><span class="pre">GABMAttributeMap[EducationID,</span> <span class="pre">Education[EducationID]]</span></code>.
+Reusable attribute classes can be generic over their ID type when an
+application has a separate codebook.</p></li>
+<li><p>Update the tests to check the declared IDs, description coverage and
+ordering, map lookups, and separation from other ID types. Preserve existing
+descriptions and undefined-ID behavior unless a behavior change is intended.</p></li>
+</ul>
+<p>The generic annotations help static type checkers; they do not enforce a
+specific ID domain at runtime. Maps retain the supplied dictionary as backing
+storage, iterate over attribute values, and allow undefined integer IDs to be
+constructed without adding them to a default map.</p>
+</section>
 </section>
 <section id="packaging-and-deployment">
 <h2>Packaging and Deployment<a class="headerlink" href="#packaging-and-deployment" title="Link to this heading"></a></h2>
@@ -770,63 +795,61 @@ This file is preferred over setup.py for static, declarative configuration.</p><
 <section id="maintainer-guide">
 <h2>Maintainer Guide<a class="headerlink" href="#maintainer-guide" title="Link to this heading"></a></h2>
 <p>This section is aimed at developers that are maintainers. Developers that are not maintainers are requested to refrain from publishing releases to PyPI so maintainers can ensure project integrity and security.</p>
-<section id="pypi-release-process">
-<h3>PyPI Release Process<a class="headerlink" href="#pypi-release-process" title="Link to this heading"></a></h3>
-<p>To release a new version of GABM to <a class="reference external" href="https://pypi.org/">PyPI</a>, follow these steps:</p>
+<section id="release-process">
+<h3>Release process<a class="headerlink" href="#release-process" title="Link to this heading"></a></h3>
+<p>A Git tag identifies a commit; a GitHub Release is a separate page with notes;
+and a PyPI publication is a separate package upload. None of these steps
+automatically performs the others. Maintainers should:</p>
 <ol class="arabic">
-<li><p><strong>Update Version</strong>: Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span></code> to update the version everywhere (including setup.cfg, pyproject.toml, src/gabm/<strong>init</strong>.py, requirements-dev.txt, and all occurrences in <a class="reference internal" href="USER_GUIDE.html"><span class="std std-doc">User Guide</span></a>). Use <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span> <span class="pre">part=minor</span></code> or <code class="docutils literal notranslate"><span class="pre">part=major</span></code> for non-patch bumps. Commit and push the changes before continuing.</p></li>
-<li><p><strong>Build the Package</strong>:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>build
+<li><p><strong>Prepare the release on a feature branch.</strong> Update <code class="docutils literal notranslate"><span class="pre">CHANGE_LOG.md</span></code> with the
+version and release notes. Run <code class="docutils literal notranslate"><span class="pre">bump2version</span> <span class="pre">--no-tag</span> <span class="pre">--list</span> <span class="pre">patch</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">minor</span></code> / <code class="docutils literal notranslate"><span class="pre">major</span></code>) to update the files listed in <code class="docutils literal notranslate"><span class="pre">.bumpversion.cfg</span></code> and
+create the configured version commit without creating a premature tag.
+Review, commit any remaining changes, push, and merge through a PR. Sync
+local <code class="docutils literal notranslate"><span class="pre">main</span></code> with the intended merged release commit.</p>
+<p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span></code> instead creates both a commit <strong>and a local tag</strong>.
+If that tag predates the final release commit, inspect it carefully: the
+release target will stop rather than move it. Never overwrite or delete a
+published tag without a separate, deliberate recovery decision.</p>
+</li>
+<li><p><strong>Validate.</strong> Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code>, <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs</span></code>, and <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build-test</span></code>. The
+build-test target builds distributions and verifies installation and import;
+it does not run the test suite. Resolve failures before release.</p></li>
+<li><p><strong>Tag the merged commit.</strong> Start with a clean worktree and create the local
+release branch, substituting the intended version:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>release/X.Y.Z
+make<span class="w"> </span>release<span class="w"> </span><span class="nv">VERSION</span><span class="o">=</span>X.Y.Z<span class="w"> </span><span class="nv">BRANCH</span><span class="o">=</span>release/X.Y.Z
 </pre></div>
 </div>
-<p>This creates .tar.gz and .whl files in the dist/ directory.</p>
+<p>The target requires an existing local branch, syncs and rebases it onto
+<code class="docutils literal notranslate"><span class="pre">main</span></code>, and pushes an annotated tag to <strong>both</strong> <code class="docutils literal notranslate"><span class="pre">origin</span></code> and <code class="docutils literal notranslate"><span class="pre">upstream</span></code>.
+It reuses an existing local tag only when it points to the release commit;
+conflicting local or remote tags cause an error rather than being moved.
+A push can still fail after another remote has succeeded; inspect both
+remotes before retrying. The target does not push the branch, create a
+GitHub Release, or publish to PyPI.</p>
 </li>
-<li><p><strong>Test the Build</strong>:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>build-test
+<li><p><strong>Draft the GitHub Release.</strong> With <code class="docutils literal notranslate"><span class="pre">gh</span></code> installed and authenticated for
+the intended repository, run:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>github-release-draft<span class="w"> </span><span class="nv">VERSION</span><span class="o">=</span>X.Y.Z<span class="w"> </span><span class="nv">REPO</span><span class="o">=</span>compolis/GABM
 </pre></div>
 </div>
-<p>This installs the built package in a clean environment and runs the test suite.</p>
+<p>Select <code class="docutils literal notranslate"><span class="pre">REPO</span></code> explicitly: a release on the upstream repository does not
+create one on a fork. The target requires the tag to exist in that
+repository, creates a <strong>draft</strong> with generated notes, and does not upload
+assets. Review the notes against <code class="docutils literal notranslate"><span class="pre">CHANGE_LOG.md</span></code>, then publish the draft
+deliberately in GitHub. For an already-tagged version such as 0.8.0, use
+this step directly; do not rerun tagging just to create a release page.</p>
 </li>
-<li><p><strong>Upload to TestPyPI (optional but recommended):</strong></p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>testpypi-release
-</pre></div>
-</div>
-<p>This uploads the package to TestPyPI. Test installation from TestPyPI in a clean environment:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>--index-url<span class="w"> </span>https://test.pypi.org/simple/<span class="w"> </span>gabm
-</pre></div>
-</div>
-<p>You will need to have an account on https://test.pypi.org and have created an API key for this to work.</p>
-</li>
-<li><p><strong>Upload to PyPI:</strong></p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>pypi-release
-</pre></div>
-</div>
-<p>This uploads the package to the official PyPI repository.
-You will need to have an account on https://pypi.org and have created an API key for this to work.</p>
-</li>
-<li><p><strong>Verify Release:</strong></p>
-<ul class="simple">
-<li><p>Check the PyPI page and test installation as a user ensuring the instructions in the <a class="reference internal" href="USER_GUIDE.html"><span class="std std-doc">User Guide</span></a> work.</p></li>
-</ul>
-</li>
-<li><p><strong>Post-release verification checklist (recommended):</strong></p>
-<ul>
-<li><p>Confirm the Git tag exists on both <code class="docutils literal notranslate"><span class="pre">origin</span></code> and <code class="docutils literal notranslate"><span class="pre">upstream</span></code>:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>ls-remote<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="s2">&quot;refs/tags/vX.Y.Z&quot;</span>
-git<span class="w"> </span>ls-remote<span class="w"> </span>--tags<span class="w"> </span>upstream<span class="w"> </span><span class="s2">&quot;refs/tags/vX.Y.Z&quot;</span>
-</pre></div>
-</div>
-</li>
-<li><p>Publish (or edit) the corresponding GitHub Release notes for the same tag.</p></li>
-<li><p>Smoke-test install in a clean environment:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">gabm</span><span class="o">==</span>X.Y.Z
-python<span class="w"> </span>-m<span class="w"> </span>gabm<span class="w"> </span>--help
-</pre></div>
-</div>
-</li>
-<li><p>If docs changed for the release, verify the published GitHub Pages site updated as expected.</p></li>
-</ul>
-</li>
+<li><p><strong>Publish to PyPI.</strong> Optionally run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">testpypi-release</span></code> and validate an
+installation from TestPyPI first. Then run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">pypi-release</span></code> with the
+appropriate PyPI credentials. Both targets build and upload packages;
+publishing is a separate, irreversible operation.</p></li>
+<li><p><strong>Verify.</strong> Check the tag on both remotes with
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-remote</span> <span class="pre">--tags</span> <span class="pre">origin</span> <span class="pre">&quot;refs/tags/vX.Y.Z&quot;</span></code> and the same command for
+<code class="docutils literal notranslate"><span class="pre">upstream</span></code>; verify the GitHub Release, the PyPI page and an installed
+<code class="docutils literal notranslate"><span class="pre">gabm==X.Y.Z</span></code>, and the published documentation if it changed.</p></li>
 </ol>
 <p>To help recover from accidental corruption, template copies of the main packaging metadata files are provided:</p>
 <ul class="simple">

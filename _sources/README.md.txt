@@ -28,7 +28,7 @@ title: Project README
 
 # GABM: Generative Agent-Based Model
 
-Current stable version: **0.7.2** (see [CHANGE_LOG.md](CHANGE_LOG.md)).
+Current stable version: **0.8.0** (see [CHANGE_LOG.md](CHANGE_LOG.md)).
 
 GitHub repository: <https://github.com/compolis/GABM/>
 
