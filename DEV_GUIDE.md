@@ -495,12 +495,12 @@ If it all looks good. Please submit a PR to incorporate documentation changes in
 #### Sphinx API Documentation and Autosummary
 
 
-GABM uses Sphinx with the autosummary extension to generate API documentation for all major modules. To document new modules:
+GABM uses Sphinx with the autosummary extension to generate API documentation for all major modules. Keep the top-level API Reference toctree in `docs/index.md` at package level for readability; detailed module, class, and function discovery is through the autosummary drill-down pages. To document new modules:
 
 - Import the new module in the appropriate `__init__.py` file so Sphinx can discover it (e.g., add `from .my_module import *`).
-- Add the module to the API Reference toctree in `docs/index.md` (as an `_autosummary/` entry) to ensure it appears in the documentation navigation.
+- Ensure the module is reachable through its package's autosummary drill-down pages rather than adding it directly to the top-level API Reference toctree.
 - You do not need to manually maintain individual `.rst` files for each module; autosummary will generate them automatically during `make docs`.
-- If you remove or rename modules, update both the `__init__.py` imports and the API Reference list in `docs/index.md`.
+- If you remove or rename modules, update the `__init__.py` imports and check the package's generated drill-down navigation. Update the top-level list only when its packages change.
 - You may delete stale `.rst` files in `_autosummary` if they are no longer referenced.
 - For fixed numeric identifier types (for example `*ID` classes under `src/gabm/abm/attributes/`), prefer enum-backed in-class declarations (e.g., `UNKNOWN = 0`, `PRIMARY = 1`, ...) instead of post-class constant assignment. With `autodoc_member_order = "bysource"` in `docs/conf.py`, this keeps autosummary member lists in declaration/numeric order.
 
