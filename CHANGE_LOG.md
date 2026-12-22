@@ -3,6 +3,8 @@
 A summary of changes are documented in this file.
 
 ## [Unreleased]
+
+## [0.8.0] 2026-12-22
 - **Categorical attribute descriptions.** Defined explicit ID-to-description
   catalogs and construct the default education, employment, gender, health,
   income, region, and wealth maps from them. Existing numeric IDs and
