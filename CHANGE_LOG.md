@@ -3,6 +3,8 @@
 A summary of changes are documented in this file.
 
 ## [Unreleased]
+
+## [0.9.0] 2026-12-23
 - **Breaking: removed empty core environment module.**
   `gabm.core.environment` was a docstring-only placeholder and can no longer be
   imported. The simulation environment remains in `gabm.abm.environment`.
