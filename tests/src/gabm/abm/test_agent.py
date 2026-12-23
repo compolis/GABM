@@ -355,6 +355,22 @@ def test_citizen_creation():
     environment = Nation(2026, name="Earth")
     c = Citizen(CitizenID(7), nation=environment)
     assert isinstance(c, Person)
+    assert not hasattr(c, "region_id")
+
+
+def test_citizen_removed_region_argument_does_not_shift_positionals():
+    environment = Nation()
+    with pytest.raises(TypeError, match="region_id"):
+        Citizen(CitizenID(8), environment, region_id=1)
+    with pytest.raises(TypeError):
+        Citizen(CitizenID(8), environment, *([None] * 11), 1)
+
+    citizen = Citizen(
+        CitizenID(9), environment, name="Test",
+        education_id=1, ethnicity_id=2, employment_id=3, income_id=4,
+    )
+    assert (citizen.education_id, citizen.ethnicity_id,
+            citizen.employment_id, citizen.income_id) == (1, 2, 3, 4)
 
 # --- Communication Tests (basic) ---
 def test_person_communicate_with_llm():

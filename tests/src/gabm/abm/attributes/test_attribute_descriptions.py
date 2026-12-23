@@ -5,7 +5,6 @@ import pytest
 from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
 from gabm.abm.attributes.employment import EMPLOYMENT_DESCRIPTIONS, EmploymentID, EmploymentMap
 from gabm.abm.attributes.gender import GenderID
-from gabm.abm.attributes.region import REGION_DESCRIPTIONS, RegionID, RegionMap
 
 
 @pytest.mark.parametrize(
@@ -16,12 +15,6 @@ from gabm.abm.attributes.region import REGION_DESCRIPTIONS, RegionID, RegionMap
             ("EMPLOYED_PART_TIME", "employed part time"), ("UNEMPLOYED", "unemployed"),
             ("STUDENT", "student"), ("RETIRED", "retired"),
             ("ECONOMICALLY_INACTIVE", "economically inactive"),
-        ]),
-        (RegionID, REGION_DESCRIPTIONS, RegionMap, [
-            ("UNKNOWN", "unknown"), ("NORTH_WEST", "north-west"), ("NORTH", "north"),
-            ("NORTH_EAST", "north-east"), ("WEST", "west"), ("CENTRAL", "central"),
-            ("EAST", "east"), ("SOUTH_WEST", "south-west"), ("SOUTH", "south"),
-            ("SOUTH_EAST", "south-east"),
         ]),
     ],
 )

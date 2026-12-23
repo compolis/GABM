@@ -14,7 +14,6 @@ from gabm.abm.attributes.gender import GENDER_DESCRIPTIONS, GenderID
 from gabm.abm.attributes.interest import InterestTopicID, InterestValue, InterestValueMap, Interest
 from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionValueMap, Opinion
 from gabm.abm.group import Group
-from gabm.abm.attributes.region import RegionMap
 from gabm.abm.attribute import GABMAttributeID
 from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
 from gabm.abm.attributes.employment import EmploymentMap
@@ -250,8 +249,6 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
             A group of Person agents representing the citizens of the nation.
         visitors (Group):
             A group of Person agents representing the visitors in the nation.
-        region_map (UKRegionMap):
-            A UKRegionMap instance for region attribute lookups.
         education_descriptions (Mapping):
             Education IDs mapped directly to descriptions.
         employment_map (SurveyEmploymentMap):
@@ -266,8 +263,7 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
     def __init__(self: "Nation[EducationID, IncomeID]", year: int = 2026, name: str = "Earth",
         gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
-        opinions: Dict[OpinionTopicID, OpinionValue] = None,
-        region_map: RegionMap = None,
+        opinions: Dict[OpinionTopicID, OpinionValue] = None, *,
         education_descriptions: None = None,
         employment_map: EmploymentMap = None,
         income_descriptions: None = None): ...
@@ -276,8 +272,7 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
     def __init__(self: "Nation[EducationIDType, IncomeID]", year: int = 2026, name: str = "Earth",
         gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
-        opinions: Dict[OpinionTopicID, OpinionValue] = None,
-        region_map: RegionMap = None, *,
+        opinions: Dict[OpinionTopicID, OpinionValue] = None, *,
         education_descriptions: Mapping[EducationIDType, str],
         employment_map: EmploymentMap = None,
         income_descriptions: None = None): ...
@@ -286,18 +281,16 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
     def __init__(self: "Nation[EducationID, IncomeIDType]", year: int = 2026, name: str = "Earth",
         gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
-        opinions: Dict[OpinionTopicID, OpinionValue] = None,
-        region_map: RegionMap = None,
+        opinions: Dict[OpinionTopicID, OpinionValue] = None, *,
         education_descriptions: None = None,
-        employment_map: EmploymentMap = None, *,
+        employment_map: EmploymentMap = None,
         income_descriptions: Mapping[IncomeIDType, str]): ...
 
     @overload
     def __init__(self: "Nation[EducationIDType, IncomeIDType]", year: int = 2026, name: str = "Earth",
         gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
-        opinions: Dict[OpinionTopicID, OpinionValue] = None,
-        region_map: RegionMap = None, *,
+        opinions: Dict[OpinionTopicID, OpinionValue] = None, *,
         education_descriptions: Mapping[EducationIDType, str],
         employment_map: EmploymentMap = None,
         income_descriptions: Mapping[IncomeIDType, str]): ...
@@ -305,8 +298,7 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
     def __init__(self, year: int = 2026, name: str = "Earth",
         gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
-        opinions: Dict[OpinionTopicID, OpinionValue] = None,
-        region_map: RegionMap = None,
+        opinions: Dict[OpinionTopicID, OpinionValue] = None, *,
         education_descriptions: Mapping[EducationIDType, str] | None = None,
         employment_map: EmploymentMap = None,
         income_descriptions: Mapping[IncomeIDType, str] | None = None):
@@ -319,8 +311,6 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
                 A dictionary of interests in the nation.
             gender_descriptions (Mapping[GenderID, str]):
                 Gender descriptions retained by reference if supplied.
-            region_map (RegionMap):
-                A RegionMap instance for region attribute lookups.
             education_descriptions (Mapping):
                 Education IDs mapped to descriptions. Supplied mappings are
                 retained by reference; defaults are copied per nation.
@@ -338,7 +328,6 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
             interests=interests,
             opinions=opinions,
         )
-        self.region_map = region_map if region_map is not None else RegionMap()
         if education_descriptions is None:
             education_descriptions = cast(
                 Mapping[EducationIDType, str], EDUCATION_DESCRIPTIONS.copy()

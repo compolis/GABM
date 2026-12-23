@@ -518,9 +518,9 @@ When adding or changing a fixed categorical attribute:
   dictionaries directly:
   `Environment` accepts `gender_descriptions`, while `Nation` also accepts
   `education_descriptions` and `income_descriptions` and preserves their
-  independent ID types. Other categorical attributes currently
-  construct default maps from their dictionaries and specialize
-  `GABMAttributeMap` with the matching ID and attribute types.
+  independent ID types. Employment currently constructs a default map from
+  its dictionary and specializes `GABMAttributeMap` with the matching ID and
+  attribute types. Applications define their own region codebooks.
 - Update the tests to check the declared IDs, description coverage and
   ordering, description lookups, and separation from other ID types. Preserve existing
   descriptions and undefined-ID behavior unless a behavior change is intended.

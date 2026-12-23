@@ -22,7 +22,6 @@ from gabm.core.id import GABMID
 from gabm.abm.attributes.gender import GenderID
 from gabm.abm.attributes.interest import InterestTopicID, InterestTopic, Interest, InterestValue, InterestValueMap
 from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionValueMap, Opinion
-from gabm.abm.attributes.region import RegionID, RegionMap
 from gabm.abm.attributes.education import EducationID
 from gabm.abm.attributes.employment import EmploymentID, EmploymentMap
 from gabm.abm.attributes.health import HealthID
@@ -1264,8 +1263,6 @@ class Citizen(Person):
         Inherits all attributes from :class:`Person`.
 
     Attributes:
-        region_id (RegionID):
-            The agent's region, represented as a RegionID.
         education_id (EducationID):
             The agent's education level, represented as an EducationID.
         ethnicity_id (EthnicityID):
@@ -1287,8 +1284,7 @@ class Citizen(Person):
         opinions: dict = None,
         interests: dict = None,
         ons_male_file: Path = None,
-        ons_female_file: Path = None,
-        region_id: int = None,
+        ons_female_file: Path = None, *,
         education_id: int = None,
         ethnicity_id: int = None,
         employment_id: int = None,
@@ -1325,8 +1321,6 @@ class Citizen(Person):
                 Optional path to ONS male names CSV used for auto-naming.
             ons_female_file (Path):
                 Optional path to ONS female names CSV used for auto-naming.
-            region_id (RegionID):
-                The Id RegionID.
             education_id (EducationID):
                 The agent's education level, represented as an EducationID.
             ethnicity_id (EthnicityID):
@@ -1343,7 +1337,6 @@ class Citizen(Person):
             traits=traits, interests=interests, opinions=opinions,
             ons_male_file=ons_male_file,
             ons_female_file=ons_female_file)
-        self.region_id=region_id
         self.education_id=education_id
         self.ethnicity_id=ethnicity_id
         self.employment_id=employment_id

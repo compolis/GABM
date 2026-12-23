@@ -409,6 +409,9 @@ codebooks as `education_descriptions` and `income_descriptions`. Health and
 wealth descriptions can be looked up directly in `HEALTH_DESCRIPTIONS` and
 `WEALTH_DESCRIPTIONS` respectively.
 
+Regions are application-specific: define region identifiers, descriptions and
+citizen fields in the application rather than using a generic GABM codebook.
+
 `Person` checks that a non-`None` gender ID is present during construction.
 If the mapping later loses that ID, `get_gender()` falls back to the ID's string;
 for `None`, it returns `"none"`. Gender descriptions still influence name

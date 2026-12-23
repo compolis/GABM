@@ -3,6 +3,11 @@
 A summary of changes are documented in this file.
 
 ## [Unreleased]
+- **Breaking: application-owned regions.** Removed the generic
+  `gabm.abm.attributes.region` codebook, `Nation.region_map`, and
+  `Citizen.region_id`. Applications can define their own region identifiers,
+  descriptions and citizen fields. Parameters after the removed positional
+  slots in `Nation` and `Citizen` must now be passed by keyword.
 - **Breaking: health and wealth descriptions.** Removed `Health`, `HealthMap`,
   `Wealth` and `WealthMap`, including the `wealth_map` compatibility property.
   Look up `HealthID` and `WealthID` directly in `HEALTH_DESCRIPTIONS` and

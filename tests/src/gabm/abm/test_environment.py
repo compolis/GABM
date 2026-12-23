@@ -100,10 +100,18 @@ def test_nation_education_default_descriptions_are_independent():
     assert first.education_descriptions is not second.education_descriptions
     assert first.education_descriptions[EducationID.PRIMARY] == "primary"
     assert not hasattr(first, "education_map")
+    assert not hasattr(first, "region_map")
     with pytest.raises(KeyError):
         first.education_descriptions[EducationID(999)]
     with pytest.raises(KeyError):
         first.education_descriptions[SurveyEducationID.UNKNOWN]
+
+
+def test_nation_removed_region_argument_does_not_shift_positionals():
+    with pytest.raises(TypeError):
+        Nation(2026, "Earth", None, None, None, {"region": "legacy"})
+    with pytest.raises(TypeError, match="region_map"):
+        Nation(region_map={})
 
 
 def test_nation_custom_education_descriptions_remain_live():
