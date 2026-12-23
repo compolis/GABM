@@ -3,6 +3,14 @@
 A summary of changes are documented in this file.
 
 ## [Unreleased]
+- **Breaking: opinion state and descriptions.** Removed `OpinionTopic`,
+  `OpinionValue` and `OpinionValueMap`. Construct an opinion as
+  `Opinion(topic_id, value)` and keep topic metadata and value-description
+  mappings separately. `get_description(mapping)` uses exact lookup and returns
+  `None` for an undescribed value; mappings do not validate or restrict values.
+  `Person.add_opinion` now accepts only the opinion, and `set_opinion` accepts a
+  numeric value. Integer and fractional values are supported. Historical
+  pickles of removed classes or the previous opinion state need migration.
 - **Breaking: application-owned regions.** Removed the generic
   `gabm.abm.attributes.region` codebook, `Nation.region_map`, and
   `Citizen.region_id`. Applications can define their own region identifiers,

@@ -20,7 +20,7 @@ from gabm.abm.environment import Environment, Nation
 from gabm.abm.agent import Agent, Person
 from gabm.abm.group import Group, OpinionGroup
 from gabm.abm.attributes.gender import GenderID
-from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionValueMap, OpinionTopic, Opinion
+from gabm.abm.attributes.opinion import OpinionTopicID, Opinion
 from gabm.io.read_data import read_api_keys
 
 
@@ -47,60 +47,12 @@ def run_example():
     negative_opinion_topic_id = OpinionTopicID(0)
     neutral_opinion_topic_id = OpinionTopicID(1)
     positive_opinion_topic_id = OpinionTopicID(2)
-    # Define opinion topics
-    negative_opinion_topic = OpinionTopic(negative_opinion_topic_id, "negative", "A negative opinion.")
-    neutral_opinion_topic = OpinionTopic(neutral_opinion_topic_id, "neutral", "A neutral opinion.")
-    positive_opinion_topic = OpinionTopic(positive_opinion_topic_id, "positive", "A positive opinion.")
-    # Add topics to environment
-    env.opinions = {
-        negative_opinion_topic_id: negative_opinion_topic,
-        neutral_opinion_topic_id: neutral_opinion_topic,
-        positive_opinion_topic_id: positive_opinion_topic
-    }
-    # Define opinion values for each topic
-    env.opinion_values = {
-        negative_opinion_topic_id: {
-            OpinionValue(negative_opinion_topic_id, -2, "Strongly negative"),
-            OpinionValue(negative_opinion_topic_id, -1, "Negative"),
-            OpinionValue(negative_opinion_topic_id, 0, "Neutral"),
-            OpinionValue(negative_opinion_topic_id, 1, "Positive"),
-            OpinionValue(negative_opinion_topic_id, 2, "Strongly positive")
-        },
-        neutral_opinion_topic_id: {
-            OpinionValue(neutral_opinion_topic_id, -2, "Strongly negative"),
-            OpinionValue(neutral_opinion_topic_id, -1, "Negative"),
-            OpinionValue(neutral_opinion_topic_id, 0, "Neutral"),
-            OpinionValue(neutral_opinion_topic_id, 1, "Positive"),
-            OpinionValue(neutral_opinion_topic_id, 2, "Strongly positive")
-        },
-        positive_opinion_topic_id: {
-            OpinionValue(positive_opinion_topic_id, -2, "Strongly negative"),
-            OpinionValue(positive_opinion_topic_id, -1, "Negative"),
-            OpinionValue(positive_opinion_topic_id, 0, "Neutral"),
-            OpinionValue(positive_opinion_topic_id, 1, "Positive"),
-            OpinionValue(positive_opinion_topic_id, 2, "Strongly positive")
-        }
-    }
-    # Define opinion values for easy access
-    env.opinion_value_map = {}
-    for topic_id, values in env.opinion_values.items():
-        for value in values:
-            env.opinion_value_map[value.opinion_topic_id] = value
     # Create negative agents
     negative = env.groups_active[0] = Group(0, "Negative")
     negative_opinions = {
-        negative_opinion_topic_id: Opinion(
-            negative_opinion_topic_id,
-            OpinionValueMap({negative_opinion_topic_id: OpinionValue(negative_opinion_topic_id, 2, "Strongly positive")}),
-            2),
-        neutral_opinion_topic_id: Opinion(
-            neutral_opinion_topic_id,
-            OpinionValueMap({neutral_opinion_topic_id: OpinionValue(neutral_opinion_topic_id, 0, "Neutral")}),
-            0),
-        positive_opinion_topic_id: Opinion(
-            positive_opinion_topic_id,
-            OpinionValueMap({positive_opinion_topic_id: OpinionValue(positive_opinion_topic_id, -2, "Strongly negative")}),
-            -2)
+        negative_opinion_topic_id: Opinion(negative_opinion_topic_id, 2),
+        neutral_opinion_topic_id: Opinion(neutral_opinion_topic_id, 0),
+        positive_opinion_topic_id: Opinion(positive_opinion_topic_id, -2),
     }
     for agent_id in range(n_negative):
         person = Person(
@@ -112,18 +64,9 @@ def run_example():
     # Create positive agents
     positive = env.groups_active[1] = Group(1, "Positive")
     positive_opinions = {
-        negative_opinion_topic_id: Opinion(
-            negative_opinion_topic_id,
-            OpinionValueMap({negative_opinion_topic_id: OpinionValue(negative_opinion_topic_id, -2, "Strongly negative")}),
-            -2),
-        neutral_opinion_topic_id: Opinion(
-            neutral_opinion_topic_id,
-            OpinionValueMap({neutral_opinion_topic_id: OpinionValue(neutral_opinion_topic_id, 0, "Neutral")}),
-            0),
-        positive_opinion_topic_id: Opinion(
-            positive_opinion_topic_id,
-            OpinionValueMap({positive_opinion_topic_id: OpinionValue(positive_opinion_topic_id, 2, "Strongly positive")}),
-            2)
+        negative_opinion_topic_id: Opinion(negative_opinion_topic_id, -2),
+        neutral_opinion_topic_id: Opinion(neutral_opinion_topic_id, 0),
+        positive_opinion_topic_id: Opinion(positive_opinion_topic_id, 2),
     }
     for agent_id in range(n_negative, n_negative + n_positive):
         person = Person(
@@ -135,18 +78,9 @@ def run_example():
     # Create neutral agents
     neutral = env.groups_active[2] = Group(2, "Neutral")
     neutral_opinions = {
-        negative_opinion_topic_id: Opinion(
-            negative_opinion_topic_id,
-            OpinionValueMap({negative_opinion_topic_id: OpinionValue(negative_opinion_topic_id, 0, "Neutral")}),
-            0),
-        neutral_opinion_topic_id: Opinion(
-            neutral_opinion_topic_id,
-            OpinionValueMap({neutral_opinion_topic_id: OpinionValue(neutral_opinion_topic_id, 2, "Strongly positive")}),
-            2),
-        positive_opinion_topic_id: Opinion(
-            positive_opinion_topic_id,
-            OpinionValueMap({positive_opinion_topic_id: OpinionValue(positive_opinion_topic_id, 0, "Neutral")}),
-            0)
+        negative_opinion_topic_id: Opinion(negative_opinion_topic_id, 0),
+        neutral_opinion_topic_id: Opinion(neutral_opinion_topic_id, 2),
+        positive_opinion_topic_id: Opinion(positive_opinion_topic_id, 0),
     }
     for agent_id in range(n_negative + n_positive, n_negative + n_positive + n_neutral):
         person = Person(

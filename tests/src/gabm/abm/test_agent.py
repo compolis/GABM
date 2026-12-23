@@ -10,7 +10,9 @@ from pathlib import Path
 # Local imports
 from gabm.abm.environment import Environment, Nation
 from gabm.abm.agent import AgentID, Agent, PersonID, Person, CitizenID, Citizen
+from gabm.abm.group import Group, GroupID
 from gabm.abm.attributes.gender import GenderID
+from gabm.abm.attributes.opinion import Opinion, OpinionTopicID
 
 # --- AgentID Tests ---
 def test_agent_id_str_and_repr():
@@ -62,31 +64,50 @@ def test_person_age_and_gender():
     person2 = Person(PersonID(4), environment=environment, year_of_birth=None, gender_id=GenderID.MALE)
     assert person2.get_age() == 18
     assert person2.get_gender() == "male"
-    # Minimal mock Opinion and OpinionTopicID
-    class DummyOpinion:
-        def __init__(self, value):
-            self.value = value
-            self.opinion_id = "topic1"
-            self.opinion_values = None
-    opinions = {"topic1": DummyOpinion(5)}
+    topic = OpinionTopicID(1)
+    opinions = {topic: Opinion(topic, 5)}
     person = Person(PersonID(5), environment=environment, year_of_birth=None, gender_id=None, opinions=opinions)
     # Deep copy check
-    assert person.opinions["topic1"] is not opinions["topic1"]
+    assert person.opinions[topic] is not opinions[topic]
     # get_opinion
-    assert person.get_opinion("topic1").value == 5
+    assert person.get_opinion(topic).value == 5
     # add_opinion
-    new_op = DummyOpinion(7)
-    person.add_opinion(new_op, 7)
-    assert person.opinions["topic1"].value == 7
+    new_op = Opinion(topic, 7)
+    person.add_opinion(new_op)
+    assert person.opinions[topic].value == 7
+    person.set_opinion(topic, 1.5)
+    assert new_op.value == 1.5
+    assert opinions[topic].value == 5
     # set_opinion (should raise for non-existent)
     with pytest.raises(ValueError):
-        person.set_opinion("notopic", 1)
+        person.set_opinion(OpinionTopicID(999), 1)
     # get_opinion_profile (no opinions)
     person2 = Person(PersonID(6), environment=environment, year_of_birth=None, gender_id=None)
     assert person2.get_opinion_profile() == "I have no opinions."
     # get_self_description
     desc = person.get_self_description()
     assert "years old" in desc
+
+
+def test_communication_averages_opinions_with_existing_rounding():
+    environment = Environment()
+    topic = OpinionTopicID(10)
+    only_other = OpinionTopicID(11)
+    neutral = Person(PersonID(10), environment, 2000, None, name="Neutral person",
+                     opinions={topic: Opinion(topic, 1)})
+    other = Person(PersonID(11), environment, 2000, None, name="Other person",
+                   opinions={topic: Opinion(topic, 2), only_other: Opinion(only_other, 3)})
+    group = Group(GroupID(1), "Neutral")
+    group.add_member(neutral)
+    environment.groups_active[group.id] = group
+    environment.agents_active[other.id] = other
+
+    neutral.communicate(other.id)
+
+    assert neutral.get_opinion(topic).value == 2  # round(1.5)
+    assert neutral.get_opinion(only_other).value == 2  # round(3 / 2)
+    assert other.get_opinion(topic).value == 2
+    assert other.get_opinion(only_other).value == 3
 
 
 def test_person_gender_descriptions_validation_and_fallback():

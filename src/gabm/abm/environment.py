@@ -12,7 +12,7 @@ from datetime import date, timedelta
 from gabm.abm.agent import Agent
 from gabm.abm.attributes.gender import GENDER_DESCRIPTIONS, GenderID
 from gabm.abm.attributes.interest import InterestTopicID, InterestValue, InterestValueMap, Interest
-from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionValueMap, Opinion
+from gabm.abm.attributes.opinion import OpinionTopicID, Opinion
 from gabm.abm.group import Group
 from gabm.abm.attribute import GABMAttributeID
 from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
@@ -42,16 +42,16 @@ class Environment():
         interests (Dict[InterestTopicID, InterestValue]):
             A dictionary of interests.
             The key is an InterestTopicID, the value is an InterestValue object.
-        opinions (Dict[OpinionTopicID, OpinionValue]):
+        opinions (Dict[OpinionTopicID, Opinion]):
             A dictionary of opinions.
-            The key is an OpinionTopicID, the value is an OpinionValue object.
+            The key is an OpinionTopicID, the value is an Opinion object.
     """
 
     def __init__(self, year: int = 2026, name: str = "Earth",
         current_date: date = None,
         gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
-        opinions: Dict[OpinionTopicID, OpinionValue] = None):
+        opinions: Dict[OpinionTopicID, Opinion] = None):
         """
         Initialize.
 
@@ -68,8 +68,8 @@ class Environment():
             interests (Dict[InterestTopicID, InterestValue]):
                 A dictionary of interests, where the key is an InterestTopicID and the value is an InterestValue object.
                 This allows the environment to have an overview of interests of Persons and InterestGroups.
-            opinions (Dict[OpinionTopicID, OpinionValue]):
-                A dictionary of opinions, where the key is an OpinionTopicID and the value is an OpinionValue object.
+            opinions (Dict[OpinionTopicID, Opinion]):
+                A dictionary of opinions, keyed by OpinionTopicID.
                 This allows the environment to have an overview of opinions of Persons and OpinionatedGroups.
             
         """
@@ -263,7 +263,7 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
     def __init__(self: "Nation[EducationID, IncomeID]", year: int = 2026, name: str = "Earth",
         gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
-        opinions: Dict[OpinionTopicID, OpinionValue] = None, *,
+        opinions: Dict[OpinionTopicID, Opinion] = None, *,
         education_descriptions: None = None,
         employment_map: EmploymentMap = None,
         income_descriptions: None = None): ...
@@ -272,7 +272,7 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
     def __init__(self: "Nation[EducationIDType, IncomeID]", year: int = 2026, name: str = "Earth",
         gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
-        opinions: Dict[OpinionTopicID, OpinionValue] = None, *,
+        opinions: Dict[OpinionTopicID, Opinion] = None, *,
         education_descriptions: Mapping[EducationIDType, str],
         employment_map: EmploymentMap = None,
         income_descriptions: None = None): ...
@@ -281,7 +281,7 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
     def __init__(self: "Nation[EducationID, IncomeIDType]", year: int = 2026, name: str = "Earth",
         gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
-        opinions: Dict[OpinionTopicID, OpinionValue] = None, *,
+        opinions: Dict[OpinionTopicID, Opinion] = None, *,
         education_descriptions: None = None,
         employment_map: EmploymentMap = None,
         income_descriptions: Mapping[IncomeIDType, str]): ...
@@ -290,7 +290,7 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
     def __init__(self: "Nation[EducationIDType, IncomeIDType]", year: int = 2026, name: str = "Earth",
         gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
-        opinions: Dict[OpinionTopicID, OpinionValue] = None, *,
+        opinions: Dict[OpinionTopicID, Opinion] = None, *,
         education_descriptions: Mapping[EducationIDType, str],
         employment_map: EmploymentMap = None,
         income_descriptions: Mapping[IncomeIDType, str]): ...
@@ -298,7 +298,7 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
     def __init__(self, year: int = 2026, name: str = "Earth",
         gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
-        opinions: Dict[OpinionTopicID, OpinionValue] = None, *,
+        opinions: Dict[OpinionTopicID, Opinion] = None, *,
         education_descriptions: Mapping[EducationIDType, str] | None = None,
         employment_map: EmploymentMap = None,
         income_descriptions: Mapping[IncomeIDType, str] | None = None):

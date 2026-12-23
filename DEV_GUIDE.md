@@ -31,6 +31,33 @@ The GABM developer guide provides guidance for developers and maintainers.
 
 Please follow the [Developer Quick Start Guide](DEV_QUICKSTART.md) to get set up to contribute as a developer.
 
+### Opinion state and descriptions
+
+`OpinionTopicID` identifies the topic; `Opinion` holds its current numeric
+value. Keep topic names and descriptions separately, and pass an optional
+value-description mapping when rendering an opinion:
+
+```python
+from gabm.abm.attributes.opinion import Opinion, OpinionTopicID
+
+topic_id = OpinionTopicID(1)
+topic_descriptions = {topic_id: "Support for a proposal"}
+value_descriptions = {-1: "oppose", 0: "neutral", 1: "support"}
+opinion = Opinion(topic_id, 0.5)
+assert opinion.get_description(value_descriptions) is None
+opinion.set_value(1)
+assert opinion.get_description(value_descriptions) == "support"
+```
+
+Mappings describe exact values; they do not validate or constrain opinion
+updates. Previously, constructible `OpinionTopic`, `OpinionValue`, and
+`OpinionValueMap` wrappers were removed. Replace
+`Opinion(topic_id, opinion_values, value)` with `Opinion(topic_id, value)`,
+and `person.add_opinion(opinion, value)` with `person.add_opinion(opinion)`.
+`person.set_opinion(topic_id, value)` now takes a numeric value. Existing
+pickles containing removed wrappers or the old `Opinion` layout require
+migration; there is no compatibility adapter.
+
 
 ## Hosted Documentation
 

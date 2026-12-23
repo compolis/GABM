@@ -16,7 +16,7 @@ from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
 from gabm.abm.attributes.gender import GENDER_DESCRIPTIONS, GenderID
 from gabm.abm.attributes.income import INCOME_DESCRIPTIONS, IncomeID
 from gabm.abm.group import GroupID, Group
-from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionValueMap, Opinion
+from gabm.abm.attributes.opinion import OpinionTopicID, Opinion
 from gabm.abm.attributes.interest import InterestTopicID, InterestValue, InterestValueMap, Interest
 from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
 
@@ -191,9 +191,7 @@ def test_environment_creation_and_opinions():
     Test the creation of an Environment and its opinions.
     """
     tid = OpinionTopicID(0)
-    val = OpinionValue(tid, 1, "Agree")
-    values = OpinionValueMap({tid: val})
-    opinion = Opinion(tid, values, 1)
+    opinion = Opinion(tid, 1)
     opinions = {tid: opinion}
     oenv = Environment(year=2024, opinions=opinions)
     assert oenv.year == 2024
@@ -209,9 +207,7 @@ def test_nation_creation_and_str():
     Test the creation of a Nation and its string representation.
     """
     tid = OpinionTopicID(1)
-    val = OpinionValue(tid, 2, "Strongly Agree")
-    values = OpinionValueMap({tid: val})
-    opinion = Opinion(tid, values, 2)
+    opinion = Opinion(tid, 2)
     opinions = {tid: opinion}
     nation = Nation(year=2023, name="UK", opinions=opinions)
     assert nation.opinions[tid] == opinion

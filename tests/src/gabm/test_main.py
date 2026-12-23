@@ -2,7 +2,20 @@
 Tests for mode resolution logic in gabm.__main__.
 """
 
+import random
+
 from gabm import __main__ as main_mod
+
+
+def test_classic_example_runs_and_writes_opinion_plots(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    state = random.getstate()
+    try:
+        main_mod.run_example()
+    finally:
+        random.setstate(state)
+    for topic in ("negative", "neutral", "positive"):
+        assert (tmp_path / "data" / "output" / f"opinions_{topic}.png").is_file()
 
 
 def test_resolve_effective_mode_explicit_example():

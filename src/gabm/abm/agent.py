@@ -21,7 +21,7 @@ from datetime import date
 from gabm.core.id import GABMID
 from gabm.abm.attributes.gender import GenderID
 from gabm.abm.attributes.interest import InterestTopicID, InterestTopic, Interest, InterestValue, InterestValueMap
-from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionValueMap, Opinion
+from gabm.abm.attributes.opinion import OpinionTopicID, Opinion
 from gabm.abm.attributes.education import EducationID
 from gabm.abm.attributes.employment import EmploymentID, EmploymentMap
 from gabm.abm.attributes.health import HealthID
@@ -993,16 +993,14 @@ class Person(Agent):
         self.interests[interest.interest_id] = interest
         self.interests[interest.interest_id].value = value
 
-    def add_opinion(self, opinion: 'Opinion', value: OpinionValue):
+    def add_opinion(self, opinion: 'Opinion'):
         """
         Add opinion to opinions.
 
         Args:
             opinion: The Opinion to add.
-            value: The OpinionValue to add for the opinion.
         """
-        self.opinions[opinion.opinion_id] = opinion
-        self.opinions[opinion.opinion_id].value = value
+        self.opinions[opinion.id] = opinion
 
     def set_interest(self, interest_id: InterestTopicID, value: InterestValue):
         """
@@ -1021,7 +1019,7 @@ class Person(Agent):
         else:
             self.interests[interest_id].value = value
 
-    def set_opinion(self, opinion_id: OpinionTopicID, value: OpinionValue):
+    def set_opinion(self, opinion_id: OpinionTopicID, value: int | float):
         """
         Set an opinion value.
 
@@ -1031,12 +1029,11 @@ class Person(Agent):
         """
         if opinion_id not in self.opinions:
             message = (f"Attempting to set opinion value for non-existent opinion ID {opinion_id}. "
-                       f"Valid opinion IDs are: {list(self.opinions.keys())}. "
-                       f"Adding new opinion with value {value}.")
+                       f"Valid opinion IDs are: {list(self.opinions.keys())}.")
             logging.warning(message)
             raise ValueError(message)
         else:
-            self.opinions[opinion_id].value = value
+            self.opinions[opinion_id].set_value(value)
 
     def get_interest_profile(self) -> str:
         """
@@ -1122,15 +1119,7 @@ class Person(Agent):
                 self_val = self_opinion.value if self_opinion is not None else 0
                 other_val = other_opinion.value if other_opinion is not None else 0
                 avg_value = int(round((self_val + other_val) / 2))
-                # Use self's opinion_values if available, else other's, else None
-                opinion_values = None
-                if self_opinion is not None:
-                    opinion_values = self_opinion.opinion_values
-                elif other_opinion is not None:
-                    opinion_values = other_opinion.opinion_values
-                else:
-                    opinion_values = None
-                avg_opinions[topic] = Opinion(topic, opinion_values, avg_value)
+                avg_opinions[topic] = Opinion(topic, avg_value)
             if self_in_neutral:
                 self.opinions = {topic: opinion for topic, opinion in avg_opinions.items()}
                 logging.info(f"{self} is in the Neutral group, so opinion is updated to the average of { {k: v.value for k, v in avg_opinions.items()} }")
