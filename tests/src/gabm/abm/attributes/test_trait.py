@@ -1,99 +1,85 @@
-"""
-Tests for trait module.
-"""
+"""Tests for trait topics, descriptions and state."""
 
+import random
 
-# Third-party imports
 import pytest
-# Local imports
-from gabm.abm.attributes.trait import TraitTopicID, TraitTopic, TraitValue, TraitValueMap, Trait
+
 from gabm.abm.attributes.gender import GenderID
+from gabm.abm.attributes.trait import (
+    TRAIT_TOPIC_DESCRIPTIONS,
+    TRAIT_TOPIC_NAMES,
+    TRAIT_VALUE_DESCRIPTIONS,
+    Trait,
+    TraitTopicID,
+)
 from gabm.core.id import GABMID
 
+
 def test_trait_topic_id():
-    """
-    Test the TraitTopicID class.
-    """
-    itid0 = TraitTopicID(0)
-    itid1 = TraitTopicID(1)
-    itid00 = TraitTopicID(0)
-    gid0 = GenderID(0)
-    gabmid0 = GABMID(0)
-    assert str(itid0) == "TraitTopicID(0)"
-    assert itid0 == itid00
-    assert itid0 != itid1
-    assert itid0 != gid0
-    assert itid0 != gabmid0
-
-def test_trait_topic():
-    """
-    Test the TraitTopic class.
-    """
-    tid = TraitTopicID(0)
-    tt = TraitTopic(tid, "neuroticism", "A neuroticism trait.")
-    assert tt.id == tid
-    assert tt.trait_topic == "neuroticism"
-    assert tt.description == "A neuroticism trait."
-    assert "TraitTopic" in str(tt)
-    assert "TraitTopic" in repr(tt)
+    topic = TraitTopicID(0)
+    assert str(topic) == "TraitTopicID(0)"
+    assert topic == TraitTopicID(0)
+    assert topic != TraitTopicID(1)
+    assert topic != GenderID(0)
+    assert topic != GABMID(0)
 
 
-def test_trait_topic_default_topics():
-    """Test default Big Five trait topic catalog."""
-    topics = TraitTopic.default_topics()
-
-    assert len(topics) == 5
-    assert [topic_id.id for topic_id in topics.keys()] == [0, 1, 2, 3, 4]
-    assert topics[TraitTopicID(0)].trait_topic == "Openness to experience"
-    assert topics[TraitTopicID(4)].trait_topic == "Neuroticism"
-
-def test_trait_value():
-    """
-    Test the TraitValue class.
-    """
-    tid = TraitTopicID(0)
-    tv = TraitValue(tid, 2, "very high")
-    assert tv.trait_topic_id == tid
-    assert tv.value == 2
-    assert tv.description == "very high"
-    assert "TraitValue" in str(tv)
-    assert "TraitValue" in repr(tv)
-
-def test_trait_value_map():
-    """
-    Test the TraitValueMap class.
-    """
-    tid = TraitTopicID(0)
-    tv = TraitValue(tid, 2, "very high")
-    values = TraitValueMap({tid: tv})
-    assert values.values[tid] == tv
-    assert "TraitValueMap" in str(values)
-
-def test_trait():
-    """
-    Test the Trait class.
-    """
-    tid = TraitTopicID(0)
-    tv = TraitValue(tid, 2, "very high")
-    tvm = TraitValueMap({tid: tv})
-    trait = Trait(tid, tvm, 2)
-    assert trait.id == tid
-    assert trait.trait_values == tvm
-    assert trait.value == 2
-    assert "Trait" in str(trait)
-    assert trait.get_description() == "very high"
-    trait2 = Trait(tid, tvm, -999)  # Value not represented for this trait topic
-    assert trait2.get_description() is None
+def test_default_topic_catalogs():
+    assert [topic.id for topic in TRAIT_TOPIC_NAMES] == [0, 1, 2, 3, 4]
+    assert list(TRAIT_TOPIC_NAMES) == list(TRAIT_TOPIC_DESCRIPTIONS)
+    assert list(TRAIT_TOPIC_NAMES.values()) == [
+        "Openness to experience", "Conscientiousness", "Extraversion",
+        "Agreeableness", "Neuroticism",
+    ]
+    assert list(TRAIT_TOPIC_DESCRIPTIONS.values()) == [
+        "A trait featuring imagination, curiosity, and broad interests.",
+        "A trait featuring organization, self-discipline, and goal-directed behavior.",
+        "A trait featuring sociability, assertiveness, and positive emotionality.",
+        "A trait featuring cooperation, trust, and empathy toward others.",
+        "A trait featuring emotional instability, anxiety, and mood variability.",
+    ]
 
 
-def test_trait_random_profile_reproducible_with_seed():
-    """Test random trait profile generation is deterministic when seeded."""
-    traits_a = Trait.random_profile(seed=2026)
-    traits_b = Trait.random_profile(seed=2026)
+def test_trait_numeric_values_and_external_descriptions():
+    trait = Trait(TraitTopicID(0), 2)
+    assert trait.get_value() == 2
+    assert trait.get_description() is None
+    assert trait.get_description(TRAIT_VALUE_DESCRIPTIONS) == "very high"
+    trait.set_value(1.5)
+    assert trait.get_description(TRAIT_VALUE_DESCRIPTIONS) is None
+    custom = {1.5: "custom"}
+    assert trait.get_description(custom) == "custom"
+    custom[1.5] = "changed"
+    assert trait.get_description(custom) == "changed"
+    trait.set_value(-9)
+    assert trait.get_value() == -9
+    assert trait.get_description(custom) is None
+    assert str(trait) == repr(trait)
 
-    sig_a = sorted((topic_id.id, trait.value) for topic_id, trait in traits_a.items())
-    sig_b = sorted((topic_id.id, trait.value) for topic_id, trait in traits_b.items())
 
-    assert sig_a == sig_b
-    assert [topic_id for topic_id, _ in sig_a] == [0, 1, 2, 3, 4]
-    assert all(value in {-2, -1, 0, 1, 2} for _, value in sig_a)
+def test_random_profile_preserves_seeded_values_and_order():
+    profile = Trait.random_profile(seed=2026)
+    assert [(topic.id, trait.value) for topic, trait in profile.items()] == [
+        (0, -2), (1, 0), (2, 2), (3, 2), (4, -2),
+    ]
+    custom = Trait.random_profile(
+        seed=42, topic_ids=[TraitTopicID(101), TraitTopicID(103)],
+        value_choices=[-4, 0, 7],
+    )
+    assert [(topic.id, trait.value) for topic, trait in custom.items()] == [
+        (101, 7), (103, -4),
+    ]
+    assert custom[TraitTopicID(101)].get_description(TRAIT_VALUE_DESCRIPTIONS) is None
+
+
+def test_random_profile_uses_global_rng_and_rejects_empty_choices():
+    state = random.getstate()
+    try:
+        random.seed(42)
+        first = [trait.value for trait in Trait.random_profile().values()]
+        random.seed(42)
+        assert [trait.value for trait in Trait.random_profile().values()] == first
+    finally:
+        random.setstate(state)
+    with pytest.raises(IndexError):
+        Trait.random_profile(seed=1, value_choices=[])

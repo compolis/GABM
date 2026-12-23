@@ -7,9 +7,8 @@ from typing import TYPE_CHECKING, assert_type
 import pytest
 
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
-from gabm.abm.attributes.education import Education, EducationID, EducationMap
-from gabm.abm.attributes.gender import Gender, GenderID
-from gabm.abm.attributes.wealth import Wealth, WealthID, WealthMap
+from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
+from gabm.abm.attributes.gender import GenderID
 
 
 class DemoAttributeID(GABMAttributeID):
@@ -21,11 +20,9 @@ class DemoAttribute(GABMAttribute):
 
 
 if TYPE_CHECKING:
-    education_map = EducationMap()
-    assert_type(education_map[EducationID.PRIMARY], Education[EducationID])
-    assert_type(education_map[EducationID.PRIMARY].id, EducationID)
-    assert_type(education_map.get(EducationID.PRIMARY), Education[EducationID] | None)
-    assert_type(Education(DemoAttributeID(1), "demo").id, DemoAttributeID)
+    demo_map = GABMAttributeMap({DemoAttributeID(1): GABMAttribute(DemoAttributeID(1), "demo")})
+    assert_type(demo_map.get(DemoAttributeID(1)), GABMAttribute[DemoAttributeID] | None)
+    assert_type(GABMAttribute(DemoAttributeID(1), "demo").id, DemoAttributeID)
 
 
 def test_attribute_map_basic_access_and_iteration():
@@ -102,26 +99,10 @@ def test_attribute_map_preserves_lookup_and_iteration_contract():
 
     values[second] = DemoAttribute(second, "two")
     assert amap[second] is values[second]
-    assert EducationMap().get(GenderID.UNKNOWN) is None
-    education_map = EducationMap()
-    gender = Gender(GenderID.FEMALE, "female")
-    education_map.add(gender)
-    assert education_map[GenderID.FEMALE] is gender
-
-
-def test_wealth_map_legacy_and_inherited_interfaces_share_storage():
-    wealth_map = WealthMap()
-    assert wealth_map[WealthID.UNKNOWN] is wealth_map.wealth_map[WealthID.UNKNOWN]
-    assert list(wealth_map) == list(wealth_map.wealth_map.values())
-
-    value = Wealth(WealthID(999), "custom")
-    wealth_map.add(value)
-    assert wealth_map.wealth_map[value.id] is value
-
-    replacement = {WealthID.UNKNOWN: Wealth(WealthID.UNKNOWN, "replacement")}
-    wealth_map.wealth_map = replacement
-    assert wealth_map[WealthID.UNKNOWN] is replacement[WealthID.UNKNOWN]
-    assert len(wealth_map) == 1
+    assert amap.get(GenderID.UNKNOWN) is None
+    other = GABMAttribute(GenderID.FEMALE, "female")
+    amap.add(other)
+    assert amap[GenderID.FEMALE] is other
 
 
 def test_undefined_enum_id_retains_existing_behavior():
@@ -131,6 +112,6 @@ def test_undefined_enum_id_retains_existing_behavior():
     assert undefined.value == 999
     assert undefined.name is None
     assert undefined not in list(EducationID)
-    assert undefined not in EducationMap()
+    assert undefined not in EDUCATION_DESCRIPTIONS
     with pytest.raises(ValueError):
         EducationID("not an integer")

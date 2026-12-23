@@ -5,7 +5,8 @@ Tests for health module.
 # Third-party imports
 import pytest
 # Local imports
-from gabm.abm.attributes.health import HealthID, Health, HealthMap
+from gabm.abm.attributes.health import HEALTH_DESCRIPTIONS, HealthID
+from gabm.abm.attributes.wealth import WealthID
 from gabm.core.id import GABMID
 
 def test_health_id():
@@ -22,23 +23,22 @@ def test_health_id():
     assert hid0 != hid1
     assert hid0 != gabmid0
 
-def test_health():
-    """
-    Test the Health class.
-    """
-    hid = HealthID(0)
-    description = "unknown"
-    health = Health(hid, description)
-    assert health.id == hid
-    assert health.description == description
-    assert str(health) == f"Health(id={hid}, description='{description}')"
-    assert repr(health) == f"Health(id={hid}, description='{description}')"
-
-def test_health_map_lookup():
-    """
-    Test the HealthMap lookup.
-    """
-    hmap = HealthMap()
-    assert isinstance(hmap._map, dict)
-    assert len(hmap._map) == 6
-    assert str(hmap._map[HealthID(1)]) == "Health(id=HealthID(1), description='very good')"
+def test_health_descriptions():
+    assert [(member.name, member.id, HEALTH_DESCRIPTIONS[member])
+            for member in HealthID] == [
+        ("UNKNOWN", 0, "unknown"),
+        ("VERY_GOOD", 1, "very good"),
+        ("GOOD", 2, "good"),
+        ("FAIR", 3, "fair"),
+        ("BAD", 4, "bad"),
+        ("VERY_BAD", 5, "very bad"),
+    ]
+    assert list(HEALTH_DESCRIPTIONS) == list(HealthID)
+    undefined = HealthID(999)
+    assert undefined.id == 999
+    assert undefined.name is None
+    assert HealthID(999) is undefined
+    with pytest.raises(KeyError):
+        HEALTH_DESCRIPTIONS[undefined]
+    with pytest.raises(KeyError):
+        HEALTH_DESCRIPTIONS[WealthID.UNKNOWN]

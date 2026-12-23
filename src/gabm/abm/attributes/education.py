@@ -1,14 +1,11 @@
 """
-Education module for GABM.
-
-For attributing education levels to people, which can influence their behavior and interactions within the simulation.
+Education attribute definitions.
 """
 
 # Standard library imports
 from enum import Enum
-from typing import TypeVar
 # Local imports
-from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
+from gabm.abm.attribute import GABMAttributeID
 
 class EducationID(GABMAttributeID, Enum):
     """
@@ -33,36 +30,3 @@ EDUCATION_DESCRIPTIONS: dict[EducationID, str] = {
     EducationID.UNIVERSITY: "university",
     EducationID.DOCTORATE: "doctorate",
 }
-
-
-EducationIDType = TypeVar("EducationIDType", bound=GABMAttributeID)
-
-
-class Education(GABMAttribute[EducationIDType]):
-    """
-    For representing education attributes.
-
-    Attributes:
-        id (EducationID): Unique identifier for the education attribute.
-        description (str): The description of the education attribute.
-    """
-    def __init__(self, education_id: EducationIDType, description: str):
-        """
-        Initialize
-        Args:
-            education_id (EducationID): The unique identifier for the education attribute.
-            description (str): The description of the education attribute.
-        """
-        super().__init__(education_id, description)
-
-class EducationMap(GABMAttributeMap[EducationID, Education[EducationID]]):
-    """
-    A mapping of EducationIDs to Education.
-
-    Defaults are defined in ``EDUCATION_DESCRIPTIONS``.
-    """
-    def __init__(self):
-        super().__init__({
-            education_id: Education(education_id, description)
-            for education_id, description in EDUCATION_DESCRIPTIONS.items()
-        })

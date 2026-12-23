@@ -1,24 +1,23 @@
 """
-Environment module for GABM.
+Environment module for simulating agents, groups, and their interactions.
 """
 
 # Standard library imports
+from collections.abc import Mapping
 import random
-from typing import Callable, Dict
+from typing import Callable, Dict, Generic, TypeVar, cast, overload
 from pathlib import Path
 from datetime import date, timedelta
 # Local imports
 from gabm.abm.agent import Agent
-from gabm.abm.attributes.gender import GenderID
+from gabm.abm.attributes.gender import GENDER_DESCRIPTIONS, GenderID
 from gabm.abm.attributes.interest import InterestTopicID, InterestValue, InterestValueMap, Interest
-from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionValueMap, Opinion
+from gabm.abm.attributes.opinion import OpinionTopicID, Opinion
 from gabm.abm.group import Group
-from gabm.abm.attributes.gender import GenderMap
-from gabm.abm.attributes.region import RegionMap
-from gabm.abm.attributes.education import EducationMap
+from gabm.abm.attribute import GABMAttributeID
+from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
 from gabm.abm.attributes.employment import EmploymentMap
-from gabm.abm.attributes.income import IncomeMap
-from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
+from gabm.abm.attributes.income import INCOME_DESCRIPTIONS, IncomeID
 
 class Environment():
     """
@@ -37,21 +36,21 @@ class Environment():
             A dictionary of active groups in the environment.
         groups_inactive (Dict[GroupID, Group]):
             A dictionary of inactive groups in the environment.
-        gender_map (GenderMap):
-            A map for gender attribute lookups.
+        gender_descriptions (Mapping[GenderID, str]):
+            Gender IDs mapped to descriptions.
         interests (Dict[InterestTopicID, InterestValue]):
             A dictionary of interests.
             The key is an InterestTopicID, the value is an InterestValue object.
-        opinions (Dict[OpinionTopicID, OpinionValue]):
+        opinions (Dict[OpinionTopicID, Opinion]):
             A dictionary of opinions.
-            The key is an OpinionTopicID, the value is an OpinionValue object.
+            The key is an OpinionTopicID, the value is an Opinion object.
     """
 
     def __init__(self, year: int = 2026, name: str = "Earth",
         current_date: date = None,
-        gender_map: GenderMap = None,
+        gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
-        opinions: Dict[OpinionTopicID, OpinionValue] = None):
+        opinions: Dict[OpinionTopicID, Opinion] = None):
         """
         Initialize.
 
@@ -62,13 +61,14 @@ class Environment():
                 Optional simulation calendar date for sub-year stepping.
             name (str):
                 The name of the environment.
-            gender_map (GenderMap):
-                A GenderMap instance for gender attribute lookups.
+            gender_descriptions (Mapping[GenderID, str]):
+                Gender descriptions. Supplied mappings remain live; defaults
+                are copied per environment.
             interests (Dict[InterestTopicID, InterestValue]):
                 A dictionary of interests, where the key is an InterestTopicID and the value is an InterestValue object.
                 This allows the environment to have an overview of interests of Persons and InterestGroups.
-            opinions (Dict[OpinionTopicID, OpinionValue]):
-                A dictionary of opinions, where the key is an OpinionTopicID and the value is an OpinionValue object.
+            opinions (Dict[OpinionTopicID, Opinion]):
+                A dictionary of opinions, keyed by OpinionTopicID.
                 This allows the environment to have an overview of opinions of Persons and OpinionatedGroups.
             
         """
@@ -82,7 +82,10 @@ class Environment():
         self.agents_inactive: Dict = {}
         self.groups_active: Dict = {}
         self.groups_inactive: Dict = {}
-        self.gender_map = gender_map if gender_map is not None else GenderMap()
+        self.gender_descriptions = (
+            gender_descriptions if gender_descriptions is not None
+            else GENDER_DESCRIPTIONS.copy()
+        )
         self.interests = interests if interests is not None else {}
         self.opinions = opinions if opinions is not None else {}
 
@@ -137,7 +140,7 @@ class Environment():
         return f"{class_name}: year={self.year}, name='{self.name}', " \
                f"agents_active={len(self.agents_active)}, agents_inactive={len(self.agents_inactive)}, " \
                f"groups_active={len(self.groups_active)}, groups_inactive={len(self.groups_inactive)}, " \
-               f"gender_map={self.gender_map}, " \
+               f"gender_descriptions={self.gender_descriptions}, " \
                f"interests={len(self.interests)}, " \
                f"opinions={len(self.opinions)}"
 
@@ -228,7 +231,11 @@ class Environment():
 
         return people
 
-class Nation(Environment):
+EducationIDType = TypeVar("EducationIDType", bound=GABMAttributeID)
+IncomeIDType = TypeVar("IncomeIDType", bound=GABMAttributeID)
+
+
+class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
     """
     An Environment representing a nation.
     Can be extended with nation-specific attributes and methods.
@@ -241,26 +248,59 @@ class Nation(Environment):
             A group of Person agents representing the citizens of the nation.
         visitors (Group):
             A group of Person agents representing the visitors in the nation.
-        region_map (UKRegionMap):
-            A UKRegionMap instance for region attribute lookups.
-        education_map (SurveyEducationMap):
-            A SurveyEducationMap instance for education attribute lookups.
+        education_descriptions (Mapping):
+            Education IDs mapped directly to descriptions.
         employment_map (SurveyEmploymentMap):
             A SurveyEmploymentMap instance for employment attribute lookups.
-        income_map (SurveyIncomeMap):
-            A SurveyIncomeMap instance for income attribute lookups.
+        income_descriptions (Mapping):
+            Income IDs mapped directly to descriptions.
         name (str):
             The name of the nation.
     """
     
-    def __init__(self, year: int = 2026, name: str = "Earth", 
-        gender_map: GenderMap = None,
+    @overload
+    def __init__(self: "Nation[EducationID, IncomeID]", year: int = 2026, name: str = "Earth",
+        gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
-        opinions: Dict[OpinionTopicID, OpinionValue] = None,
-        region_map: RegionMap = None,
-        education_map: EducationMap = None,
+        opinions: Dict[OpinionTopicID, Opinion] = None, *,
+        education_descriptions: None = None,
         employment_map: EmploymentMap = None,
-        income_map: IncomeMap = None):
+        income_descriptions: None = None): ...
+
+    @overload
+    def __init__(self: "Nation[EducationIDType, IncomeID]", year: int = 2026, name: str = "Earth",
+        gender_descriptions: Mapping[GenderID, str] | None = None,
+        interests: Dict[InterestTopicID, InterestValue] = None,
+        opinions: Dict[OpinionTopicID, Opinion] = None, *,
+        education_descriptions: Mapping[EducationIDType, str],
+        employment_map: EmploymentMap = None,
+        income_descriptions: None = None): ...
+
+    @overload
+    def __init__(self: "Nation[EducationID, IncomeIDType]", year: int = 2026, name: str = "Earth",
+        gender_descriptions: Mapping[GenderID, str] | None = None,
+        interests: Dict[InterestTopicID, InterestValue] = None,
+        opinions: Dict[OpinionTopicID, Opinion] = None, *,
+        education_descriptions: None = None,
+        employment_map: EmploymentMap = None,
+        income_descriptions: Mapping[IncomeIDType, str]): ...
+
+    @overload
+    def __init__(self: "Nation[EducationIDType, IncomeIDType]", year: int = 2026, name: str = "Earth",
+        gender_descriptions: Mapping[GenderID, str] | None = None,
+        interests: Dict[InterestTopicID, InterestValue] = None,
+        opinions: Dict[OpinionTopicID, Opinion] = None, *,
+        education_descriptions: Mapping[EducationIDType, str],
+        employment_map: EmploymentMap = None,
+        income_descriptions: Mapping[IncomeIDType, str]): ...
+
+    def __init__(self, year: int = 2026, name: str = "Earth",
+        gender_descriptions: Mapping[GenderID, str] | None = None,
+        interests: Dict[InterestTopicID, InterestValue] = None,
+        opinions: Dict[OpinionTopicID, Opinion] = None, *,
+        education_descriptions: Mapping[EducationIDType, str] | None = None,
+        employment_map: EmploymentMap = None,
+        income_descriptions: Mapping[IncomeIDType, str] | None = None):
         """
         Initialize.
         Args:
@@ -268,12 +308,14 @@ class Nation(Environment):
                 The current year in the simulation.
             interests (Dict[InterestTopicID, InterestValue]):
                 A dictionary of interests in the nation.
-            gender_map (GenderMap):
-                A GenderMap instance for gender attribute lookups.
-            region_map (RegionMap):
-                A RegionMap instance for region attribute lookups.
-            education_map (EducationMap):
-                An EducationMap instance for education attribute lookups.
+            gender_descriptions (Mapping[GenderID, str]):
+                Gender descriptions retained by reference if supplied.
+            education_descriptions (Mapping):
+                Education IDs mapped to descriptions. Supplied mappings are
+                retained by reference; defaults are copied per nation.
+            income_descriptions (Mapping):
+                Income IDs mapped to descriptions. Supplied mappings are
+                retained by reference; defaults are copied per nation.
             opinions (Dict[OpinionTopicID, Opinion]):
                 A dictionary of opinions, where the key is an OpinionTopicID and the value is an Opinion object.
                 This allows the environment to have an overview of opinions of Persons and OpinionatedGroups.
@@ -281,14 +323,21 @@ class Nation(Environment):
         super().__init__(
             year=year,
             name=name,
-            gender_map=gender_map,
+            gender_descriptions=gender_descriptions,
             interests=interests,
             opinions=opinions,
         )
-        self.region_map = region_map if region_map is not None else RegionMap()
-        self.education_map = education_map if education_map is not None else EducationMap()
+        if education_descriptions is None:
+            education_descriptions = cast(
+                Mapping[EducationIDType, str], EDUCATION_DESCRIPTIONS.copy()
+            )
+        self.education_descriptions = education_descriptions
         self.employment_map = employment_map if employment_map is not None else EmploymentMap()
-        self.income_map = income_map if income_map is not None else IncomeMap()
+        if income_descriptions is None:
+            income_descriptions = cast(
+                Mapping[IncomeIDType, str], INCOME_DESCRIPTIONS.copy()
+            )
+        self.income_descriptions = income_descriptions
         from gabm.abm.group import Group, GroupID
         self.citizens = Group(GroupID(1), name="Citizens")
         self.groups_active[self.citizens.id] = self.citizens

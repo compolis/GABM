@@ -2,11 +2,8 @@
 # due to Python syntax rules for __future__ imports.
 from __future__ import annotations
 """
-Agent module for GABM.
-
-For representing an entity within an Environment. The Agent class is a base class for more specific agent types, such as Person and Citizen.
+Agent module for representing agents.
 """
-
 
 # Standard library imports
 from typing import TYPE_CHECKING, Set
@@ -21,15 +18,14 @@ from datetime import date
 from gabm.core.id import GABMID
 from gabm.abm.attributes.gender import GenderID
 from gabm.abm.attributes.interest import InterestTopicID, InterestTopic, Interest, InterestValue, InterestValueMap
-from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionValueMap, Opinion
-from gabm.abm.attributes.region import RegionID, RegionMap
-from gabm.abm.attributes.education import EducationID, Education, EducationMap
+from gabm.abm.attributes.opinion import OpinionTopicID, Opinion
+from gabm.abm.attributes.education import EducationID
 from gabm.abm.attributes.employment import EmploymentID, EmploymentMap
-from gabm.abm.attributes.health import HealthID, HealthMap
-from gabm.abm.attributes.income import IncomeID, IncomeMap
-from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
+from gabm.abm.attributes.health import HealthID
+from gabm.abm.attributes.income import IncomeID
+from gabm.abm.attributes.trait import TraitTopicID, Trait
 from gabm.abm.attributes.values import ValueTopicID, Values
-from gabm.abm.attributes.wealth import WealthID, Wealth
+from gabm.abm.attributes.wealth import WealthID
 from gabm.abm.data.names_ons import choose_name_for_person, get_default_ons_name_paths, load_ons_name_table
 # TYPE_CHECKING is used to avoid circular imports.
 if TYPE_CHECKING:
@@ -273,28 +269,18 @@ class Person(Agent):
         """
         super().__init__(agent_id=person_id, environment=environment)
         self.gender_id = gender_id
-        # Robust gender_map checking for mocks and real objects
-        gender_map = getattr(environment, 'gender_map', None)
-        if self.gender_id is not None and gender_map is None:
-            message = f"Gender value {self.gender_id} is provided but no gender map is provided. Cannot interpret gender value."
+        gender_descriptions = getattr(environment, "gender_descriptions", None)
+        if self.gender_id is not None and gender_descriptions is None:
+            message = f"Gender value {self.gender_id} is provided but no gender descriptions are available."
             logging.warning(message)
             raise ValueError(message)
-        # Only check for key if gender_map is a real dict-like object
-        if self.gender_id is not None and gender_map is not None:
-            try:
-                # Try to check if gender_id is in gender_map (works for dict, GenderMap, but not for Mock)
-                if hasattr(gender_map, '__contains__') and not self.gender_id in gender_map:
-                    debug_info = (
-                        f"DEBUG: gender_id={self.gender_id!r} (type={type(self.gender_id)}), "
-                        f"environment_map keys={[ (k, type(k)) for k in getattr(gender_map, 'keys', lambda: [])() ]}"
-                    )
-                    print(debug_info)
-                    message = f"Gender value {self.gender_id} is not in the gender map. Valid gender values are: {list(getattr(gender_map, 'keys', lambda: [])())}. Setting gender to None."
-                    logging.warning(message)
-                    raise ValueError(message)
-            except TypeError:
-                # If gender_map is a Mock or not iterable, skip this check
-                pass
+        if self.gender_id is not None and self.gender_id not in gender_descriptions:
+            message = (
+                f"Gender value {self.gender_id} is not in the gender descriptions. "
+                f"Valid gender values are: {list(gender_descriptions.keys())}."
+            )
+            logging.warning(message)
+            raise ValueError(message)
         self.date_of_birth = date_of_birth
         self.year_of_birth, self.age_min, self.age_max = self._resolve_birth_and_age_inputs(
             year_of_birth=year_of_birth,
@@ -538,23 +524,6 @@ class Person(Agent):
             )
         return person
 
-    @staticmethod
-    def _default_trait_description(value: int | float) -> str:
-        if value <= -2:
-            return "very low"
-        if value == -1:
-            return "low"
-        if value == 0:
-            return "neither high nor low"
-        if value == 1:
-            return "high"
-        return "very high"
-
-    def _build_trait(self, trait_topic_id: TraitTopicID, value: int | float, description: str = None) -> Trait:
-        trait_description = description if description is not None else self._default_trait_description(value)
-        trait_value = TraitValue(trait_topic_id, value, trait_description)
-        return Trait(trait_topic_id, TraitValueMap({trait_topic_id: trait_value}), value)
-
     def _initialize_trait_state(self, traits: dict[TraitTopicID, 'Trait'] = None):
         # Ensure each person has canonical values for the Big Five traits.
         # Others can still provide additional custom traits.
@@ -582,9 +551,7 @@ class Person(Agent):
 
         # Mutable base trait objects start as a copy of canonical initial values.
         for topic_id, value in self.initial_trait_values.items():
-            provided_trait = provided_traits.get(topic_id)
-            provided_description = None if provided_trait is None else provided_trait.get_description()
-            self.base_traits[topic_id] = self._build_trait(topic_id, value, provided_description)
+            self.base_traits[topic_id] = Trait(topic_id, value)
 
     def __str__(self):
         """
@@ -657,19 +624,11 @@ class Person(Agent):
         """
         if self.gender_id is None:
             return "none"
-        gender_map = getattr(self.environment, 'gender_map', None)
-        if gender_map is None:
+        gender_descriptions = getattr(self.environment, "gender_descriptions", None)
+        if gender_descriptions is None:
             return str(self.gender_id)
-        # Try to get the gender string, fallback to str(self.gender_id)
-        try:
-            gender = gender_map.get(self.gender_id)
-            if hasattr(gender, 'description'):
-                return gender.description
-            if gender is not None:
-                return str(gender)
-        except Exception:
-            pass
-        return str(self.gender_id)
+        gender = gender_descriptions.get(self.gender_id)
+        return gender if gender is not None else str(self.gender_id)
 
     def get_interest(self, interest_id: InterestTopicID) -> 'Interest':
         """
@@ -710,16 +669,15 @@ class Person(Agent):
         """
         return self.initial_trait_values.get(trait_id)
 
-    def set_base_trait_value(self, trait_id: TraitTopicID, value: int | float, description: str = None):
+    def set_base_trait_value(self, trait_id: TraitTopicID, value: int | float):
         """
         Update the mutable base trait value.
 
         Args:
             trait_id: The trait topic ID.
             value: The new mutable value.
-            description: Optional description for the new value.
         """
-        self.base_traits[trait_id] = self._build_trait(trait_id, value, description)
+        self.base_traits[trait_id] = Trait(trait_id, value)
 
     def set_self_trait_opinion(self, trait_id: TraitTopicID, value: int | float):
         """
@@ -799,7 +757,7 @@ class Person(Agent):
         imported_base_traits = {}
         for trait_id, value in state.get("base_traits", {}).items():
             topic_id = TraitTopicID(int(trait_id))
-            imported_base_traits[topic_id] = self._build_trait(topic_id, value)
+            imported_base_traits[topic_id] = Trait(topic_id, value)
         if imported_base_traits:
             self.base_traits = imported_base_traits
             self.traits = self.base_traits
@@ -1012,16 +970,14 @@ class Person(Agent):
         self.interests[interest.interest_id] = interest
         self.interests[interest.interest_id].value = value
 
-    def add_opinion(self, opinion: 'Opinion', value: OpinionValue):
+    def add_opinion(self, opinion: 'Opinion'):
         """
         Add opinion to opinions.
 
         Args:
             opinion: The Opinion to add.
-            value: The OpinionValue to add for the opinion.
         """
-        self.opinions[opinion.opinion_id] = opinion
-        self.opinions[opinion.opinion_id].value = value
+        self.opinions[opinion.id] = opinion
 
     def set_interest(self, interest_id: InterestTopicID, value: InterestValue):
         """
@@ -1040,7 +996,7 @@ class Person(Agent):
         else:
             self.interests[interest_id].value = value
 
-    def set_opinion(self, opinion_id: OpinionTopicID, value: OpinionValue):
+    def set_opinion(self, opinion_id: OpinionTopicID, value: int | float):
         """
         Set an opinion value.
 
@@ -1050,12 +1006,11 @@ class Person(Agent):
         """
         if opinion_id not in self.opinions:
             message = (f"Attempting to set opinion value for non-existent opinion ID {opinion_id}. "
-                       f"Valid opinion IDs are: {list(self.opinions.keys())}. "
-                       f"Adding new opinion with value {value}.")
+                       f"Valid opinion IDs are: {list(self.opinions.keys())}.")
             logging.warning(message)
             raise ValueError(message)
         else:
-            self.opinions[opinion_id].value = value
+            self.opinions[opinion_id].set_value(value)
 
     def get_interest_profile(self) -> str:
         """
@@ -1141,15 +1096,7 @@ class Person(Agent):
                 self_val = self_opinion.value if self_opinion is not None else 0
                 other_val = other_opinion.value if other_opinion is not None else 0
                 avg_value = int(round((self_val + other_val) / 2))
-                # Use self's opinion_values if available, else other's, else None
-                opinion_values = None
-                if self_opinion is not None:
-                    opinion_values = self_opinion.opinion_values
-                elif other_opinion is not None:
-                    opinion_values = other_opinion.opinion_values
-                else:
-                    opinion_values = None
-                avg_opinions[topic] = Opinion(topic, opinion_values, avg_value)
+                avg_opinions[topic] = Opinion(topic, avg_value)
             if self_in_neutral:
                 self.opinions = {topic: opinion for topic, opinion in avg_opinions.items()}
                 logging.info(f"{self} is in the Neutral group, so opinion is updated to the average of { {k: v.value for k, v in avg_opinions.items()} }")
@@ -1282,8 +1229,6 @@ class Citizen(Person):
         Inherits all attributes from :class:`Person`.
 
     Attributes:
-        region_id (RegionID):
-            The agent's region, represented as a RegionID.
         education_id (EducationID):
             The agent's education level, represented as an EducationID.
         ethnicity_id (EthnicityID):
@@ -1305,8 +1250,7 @@ class Citizen(Person):
         opinions: dict = None,
         interests: dict = None,
         ons_male_file: Path = None,
-        ons_female_file: Path = None,
-        region_id: int = None,
+        ons_female_file: Path = None, *,
         education_id: int = None,
         ethnicity_id: int = None,
         employment_id: int = None,
@@ -1343,8 +1287,6 @@ class Citizen(Person):
                 Optional path to ONS male names CSV used for auto-naming.
             ons_female_file (Path):
                 Optional path to ONS female names CSV used for auto-naming.
-            region_id (RegionID):
-                The Id RegionID.
             education_id (EducationID):
                 The agent's education level, represented as an EducationID.
             ethnicity_id (EthnicityID):
@@ -1361,7 +1303,6 @@ class Citizen(Person):
             traits=traits, interests=interests, opinions=opinions,
             ons_male_file=ons_male_file,
             ons_female_file=ons_female_file)
-        self.region_id=region_id
         self.education_id=education_id
         self.ethnicity_id=ethnicity_id
         self.employment_id=employment_id

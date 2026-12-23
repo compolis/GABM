@@ -3,7 +3,9 @@ Tests for education module.
 """
 
 # Local imports
-from gabm.abm.attributes.education import EducationID, Education, EducationMap
+import pytest
+
+from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
 from gabm.abm.attributes.gender import GenderID
 from gabm.core.id import GABMID
 
@@ -26,25 +28,16 @@ def test_education_id():
     assert eid0 != gabmid0
 
 
-def test_education():
-    """
-    Test the Education class.
-    """
-    eid = EducationID(0)
-    description = "unknown"
-    education = Education(eid, description)
-
-    assert education.id == eid
-    assert education.description == description
-    assert str(education) == f"Education(id={eid}, description='{description}')"
-    assert repr(education) == f"Education(id={eid}, description='{description}')"
-
-
-def test_education_map_lookup():
-    """
-    Test the EducationMap class.
-    """
-    emap = EducationMap()
-    assert isinstance(emap._map, dict)
-    assert len(emap._map) == 6
-    assert str(emap._map[EducationID(1)]) == "Education(id=EducationID(1), description='primary')"
+def test_education_descriptions():
+    assert [(member.name, member.id, EDUCATION_DESCRIPTIONS[member])
+            for member in EducationID] == [
+        ("UNKNOWN", 0, "unknown"),
+        ("PRIMARY", 1, "primary"),
+        ("SECONDARY", 2, "secondary"),
+        ("COLLEGE", 3, "college"),
+        ("UNIVERSITY", 4, "university"),
+        ("DOCTORATE", 5, "doctorate"),
+    ]
+    assert list(EDUCATION_DESCRIPTIONS) == list(EducationID)
+    with pytest.raises(KeyError):
+        EDUCATION_DESCRIPTIONS[EducationID(999)]

@@ -204,7 +204,7 @@ def _opinion_topic_id_for_target(target_person) -> OpinionTopicID:
 def _set_person_opinion_about(person, target_person, value: float):
     """Persist one person's opinion of another on person.opinions."""
     topic_id = _opinion_topic_id_for_target(target_person)
-    person.opinions[topic_id] = Opinion(topic_id, opinion_values=None, value=round(value, 4))
+    person.opinions[topic_id] = Opinion(topic_id, value=round(value, 4))
 
 
 def _get_person_opinion_about(person, target_person, default: float = 0.0) -> float:

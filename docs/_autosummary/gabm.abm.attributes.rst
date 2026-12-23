@@ -14,7 +14,6 @@ Submodules
    gabm.abm.attributes.income
    gabm.abm.attributes.interest
    gabm.abm.attributes.opinion
-   gabm.abm.attributes.region
    gabm.abm.attributes.trait
    gabm.abm.attributes.values
    gabm.abm.attributes.wealth

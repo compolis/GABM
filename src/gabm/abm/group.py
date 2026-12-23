@@ -2,9 +2,8 @@
 # due to Python syntax rules for __future__ imports.
 from __future__ import annotations
 """
-Group module for GABM.
-
-For representing a collection of Agents that can interact with each other and the environment. The Group class is a base class for more specific group types, such as OpinionGroup.
+Group module for representing a collection of Agents that can interact with each other and the Environment.
+The Group class is a base class for more specific group types, such as OpinionGroup.
 """
 
 
@@ -14,9 +13,9 @@ from gabm.core.id import GABMID
 if TYPE_CHECKING:
     # Agent is imported under TYPE_CHECKING to avoid circular imports, as Group and Agent reference each other.
     from gabm.abm.agent import Agent
-from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionValueMap
+from gabm.abm.attributes.opinion import OpinionTopicID
 from gabm.abm.attributes.interest import InterestTopicID, InterestValue, InterestValueMap, Interest
-from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
+from gabm.abm.attributes.trait import TraitTopicID
 
 class GroupID(GABMID):
     """

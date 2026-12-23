@@ -3,6 +3,58 @@
 A summary of changes are documented in this file.
 
 ## [Unreleased]
+- **Breaking: removed empty core environment module.**
+  `gabm.core.environment` was a docstring-only placeholder and can no longer be
+  imported. The simulation environment remains in `gabm.abm.environment`.
+- **Breaking: trait state and descriptions.** Removed `TraitTopic`,
+  `TraitValue` and `TraitValueMap`. Construct `Trait(topic_id, value)` and pass
+  an external value-description mapping to `trait.get_description(mapping)`.
+  Mappings describe exact values and do not restrict updates. Use
+  `TRAIT_TOPIC_NAMES`, `TRAIT_TOPIC_DESCRIPTIONS` and
+  `TRAIT_VALUE_DESCRIPTIONS` for the Big Five metadata and standard levels.
+  `Person.set_base_trait_value` no longer accepts a description. Previously
+  attached custom and generated descriptions must be maintained externally;
+  unmatched values now have no description instead of a generated label.
+  Old pickles containing removed wrappers or the old trait layout need migration.
+- **Breaking: opinion state and descriptions.** Removed `OpinionTopic`,
+  `OpinionValue` and `OpinionValueMap`. Construct an opinion as
+  `Opinion(topic_id, value)` and keep topic metadata and value-description
+  mappings separately. `get_description(mapping)` uses exact lookup and returns
+  `None` for an undescribed value; mappings do not validate or restrict values.
+  `Person.add_opinion` now accepts only the opinion, and `set_opinion` accepts a
+  numeric value. Integer and fractional values are supported. Historical
+  pickles of removed classes or the previous opinion state need migration.
+- **Breaking: application-owned regions.** Removed the generic
+  `gabm.abm.attributes.region` codebook, `Nation.region_map`, and
+  `Citizen.region_id`. Applications can define their own region identifiers,
+  descriptions and citizen fields. Parameters after the removed positional
+  slots in `Nation` and `Citizen` must now be passed by keyword.
+- **Breaking: health and wealth descriptions.** Removed `Health`, `HealthMap`,
+  `Wealth` and `WealthMap`, including the `wealth_map` compatibility property.
+  Look up `HealthID` and `WealthID` directly in `HEALTH_DESCRIPTIONS` and
+  `WEALTH_DESCRIPTIONS`. Copy a dictionary before customizing it if changes
+  should not affect the shared defaults.
+- **Breaking: gender description mappings.** Removed `Gender` and `GenderMap`.
+  `Environment` and `Nation` take `gender_descriptions` instead of `gender_map`.
+  Replace `environment.gender_map[id].description` with
+  `environment.gender_descriptions[id]`. Supplied mappings remain live and
+  defaults are copied per environment. `Person` still validates gender IDs on
+  construction and falls back to the ID string if its description is missing
+  later; mapping errors are no longer silently suppressed.
+- **Breaking: income description mappings.** Removed `Income` and `IncomeMap`.
+  `Nation` now takes `income_descriptions` instead of `income_map` and exposes
+  income IDs directly mapped to strings. Replace
+  `nation.income_map[id].description` with `nation.income_descriptions[id]`.
+  Supplied mappings remain live; defaults are copied for each nation. Custom
+  subclasses should use `Nation[EducationIDType, IncomeIDType]` and pass their
+  codebooks to the parent constructor.
+- **Breaking: education description mappings.** Removed `Education` and
+  `EducationMap`. `Nation` now takes `education_descriptions` instead of
+  `education_map` and exposes one mapping of education IDs directly to strings.
+  Replace `nation.education_map[id].description` with
+  `nation.education_descriptions[id]`. Supplied mappings remain live; defaults
+  are copied for each nation. Custom subclasses must pass their own typed
+  education descriptions and update their parent constructor call.
 - **Release workflow.** Clarified version, tag, GitHub Release, and PyPI
   publishing steps. The release tag command now reports missing branches and
   conflicting tags, reuses matching local tags, and checks both remotes before

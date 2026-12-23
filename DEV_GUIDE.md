@@ -31,6 +31,55 @@ The GABM developer guide provides guidance for developers and maintainers.
 
 Please follow the [Developer Quick Start Guide](DEV_QUICKSTART.md) to get set up to contribute as a developer.
 
+For the working distinctions between agent concepts and potential future
+directions, see [Agent Concepts and Future Directions](USER_GUIDE.md#agent-concepts-and-future-directions)
+in the User Guide.
+
+### Opinion state and descriptions
+
+`OpinionTopicID` identifies the topic; `Opinion` holds its current numeric
+value. Keep topic names and descriptions separately, and pass an optional
+value-description mapping when rendering an opinion:
+
+```python
+from gabm.abm.attributes.opinion import Opinion, OpinionTopicID
+
+topic_id = OpinionTopicID(1)
+topic_descriptions = {topic_id: "Support for a proposal"}
+value_descriptions = {-1: "oppose", 0: "neutral", 1: "support"}
+opinion = Opinion(topic_id, 0.5)
+assert opinion.get_description(value_descriptions) is None
+opinion.set_value(1)
+assert opinion.get_description(value_descriptions) == "support"
+```
+
+Mappings describe exact values; they do not validate or constrain opinion
+updates. Previously, constructible `OpinionTopic`, `OpinionValue`, and
+`OpinionValueMap` wrappers were removed. Replace
+`Opinion(topic_id, opinion_values, value)` with `Opinion(topic_id, value)`,
+and `person.add_opinion(opinion, value)` with `person.add_opinion(opinion)`.
+`person.set_opinion(topic_id, value)` now takes a numeric value. Existing
+pickles containing removed wrappers or the old `Opinion` layout require
+migration; there is no compatibility adapter.
+
+### Trait migration
+
+Replace `Trait(topic_id, trait_values, value)` with `Trait(topic_id, value)`.
+`TraitTopic`, `TraitValue` and `TraitValueMap` were removed; use
+`TRAIT_TOPIC_NAMES` and `TRAIT_TOPIC_DESCRIPTIONS` for the existing Big Five
+catalog and `TRAIT_VALUE_DESCRIPTIONS` for standard level labels. To describe
+a trait, pass a value-to-string mapping to `trait.get_description(mapping)`.
+Lookup is exact and returns `None` when missing, including for previously
+generated custom-value labels. Mappings are descriptive, not validators.
+
+`Person.set_base_trait_value(topic_id, value)` no longer accepts a description,
+and supplied trait descriptions are no longer carried by trait state. Maintain
+custom mappings outside the trait and supply them when rendering. Topic IDs,
+seeded profile values, trait beliefs and numeric snapshot format are unchanged.
+Existing pickles containing removed wrappers or the old `Trait` layout require
+migration; there is no compatibility adapter. CAG must migrate its adapter
+before using this API.
+
 
 ## Hosted Documentation
 
@@ -514,13 +563,15 @@ When adding or changing a fixed categorical attribute:
 - Keep existing numeric ID values stable and declare a distinct enum-backed ID
   type. Add an explicit entry for each declared member to the module's
   `*_DESCRIPTIONS` dictionary; descriptions may contain spaces and punctuation.
-- Construct the default map from that dictionary and specialize
-  `GABMAttributeMap` with the matching ID and attribute types. For example,
-  `EducationMap` uses `GABMAttributeMap[EducationID, Education[EducationID]]`.
-  Reusable attribute classes can be generic over their ID type when an
-  application has a separate codebook.
+- Gender, education, income, health and wealth use their descriptions
+  dictionaries directly:
+  `Environment` accepts `gender_descriptions`, while `Nation` also accepts
+  `education_descriptions` and `income_descriptions` and preserves their
+  independent ID types. Employment currently constructs a default map from
+  its dictionary and specializes `GABMAttributeMap` with the matching ID and
+  attribute types. Applications define their own region codebooks.
 - Update the tests to check the declared IDs, description coverage and
-  ordering, map lookups, and separation from other ID types. Preserve existing
+  ordering, description lookups, and separation from other ID types. Preserve existing
   descriptions and undefined-ID behavior unless a behavior change is intended.
 
 The generic annotations help static type checkers; they do not enforce a

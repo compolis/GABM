@@ -6,9 +6,12 @@ This module models *human values* as distinct from traits and interests.
 Conceptual distinction
 ----------------------
 - Traits: relatively stable dispositional tendencies (e.g., Big Five).
-- Interests: topical preferences (e.g., music, reading) that can change quickly.
+- Interests: preferences for or engagement with topics or activities.
 - Values: guiding life priorities (e.g., family, security, freedom) that shape
   long-term choices and trade-offs.
+
+These are working modelling distinctions, not mutually exclusive psychological
+categories. A value is distinct from an opinion or belief about a value.
 
 Research-informed framing
 -------------------------
