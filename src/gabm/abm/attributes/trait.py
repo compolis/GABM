@@ -1,4 +1,10 @@
-"""Trait topics, descriptive catalogs and mutable trait state."""
+"""Trait topics, descriptive catalogs and mutable trait state.
+
+Traits are relatively stable dispositional tendencies, distinct from values
+(priorities) and interests (topics of engagement). Stability is a modelling
+assumption, not immutability: a person's base traits can change. A person's
+perception of a trait is separate from the represented trait itself.
+"""
 
 from collections.abc import Mapping
 import random

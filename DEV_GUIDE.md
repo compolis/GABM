@@ -31,6 +31,10 @@ The GABM developer guide provides guidance for developers and maintainers.
 
 Please follow the [Developer Quick Start Guide](DEV_QUICKSTART.md) to get set up to contribute as a developer.
 
+For the working distinctions between agent concepts and potential future
+directions, see [Agent Concepts and Future Directions](USER_GUIDE.md#agent-concepts-and-future-directions)
+in the User Guide.
+
 ### Opinion state and descriptions
 
 `OpinionTopicID` identifies the topic; `Opinion` holds its current numeric

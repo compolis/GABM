@@ -7,6 +7,7 @@
 - [Run the Main Program](#run-the-main-program)
 - [Advanced Guides](#advanced-guides)
 - [Categorical Attribute Descriptions](#categorical-attribute-descriptions)
+- [Agent Concepts and Future Directions](#agent-concepts-and-future-directions)
 - [Trait State Modeling](#trait-state-modeling)
 - [Managing Logs and Caches](#managing-logs-and-caches)
 - [Using LLM Modules](#using-llm-modules)
@@ -420,6 +421,50 @@ selection, value generation and similarity calculations.
 Other categorical attribute maps use type annotations to associate the map's
 ID and attribute types. These annotations help static type checkers; runtime
 checks still accept other `GABMID` types for compatibility.
+
+
+## Agent Concepts and Future Directions
+
+The following are working modelling distinctions, not universal or mutually
+exclusive psychological categories. Applications should define their own
+constructs and scales rather than assuming that similar names are equivalent.
+
+- **Traits** are relatively stable dispositional tendencies. Stability need
+  not mean that a trait is immutable.
+- **Interests** concern preferences for or engagement with topics or activities.
+- **Values** are guiding priorities about what is important or desirable.
+- **Attitudes** are evaluations or orientations toward an object, group or
+  issue. Some attitude measures combine several items into an index.
+- **Opinions** are positions or judgments about a topic, potentially including
+  judgments about other agents or their attributes.
+- **Beliefs** concern what an agent takes to be true, whether or not it is
+  actually true. A belief can be uncertain or mistaken.
+- **Moods** are affective states that can change over time and need not have
+  a specific target.
+- **Desires or wants** concern outcomes an agent would like to bring about or
+  obtain. They may extend beyond needs, but can also relate to them.
+
+These concepts may overlap: a particular opinion, for example, may express a
+belief or an attitude. A model should distinguish an **estimate** (such as
+"I think Alex's openness is 4") from an **evaluation** (such as "I like Alex's
+openness"), and specify what the numbers and scales mean.
+
+GABM currently provides trait, interest, value and opinion representations.
+`Person` also has trait-specific self and other perceptions in
+`TraitBeliefState`. These are stored separately from base trait state, although
+reflection can update a base trait using a self-perception. Higher-order trait
+perceptions use an integer order associated with one other agent ID and a
+trait ID; they are not a general representation of a chain of distinct agents.
+The current `Opinion` is a numeric topic value, not a general nested belief
+structure. There are no general-purpose attitude, belief, mood or desire
+modules yet.
+
+A possible future direction is to represent agents' beliefs or opinions about
+their own and others' traits, interests, values, attitudes or moods, and about
+other agents' beliefs or opinions. Such a model would need explicit holders,
+subjects and targets, meaning and scales for estimates versus evaluations, and
+a strategy for nesting and cycles. This is a design direction, not implemented
+general recursion or a commitment to a particular API.
 
 
 ## Trait State Modeling

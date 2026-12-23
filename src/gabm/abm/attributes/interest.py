@@ -2,6 +2,10 @@
 Interest module for GABM.
 
 For attributing interests to agents, which can influence their behavior and interactions within the simulation.
+
+An interest is a preference for or engagement with a topic or activity. It
+differs from a value, a broader guiding priority, and from a trait, a
+dispositional tendency. These are working distinctions and may overlap.
 """
 
 

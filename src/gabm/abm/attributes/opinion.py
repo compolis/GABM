@@ -1,4 +1,11 @@
-"""Opinion topics and mutable opinion state."""
+"""Opinion topics and mutable opinion state.
+
+An opinion is a position or judgment about a topic. It can overlap with a
+belief (what an agent takes to be true) or an attitude (an evaluation or
+orientation). These are working modelling distinctions, not fixed categories.
+The current ``Opinion`` stores a numeric value for a topic; it does not
+represent a holder, a subject agent, or recursively nested opinions itself.
+"""
 
 from collections.abc import Mapping
 
