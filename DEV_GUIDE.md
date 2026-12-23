@@ -514,7 +514,8 @@ When adding or changing a fixed categorical attribute:
 - Keep existing numeric ID values stable and declare a distinct enum-backed ID
   type. Add an explicit entry for each declared member to the module's
   `*_DESCRIPTIONS` dictionary; descriptions may contain spaces and punctuation.
-- Gender, education and income use their descriptions dictionaries directly:
+- Gender, education, income, health and wealth use their descriptions
+  dictionaries directly:
   `Environment` accepts `gender_descriptions`, while `Nation` also accepts
   `education_descriptions` and `income_descriptions` and preserves their
   independent ID types. Other categorical attributes currently

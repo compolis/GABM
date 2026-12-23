@@ -405,8 +405,9 @@ applications to supply their own distinct ID types and codebooks. Direct lookup
 of an unmapped ID raises `KeyError`. Unknown numeric IDs can still be
 constructed, but have no name or default entry. To retain custom ID types in a
 subclass, declare it as `Nation[YourEducationID, YourIncomeID]` and pass its
-codebooks as `education_descriptions` and `income_descriptions`.
-`WealthMap` retains its existing `wealth_map` dictionary interface.
+codebooks as `education_descriptions` and `income_descriptions`. Health and
+wealth descriptions can be looked up directly in `HEALTH_DESCRIPTIONS` and
+`WEALTH_DESCRIPTIONS` respectively.
 
 `Person` checks that a non-`None` gender ID is present during construction.
 If the mapping later loses that ID, `get_gender()` falls back to the ID's string;

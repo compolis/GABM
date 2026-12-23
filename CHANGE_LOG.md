@@ -3,6 +3,11 @@
 A summary of changes are documented in this file.
 
 ## [Unreleased]
+- **Breaking: health and wealth descriptions.** Removed `Health`, `HealthMap`,
+  `Wealth` and `WealthMap`, including the `wealth_map` compatibility property.
+  Look up `HealthID` and `WealthID` directly in `HEALTH_DESCRIPTIONS` and
+  `WEALTH_DESCRIPTIONS`. Copy a dictionary before customizing it if changes
+  should not affect the shared defaults.
 - **Breaking: gender description mappings.** Removed `Gender` and `GenderMap`.
   `Environment` and `Nation` take `gender_descriptions` instead of `gender_map`.
   Replace `environment.gender_map[id].description` with

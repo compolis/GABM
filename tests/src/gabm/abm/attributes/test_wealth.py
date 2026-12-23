@@ -5,7 +5,7 @@ Tests for wealth module.
 # Third-party imports
 import pytest
 # Local imports
-from gabm.abm.attributes.wealth import WealthID, Wealth
+from gabm.abm.attributes.wealth import WEALTH_DESCRIPTIONS, WealthID
 from gabm.abm.attributes.gender import GenderID
 from gabm.core.id import GABMID
 
@@ -25,24 +25,27 @@ def test_wealth_id():
     assert wid0 != gid0
     assert wid0 != gabmid0
 
-def test_wealth():
-    """
-    Test the Wealth class.
-    """
-    wid = WealthID(0)
-    description = "unknown"
-    wealth = Wealth(wid, description)
-    assert wealth.id == wid
-    assert wealth.description == description
-    assert str(wealth) == f"Wealth(id={wid}, description='{description}')"
-    assert repr(wealth) == f"Wealth(id={wid}, description='{description}')"
-
-def test_wealth_map_lookup():
-    """
-    Test WealthMap lookup.
-    """
-    from gabm.abm.attributes.wealth import WealthMap
-    wmap = WealthMap()
-    assert isinstance(wmap.wealth_map, dict)
-    assert len(wmap.wealth_map) == 11
-    assert str(wmap.wealth_map[WealthID(1)]) == "Wealth(id=WealthID(1), description='negative')"
+def test_wealth_descriptions():
+    assert [(member.name, member.id, WEALTH_DESCRIPTIONS[member])
+            for member in WealthID] == [
+        ("UNKNOWN", 0, "unknown"),
+        ("NEGATIVE", 1, "negative"),
+        ("ZERO_TO_Q1", 2, "zero to q1"),
+        ("Q1_TO_MEDIAN", 3, "q1 to median"),
+        ("MEDIAN_TO_Q3", 4, "median to q3"),
+        ("Q3_TO_TOP_10", 5, "q3 to top 10%"),
+        ("TOP_10_TO_TOP_1", 6, "top 10% to top 1%"),
+        ("TOP_1_TO_TOP_0_1", 7, "top 1% to top 0.1%"),
+        ("TOP_0_1_TO_TOP_0_01", 8, "top 0.1% to top 0.01%"),
+        ("TOP_0_01_TO_TOP_0_001", 9, "top 0.01% to top 0.001%"),
+        ("TOP_0_001", 10, "top 0.001%"),
+    ]
+    assert list(WEALTH_DESCRIPTIONS) == list(WealthID)
+    undefined = WealthID(999)
+    assert undefined.id == 999
+    assert undefined.name is None
+    assert WealthID(999) is undefined
+    with pytest.raises(KeyError):
+        WEALTH_DESCRIPTIONS[undefined]
+    with pytest.raises(KeyError):
+        WEALTH_DESCRIPTIONS[GenderID.UNKNOWN]

@@ -9,7 +9,6 @@ import pytest
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
 from gabm.abm.attributes.gender import GenderID
-from gabm.abm.attributes.wealth import Wealth, WealthID, WealthMap
 
 
 class DemoAttributeID(GABMAttributeID):
@@ -104,21 +103,6 @@ def test_attribute_map_preserves_lookup_and_iteration_contract():
     other = GABMAttribute(GenderID.FEMALE, "female")
     amap.add(other)
     assert amap[GenderID.FEMALE] is other
-
-
-def test_wealth_map_legacy_and_inherited_interfaces_share_storage():
-    wealth_map = WealthMap()
-    assert wealth_map[WealthID.UNKNOWN] is wealth_map.wealth_map[WealthID.UNKNOWN]
-    assert list(wealth_map) == list(wealth_map.wealth_map.values())
-
-    value = Wealth(WealthID(999), "custom")
-    wealth_map.add(value)
-    assert wealth_map.wealth_map[value.id] is value
-
-    replacement = {WealthID.UNKNOWN: Wealth(WealthID.UNKNOWN, "replacement")}
-    wealth_map.wealth_map = replacement
-    assert wealth_map[WealthID.UNKNOWN] is replacement[WealthID.UNKNOWN]
-    assert len(wealth_map) == 1
 
 
 def test_undefined_enum_id_retains_existing_behavior():

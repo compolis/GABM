@@ -25,11 +25,11 @@ from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionVal
 from gabm.abm.attributes.region import RegionID, RegionMap
 from gabm.abm.attributes.education import EducationID
 from gabm.abm.attributes.employment import EmploymentID, EmploymentMap
-from gabm.abm.attributes.health import HealthID, HealthMap
+from gabm.abm.attributes.health import HealthID
 from gabm.abm.attributes.income import IncomeID
 from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
 from gabm.abm.attributes.values import ValueTopicID, Values
-from gabm.abm.attributes.wealth import WealthID, Wealth
+from gabm.abm.attributes.wealth import WealthID
 from gabm.abm.data.names_ons import choose_name_for_person, get_default_ons_name_paths, load_ons_name_table
 # TYPE_CHECKING is used to avoid circular imports.
 if TYPE_CHECKING:
