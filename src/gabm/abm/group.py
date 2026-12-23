@@ -2,9 +2,8 @@
 # due to Python syntax rules for __future__ imports.
 from __future__ import annotations
 """
-Group module for GABM.
-
-For representing a collection of Agents that can interact with each other and the environment. The Group class is a base class for more specific group types, such as OpinionGroup.
+Group module for representing a collection of Agents that can interact with each other and the Environment.
+The Group class is a base class for more specific group types, such as OpinionGroup.
 """
 
 

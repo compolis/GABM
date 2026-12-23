@@ -1,5 +1,5 @@
 """
-Environment module for GABM.
+Environment module for simulating agents, groups, and their interactions.
 """
 
 # Standard library imports

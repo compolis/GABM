@@ -1,7 +1,5 @@
 """
-Survey module for GABM.
-
-This module provides classes and logic for defining and conducting surveys within the GABM framework.
+Survey module provides classes and logic for defining and conducting surveys.
 """
 
 # Standard library imports

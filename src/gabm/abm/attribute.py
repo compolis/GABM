@@ -1,5 +1,5 @@
 """
-Generic attribute base classes for GABM.
+Generic attribute base classes.
 """
 
 # Standard library imports
@@ -10,7 +10,7 @@ from gabm.core.id import GABMID
 
 class GABMAttributeID(GABMID):
     """
-    Identifier for GABM attributes.
+    Identifier for attributes.
 
     Attributes:
         id (int): The unique identifier.
@@ -51,8 +51,8 @@ class GABMAttributeID(GABMID):
         cls._value2member_map_[value] = member
         return member
 
+# Type variable for attribute ID classes
 ID = TypeVar("ID", bound=GABMID)
-
 
 class GABMAttribute(Generic[ID]):
     """
@@ -80,8 +80,8 @@ class GABMAttribute(Generic[ID]):
         """
         return self.__str__()
 
+# Type variable for attribute classes
 Attribute = TypeVar("Attribute", bound=GABMAttribute[Any])
-
 
 class GABMAttributeMap(Generic[ID, Attribute]):
     """

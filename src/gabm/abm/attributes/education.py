@@ -1,7 +1,5 @@
 """
-Education module for GABM.
-
-For attributing education levels to people, which can influence their behavior and interactions within the simulation.
+Education attribute definitions.
 """
 
 # Standard library imports

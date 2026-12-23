@@ -1,5 +1,5 @@
 """
-Income module for GABM.
+Income attribute definitions.
 """
 
 # Standard library imports

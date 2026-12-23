@@ -1,5 +1,5 @@
 """
-Health module for GABM.
+Health attribute definitions.
 """
 
 # Standard library imports

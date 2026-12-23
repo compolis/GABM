@@ -1,7 +1,6 @@
 """
-Gender module for GABM.
+Gender attribute definitions.
 """
-
 
 # Standard library imports
 from enum import Enum

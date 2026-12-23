@@ -2,11 +2,8 @@
 # due to Python syntax rules for __future__ imports.
 from __future__ import annotations
 """
-Agent module for GABM.
-
-For representing an entity within an Environment. The Agent class is a base class for more specific agent types, such as Person and Citizen.
+Agent module for representing agents.
 """
-
 
 # Standard library imports
 from typing import TYPE_CHECKING, Set
