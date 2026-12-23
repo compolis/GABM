@@ -58,6 +58,24 @@ and `person.add_opinion(opinion, value)` with `person.add_opinion(opinion)`.
 pickles containing removed wrappers or the old `Opinion` layout require
 migration; there is no compatibility adapter.
 
+### Trait migration
+
+Replace `Trait(topic_id, trait_values, value)` with `Trait(topic_id, value)`.
+`TraitTopic`, `TraitValue` and `TraitValueMap` were removed; use
+`TRAIT_TOPIC_NAMES` and `TRAIT_TOPIC_DESCRIPTIONS` for the existing Big Five
+catalog and `TRAIT_VALUE_DESCRIPTIONS` for standard level labels. To describe
+a trait, pass a value-to-string mapping to `trait.get_description(mapping)`.
+Lookup is exact and returns `None` when missing, including for previously
+generated custom-value labels. Mappings are descriptive, not validators.
+
+`Person.set_base_trait_value(topic_id, value)` no longer accepts a description,
+and supplied trait descriptions are no longer carried by trait state. Maintain
+custom mappings outside the trait and supply them when rendering. Topic IDs,
+seeded profile values, trait beliefs and numeric snapshot format are unchanged.
+Existing pickles containing removed wrappers or the old `Trait` layout require
+migration; there is no compatibility adapter. CAG must migrate its adapter
+before using this API.
+
 
 ## Hosted Documentation
 

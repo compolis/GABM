@@ -10,14 +10,12 @@ import pytest
 from gabm.abm.environment import Environment
 from gabm.abm.agent import PersonID, Person
 from gabm.abm.attributes.interest import InterestTopicID, InterestTopic, Interest, InterestValue, InterestValueMap
-from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
+from gabm.abm.attributes.trait import TraitTopicID, Trait
 from gabm.abm.attributes.values import ValueTopicID, ValueStrengthMap, Values
 
 
-def _make_trait(topic_id: int, value: int, description: str) -> Trait:    
-    trait_topic_id = TraitTopicID(topic_id)
-    trait_value = TraitValue(trait_topic_id, value, description)
-    return Trait(trait_topic_id, TraitValueMap({trait_topic_id: trait_value}), value)
+def _make_trait(topic_id: int, value: int) -> Trait:
+    return Trait(TraitTopicID(topic_id), value)
 
 
 def _make_interest(topic_id: int, value: int, description: str) -> Interest:
@@ -45,7 +43,7 @@ def test_person_traits_are_optional_and_deep_copied():
     Test that Person traits are optional and deep copied.
     """
     environment = Environment(year=2026, name="Earth")
-    openness = _make_trait(0, 2, "very high")
+    openness = _make_trait(0, 2)
     traits = {TraitTopicID(0): openness}
 
     person = Person(person_id=PersonID(10), environment=environment, year_of_birth=None, gender_id=None, traits=traits)
@@ -60,7 +58,7 @@ def test_generate_interests_from_traits_reproducible_with_global_seed():
     Test that generating interests from traits is reproducible with a global seed.
     """
     environment = Environment(year=2026, name="Earth")
-    traits = {TraitTopicID(0): _make_trait(0, 2, "very high")}
+    traits = {TraitTopicID(0): _make_trait(0, 2)}
 
     person_a = Person(person_id=PersonID(11), environment=environment, year_of_birth=None, gender_id=None, traits=traits)
     person_b = Person(person_id=PersonID(12), environment=environment, year_of_birth=None, gender_id=None, traits=traits)
@@ -82,8 +80,8 @@ def test_generate_interests_from_traits_openness_affects_interest_count():
     Test that higher openness trait values lead to more generated interests.
     """
     environment = Environment(year=2026, name="Earth")
-    high_traits = {TraitTopicID(0): _make_trait(0, 2, "very high")}
-    low_traits = {TraitTopicID(0): _make_trait(0, -1, "low")}
+    high_traits = {TraitTopicID(0): _make_trait(0, 2)}
+    low_traits = {TraitTopicID(0): _make_trait(0, -1)}
 
 
     person_high = Person(person_id=PersonID(13), environment=environment, year_of_birth=None, gender_id=None, traits=high_traits)
@@ -104,7 +102,7 @@ def test_generate_interests_from_traits_does_not_overwrite_existing_by_default()
     """
     environment = Environment(year=2026, name="Earth")
     existing = {InterestTopicID(8): _make_interest(8, 1, "interested")}
-    traits = {TraitTopicID(0): _make_trait(0, 2, "very high")}
+    traits = {TraitTopicID(0): _make_trait(0, 2)}
 
     person = Person(person_id=PersonID(15), environment=environment, year_of_birth=None, gender_id=None, interests=existing, traits=traits)
     person.generate_interests_from_traits(seed=42)
@@ -118,7 +116,7 @@ def test_generate_interests_from_traits_reproducible_with_seed_argument():
     Test that generating interests from traits is reproducible with a seed argument.
     """
     environment = Environment(year=2026, name="Earth")
-    traits = {TraitTopicID(0): _make_trait(0, 1, "high")}
+    traits = {TraitTopicID(0): _make_trait(0, 1)}
 
     person_a = Person(person_id=PersonID(16), environment=environment, year_of_birth=None, gender_id=None, traits=traits)
     person_b = Person(person_id=PersonID(17), environment=environment, year_of_birth=None, gender_id=None, traits=traits)
@@ -137,7 +135,7 @@ def test_generate_interests_from_traits_reproducible_with_seed_argument():
 def test_generate_interests_from_traits_can_use_custom_interest_topics():
     """Test generating interests from a caller-provided topic catalog."""
     environment = Environment(year=2026, name="Earth")
-    traits = {TraitTopicID(0): _make_trait(0, 1, "high")}
+    traits = {TraitTopicID(0): _make_trait(0, 1)}
     person = Person(person_id=PersonID(27), environment=environment, year_of_birth=None, gender_id=None, traits=traits)
 
     custom_topics = {
@@ -156,7 +154,7 @@ def test_generate_interests_from_traits_can_use_custom_interest_topics():
 def test_generate_default_interests_uses_default_topic_catalog():
     """Test Person convenience wrapper for default trait-guided interest generation."""
     environment = Environment(year=2026, name="Earth")
-    traits = {TraitTopicID(0): _make_trait(0, 1, "high")}
+    traits = {TraitTopicID(0): _make_trait(0, 1)}
     person = Person(person_id=PersonID(28), environment=environment, year_of_birth=None, gender_id=None, traits=traits)
 
     seed = 42
@@ -383,11 +381,11 @@ def test_base_traits_can_change_without_changing_initial_values():
     Test that changing a Person's base trait values does not change the initial values.
     """
     environment = Environment(year=2026, name="Earth")
-    traits = {TraitTopicID(0): _make_trait(0, 2, "very high")}
+    traits = {TraitTopicID(0): _make_trait(0, 2)}
     person = Person(person_id=PersonID(19), environment=environment, year_of_birth=None, gender_id=None, traits=traits)
 
     assert person.get_initial_trait_value(TraitTopicID(0)) == 2
-    person.set_base_trait_value(TraitTopicID(0), -1, "low")
+    person.set_base_trait_value(TraitTopicID(0), -1)
 
     assert person.get_initial_trait_value(TraitTopicID(0)) == 2
     assert person.get_trait(TraitTopicID(0)).value == -1
@@ -427,6 +425,14 @@ def test_trait_state_export_import_roundtrip():
     source.set_other_trait_opinion(other_agent_id=99, trait_id=openness, value=-0.5, order=2)
 
     state = source.export_trait_state()
+    assert state == {
+        "initial_trait_values": {0: 0, 1: 0, 2: 0, 3: 0, 4: 0},
+        "base_traits": {0: 1.5, 1: 0, 2: 0, 3: 0, 4: 0},
+        "trait_beliefs": {
+            "self_trait_opinions": {0: 2.0},
+            "other_trait_opinions": {99: {2: {0: -0.5}}},
+        },
+    }
 
     target = Person(person_id=PersonID(23), environment=environment, year_of_birth=None, gender_id=None)
     target.import_trait_state(state)

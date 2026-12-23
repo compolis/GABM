@@ -26,7 +26,7 @@ from gabm.abm.attributes.education import EducationID
 from gabm.abm.attributes.employment import EmploymentID, EmploymentMap
 from gabm.abm.attributes.health import HealthID
 from gabm.abm.attributes.income import IncomeID
-from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
+from gabm.abm.attributes.trait import TraitTopicID, Trait
 from gabm.abm.attributes.values import ValueTopicID, Values
 from gabm.abm.attributes.wealth import WealthID
 from gabm.abm.data.names_ons import choose_name_for_person, get_default_ons_name_paths, load_ons_name_table
@@ -527,23 +527,6 @@ class Person(Agent):
             )
         return person
 
-    @staticmethod
-    def _default_trait_description(value: int | float) -> str:
-        if value <= -2:
-            return "very low"
-        if value == -1:
-            return "low"
-        if value == 0:
-            return "neither high nor low"
-        if value == 1:
-            return "high"
-        return "very high"
-
-    def _build_trait(self, trait_topic_id: TraitTopicID, value: int | float, description: str = None) -> Trait:
-        trait_description = description if description is not None else self._default_trait_description(value)
-        trait_value = TraitValue(trait_topic_id, value, trait_description)
-        return Trait(trait_topic_id, TraitValueMap({trait_topic_id: trait_value}), value)
-
     def _initialize_trait_state(self, traits: dict[TraitTopicID, 'Trait'] = None):
         # Ensure each person has canonical values for the Big Five traits.
         # Others can still provide additional custom traits.
@@ -571,9 +554,7 @@ class Person(Agent):
 
         # Mutable base trait objects start as a copy of canonical initial values.
         for topic_id, value in self.initial_trait_values.items():
-            provided_trait = provided_traits.get(topic_id)
-            provided_description = None if provided_trait is None else provided_trait.get_description()
-            self.base_traits[topic_id] = self._build_trait(topic_id, value, provided_description)
+            self.base_traits[topic_id] = Trait(topic_id, value)
 
     def __str__(self):
         """
@@ -691,16 +672,15 @@ class Person(Agent):
         """
         return self.initial_trait_values.get(trait_id)
 
-    def set_base_trait_value(self, trait_id: TraitTopicID, value: int | float, description: str = None):
+    def set_base_trait_value(self, trait_id: TraitTopicID, value: int | float):
         """
         Update the mutable base trait value.
 
         Args:
             trait_id: The trait topic ID.
             value: The new mutable value.
-            description: Optional description for the new value.
         """
-        self.base_traits[trait_id] = self._build_trait(trait_id, value, description)
+        self.base_traits[trait_id] = Trait(trait_id, value)
 
     def set_self_trait_opinion(self, trait_id: TraitTopicID, value: int | float):
         """
@@ -780,7 +760,7 @@ class Person(Agent):
         imported_base_traits = {}
         for trait_id, value in state.get("base_traits", {}).items():
             topic_id = TraitTopicID(int(trait_id))
-            imported_base_traits[topic_id] = self._build_trait(topic_id, value)
+            imported_base_traits[topic_id] = Trait(topic_id, value)
         if imported_base_traits:
             self.base_traits = imported_base_traits
             self.traits = self.base_traits

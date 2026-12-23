@@ -18,7 +18,7 @@ from gabm.abm.attributes.income import INCOME_DESCRIPTIONS, IncomeID
 from gabm.abm.group import GroupID, Group
 from gabm.abm.attributes.opinion import OpinionTopicID, Opinion
 from gabm.abm.attributes.interest import InterestTopicID, InterestValue, InterestValueMap, Interest
-from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
+from gabm.abm.attributes.trait import TraitTopicID
 
 
 class SurveyEducationID(GABMAttributeID, Enum):

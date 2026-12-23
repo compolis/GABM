@@ -433,6 +433,27 @@ checks still accept other `GABMID` types for compatibility.
     - first-order opinions about others' traits;
     - higher-order opinions (e.g., another person's opinion of traits).
 
+Trait values are numeric state; descriptions are supplied separately and do not
+restrict updates. The default Big Five topic names and descriptions are
+available in `TRAIT_TOPIC_NAMES` and `TRAIT_TOPIC_DESCRIPTIONS`, and the
+standard value descriptions in `TRAIT_VALUE_DESCRIPTIONS`:
+
+```python
+from gabm.abm.attributes.trait import (
+    TRAIT_VALUE_DESCRIPTIONS, Trait, TraitTopicID,
+)
+
+trait = Trait(TraitTopicID(0), 1)
+assert trait.get_description(TRAIT_VALUE_DESCRIPTIONS) == "high"
+trait.set_value(1.5)
+assert trait.get_description(TRAIT_VALUE_DESCRIPTIONS) is None
+assert trait.get_description({1.5: "moderately high"}) == "moderately high"
+```
+
+Lookups match values exactly; fractional or custom values need their own
+descriptions. Callers may maintain topic-specific mappings when different
+traits or applications use different scales.
+
 ### Reflection updates
 
 Use `reflect_on_traits()` to move mutable base traits toward self-perceived trait values:

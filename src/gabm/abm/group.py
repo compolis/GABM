@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from gabm.abm.agent import Agent
 from gabm.abm.attributes.opinion import OpinionTopicID
 from gabm.abm.attributes.interest import InterestTopicID, InterestValue, InterestValueMap, Interest
-from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
+from gabm.abm.attributes.trait import TraitTopicID
 
 class GroupID(GABMID):
     """

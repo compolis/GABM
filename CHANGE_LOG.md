@@ -3,6 +3,16 @@
 A summary of changes are documented in this file.
 
 ## [Unreleased]
+- **Breaking: trait state and descriptions.** Removed `TraitTopic`,
+  `TraitValue` and `TraitValueMap`. Construct `Trait(topic_id, value)` and pass
+  an external value-description mapping to `trait.get_description(mapping)`.
+  Mappings describe exact values and do not restrict updates. Use
+  `TRAIT_TOPIC_NAMES`, `TRAIT_TOPIC_DESCRIPTIONS` and
+  `TRAIT_VALUE_DESCRIPTIONS` for the Big Five metadata and standard levels.
+  `Person.set_base_trait_value` no longer accepts a description. Previously
+  attached custom and generated descriptions must be maintained externally;
+  unmatched values now have no description instead of a generated label.
+  Old pickles containing removed wrappers or the old trait layout need migration.
 - **Breaking: opinion state and descriptions.** Removed `OpinionTopic`,
   `OpinionValue` and `OpinionValueMap`. Construct an opinion as
   `Opinion(topic_id, value)` and keep topic metadata and value-description

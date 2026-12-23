@@ -18,7 +18,6 @@ from gabm.abm.attribute import GABMAttributeID
 from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
 from gabm.abm.attributes.employment import EmploymentMap
 from gabm.abm.attributes.income import INCOME_DESCRIPTIONS, IncomeID
-from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
 
 class Environment():
     """
