@@ -3,6 +3,9 @@
 A summary of changes are documented in this file.
 
 ## [Unreleased]
+- **Breaking: removed empty core environment module.**
+  `gabm.core.environment` was a docstring-only placeholder and can no longer be
+  imported. The simulation environment remains in `gabm.abm.environment`.
 - **Breaking: trait state and descriptions.** Removed `TraitTopic`,
   `TraitValue` and `TraitValueMap`. Construct `Trait(topic_id, value)` and pass
   an external value-description mapping to `trait.get_description(mapping)`.
