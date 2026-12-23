@@ -4,9 +4,8 @@ Income module for GABM.
 
 # Standard library imports
 from enum import Enum
-from typing import TypeVar
 # Local imports
-from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
+from gabm.abm.attribute import GABMAttributeID
 
 class IncomeID(GABMAttributeID, Enum):
     """
@@ -39,35 +38,3 @@ INCOME_DESCRIPTIONS: dict[IncomeID, str] = {
     IncomeID.TOP_0_01_TO_TOP_0_001: "top 0.01% to top 0.001%",
     IncomeID.TOP_0_001: "top 0.001%",
 }
-
-
-IncomeIDType = TypeVar("IncomeIDType", bound=GABMAttributeID)
-
-
-class Income(GABMAttribute[IncomeIDType]):
-    """
-    For representing income.
-
-    Attributes:
-        id (IncomeID): Unique identifier for the income.
-        description (str): The description of the income.
-    """
-    def __init__(self, income_id: IncomeIDType, description: str):
-        """
-        Initialize
-        Args:
-            income_id (IncomeID): The unique identifier for the income.
-            description (str): The description of the income.
-        """
-        super().__init__(income_id, description)
-
-class IncomeMap(GABMAttributeMap[IncomeID, Income[IncomeID]]):
-    """A mapping of IncomeIds to Income.
-
-    Defaults are defined in ``INCOME_DESCRIPTIONS``.
-    """
-    def __init__(self):
-        super().__init__({
-            income_id: Income(income_id, description)
-            for income_id, description in INCOME_DESCRIPTIONS.items()
-        })

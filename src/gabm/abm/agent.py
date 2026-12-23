@@ -26,7 +26,7 @@ from gabm.abm.attributes.region import RegionID, RegionMap
 from gabm.abm.attributes.education import EducationID
 from gabm.abm.attributes.employment import EmploymentID, EmploymentMap
 from gabm.abm.attributes.health import HealthID, HealthMap
-from gabm.abm.attributes.income import IncomeID, IncomeMap
+from gabm.abm.attributes.income import IncomeID
 from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
 from gabm.abm.attributes.values import ValueTopicID, Values
 from gabm.abm.attributes.wealth import WealthID, Wealth

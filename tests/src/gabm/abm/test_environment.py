@@ -13,6 +13,7 @@ from gabm.abm.environment import Environment, Nation
 from gabm.abm.attribute import GABMAttributeID
 from gabm.abm.agent import AgentID, Agent, Person
 from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
+from gabm.abm.attributes.income import INCOME_DESCRIPTIONS, IncomeID
 from gabm.abm.group import GroupID, Group
 from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionValueMap, Opinion
 from gabm.abm.attributes.interest import InterestTopicID, InterestValue, InterestValueMap, Interest
@@ -24,17 +25,47 @@ class SurveyEducationID(GABMAttributeID, Enum):
     DEGREE = 1
 
 
-class SurveyNation(Nation[SurveyEducationID]):
+class SurveyIncomeID(GABMAttributeID, Enum):
+    UNKNOWN = 0
+    LOW = 1
+
+
+class SurveyNation(Nation[SurveyEducationID, IncomeID]):
     def __init__(self, descriptions: dict[SurveyEducationID, str]):
         super().__init__(education_descriptions=descriptions)
 
 
+class FullySurveyedNation(Nation[SurveyEducationID, SurveyIncomeID]):
+    def __init__(
+        self,
+        education: dict[SurveyEducationID, str],
+        income: dict[SurveyIncomeID, str],
+    ):
+        super().__init__(education_descriptions=education, income_descriptions=income)
+
+
 if TYPE_CHECKING:
     default_nation = Nation()
+    assert_type(default_nation, Nation[EducationID, IncomeID])
     assert_type(default_nation.education_descriptions[EducationID.PRIMARY], str)
+    assert_type(default_nation.income_descriptions[IncomeID.ZERO_TO_Q1], str)
     survey_nation = Nation(education_descriptions={SurveyEducationID.DEGREE: "degree"})
+    assert_type(survey_nation, Nation[SurveyEducationID, IncomeID])
     assert_type(survey_nation.education_descriptions[SurveyEducationID.DEGREE], str)
+    assert_type(survey_nation.income_descriptions[IncomeID.ZERO_TO_Q1], str)
+    income_nation = Nation(income_descriptions={SurveyIncomeID.LOW: "low"})
+    assert_type(income_nation, Nation[EducationID, SurveyIncomeID])
+    assert_type(income_nation.education_descriptions[EducationID.PRIMARY], str)
+    assert_type(income_nation.income_descriptions[SurveyIncomeID.LOW], str)
+    custom_nation = Nation(
+        education_descriptions={SurveyEducationID.DEGREE: "degree"},
+        income_descriptions={SurveyIncomeID.LOW: "low"},
+    )
+    assert_type(custom_nation, Nation[SurveyEducationID, SurveyIncomeID])
+    assert_type(custom_nation.education_descriptions[SurveyEducationID.DEGREE], str)
+    assert_type(custom_nation.income_descriptions[SurveyIncomeID.LOW], str)
     assert_type(SurveyNation({}).education_descriptions[SurveyEducationID.DEGREE], str)
+    assert_type(FullySurveyedNation({}, {}).income_descriptions[SurveyIncomeID.LOW], str)
 
 
 def test_nation_education_default_descriptions_are_independent():
@@ -67,6 +98,48 @@ def test_nation_custom_education_descriptions_remain_live():
 
     empty_descriptions = {}
     assert SurveyNation(empty_descriptions).education_descriptions is empty_descriptions
+
+
+def test_nation_income_default_descriptions_are_independent():
+    first = Nation()
+    second = Nation()
+    assert first.income_descriptions == INCOME_DESCRIPTIONS
+    assert first.income_descriptions is not INCOME_DESCRIPTIONS
+    assert first.income_descriptions is not second.income_descriptions
+    assert first.income_descriptions[IncomeID.ZERO_TO_Q1] == "zero to q1"
+    assert isinstance(first.income_descriptions, dict)
+    first.income_descriptions[IncomeID.ZERO_TO_Q1] = "changed"
+    assert second.income_descriptions[IncomeID.ZERO_TO_Q1] == "zero to q1"
+    assert INCOME_DESCRIPTIONS[IncomeID.ZERO_TO_Q1] == "zero to q1"
+    assert not hasattr(first, "income_map")
+    with pytest.raises(KeyError):
+        first.income_descriptions[IncomeID(999)]
+    with pytest.raises(KeyError):
+        first.income_descriptions[EducationID.UNKNOWN]
+
+
+def test_nation_custom_education_and_income_descriptions_remain_live():
+    education = {SurveyEducationID.DEGREE: "degree"}
+    income = {SurveyIncomeID.LOW: "low"}
+    nation = FullySurveyedNation(education, income)
+    assert nation.education_descriptions is education
+    assert nation.income_descriptions is income
+    assert nation.education_descriptions[SurveyEducationID.DEGREE] == "degree"
+    income[SurveyIncomeID.LOW] = "custom low"
+    assert nation.income_descriptions[SurveyIncomeID.LOW] == "custom low"
+    with pytest.raises(KeyError):
+        nation.income_descriptions[SurveyIncomeID.UNKNOWN]
+    with pytest.raises(KeyError):
+        nation.income_descriptions[SurveyEducationID.DEGREE]
+
+    replacement = {SurveyIncomeID.UNKNOWN: "not stated"}
+    nation.income_descriptions = replacement
+    assert nation.income_descriptions is replacement
+    assert nation.income_descriptions[SurveyIncomeID.UNKNOWN] == "not stated"
+    assert nation.education_descriptions is education
+
+    empty_income = {}
+    assert Nation(income_descriptions=empty_income).income_descriptions is empty_income
 
 
 def test_environment_add_agent_and_group():

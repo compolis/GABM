@@ -6,7 +6,6 @@ from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
 from gabm.abm.attributes.employment import EMPLOYMENT_DESCRIPTIONS, EmploymentID, EmploymentMap
 from gabm.abm.attributes.gender import GENDER_DESCRIPTIONS, GenderID, GenderMap
 from gabm.abm.attributes.health import HEALTH_DESCRIPTIONS, HealthID, HealthMap
-from gabm.abm.attributes.income import INCOME_DESCRIPTIONS, IncomeID, IncomeMap
 from gabm.abm.attributes.region import REGION_DESCRIPTIONS, RegionID, RegionMap
 from gabm.abm.attributes.wealth import WEALTH_DESCRIPTIONS, WealthID, WealthMap
 
@@ -27,15 +26,6 @@ from gabm.abm.attributes.wealth import WEALTH_DESCRIPTIONS, WealthID, WealthMap
         (HealthID, HEALTH_DESCRIPTIONS, HealthMap, [
             ("UNKNOWN", "unknown"), ("VERY_GOOD", "very good"), ("GOOD", "good"),
             ("FAIR", "fair"), ("BAD", "bad"), ("VERY_BAD", "very bad"),
-        ]),
-        (IncomeID, INCOME_DESCRIPTIONS, IncomeMap, [
-            ("UNKNOWN", "unknown"), ("ZERO_TO_Q1", "zero to q1"),
-            ("Q1_TO_MEDIAN", "q1 to median"), ("MEDIAN_TO_Q3", "median to q3"),
-            ("Q3_TO_TOP_10", "q3 to top 10%"), ("TOP_10_TO_TOP_1", "top 10% to top 1%"),
-            ("TOP_1_TO_TOP_0_1", "top 1% to top 0.1%"),
-            ("TOP_0_1_TO_TOP_0_01", "top 0.1% to top 0.01%"),
-            ("TOP_0_01_TO_TOP_0_001", "top 0.01% to top 0.001%"),
-            ("TOP_0_001", "top 0.001%"),
         ]),
         (RegionID, REGION_DESCRIPTIONS, RegionMap, [
             ("UNKNOWN", "unknown"), ("NORTH_WEST", "north-west"), ("NORTH", "north"),

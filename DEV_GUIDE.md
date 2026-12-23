@@ -514,11 +514,11 @@ When adding or changing a fixed categorical attribute:
 - Keep existing numeric ID values stable and declare a distinct enum-backed ID
   type. Add an explicit entry for each declared member to the module's
   `*_DESCRIPTIONS` dictionary; descriptions may contain spaces and punctuation.
-- Education uses the descriptions dictionary directly: `Nation` accepts an
-  `education_descriptions` mapping and preserves the ID type of a supplied
-  codebook. Other categorical attributes currently construct default maps from
-  their dictionaries and specialize `GABMAttributeMap` with the matching ID and
-  attribute types.
+- Education and income use their descriptions dictionaries directly: `Nation`
+  accepts `education_descriptions` and `income_descriptions` mappings and
+  preserves their independent ID types. Other categorical attributes currently
+  construct default maps from their dictionaries and specialize
+  `GABMAttributeMap` with the matching ID and attribute types.
 - Update the tests to check the declared IDs, description coverage and
   ordering, description lookups, and separation from other ID types. Preserve existing
   descriptions and undefined-ID behavior unless a behavior change is intended.

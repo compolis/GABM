@@ -3,6 +3,13 @@
 A summary of changes are documented in this file.
 
 ## [Unreleased]
+- **Breaking: income description mappings.** Removed `Income` and `IncomeMap`.
+  `Nation` now takes `income_descriptions` instead of `income_map` and exposes
+  income IDs directly mapped to strings. Replace
+  `nation.income_map[id].description` with `nation.income_descriptions[id]`.
+  Supplied mappings remain live; defaults are copied for each nation. Custom
+  subclasses should use `Nation[EducationIDType, IncomeIDType]` and pass their
+  codebooks to the parent constructor.
 - **Breaking: education description mappings.** Removed `Education` and
   `EducationMap`. `Nation` now takes `education_descriptions` instead of
   `education_map` and exposes one mapping of education IDs directly to strings.

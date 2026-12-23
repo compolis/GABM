@@ -398,12 +398,13 @@ print(Nation().education_descriptions[education_id])  # primary
 ```
 
 Default descriptions are available in the module's `*_DESCRIPTIONS` dictionary.
-Each nation starts with an independent copy of the default education descriptions.
-An injected `Mapping` is retained by reference, allowing applications to supply
-their own distinct ID type and codebook. Direct lookup of an unmapped ID raises
-`KeyError`. Unknown numeric IDs can still be constructed, but have no name or
-default entry. To retain the custom ID type in a subclass, declare it as
-`Nation[YourEducationID]` and pass its codebook as `education_descriptions`.
+Each nation starts with independent copies of the default education and income
+descriptions. An injected `Mapping` is retained by reference, allowing
+applications to supply their own distinct ID types and codebooks. Direct lookup
+of an unmapped ID raises `KeyError`. Unknown numeric IDs can still be
+constructed, but have no name or default entry. To retain custom ID types in a
+subclass, declare it as `Nation[YourEducationID, YourIncomeID]` and pass its
+codebooks as `education_descriptions` and `income_descriptions`.
 `WealthMap` retains its existing `wealth_map` dictionary interface.
 
 Other categorical attribute maps use type annotations to associate the map's
