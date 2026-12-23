@@ -13,6 +13,7 @@ from gabm.abm.environment import Environment, Nation
 from gabm.abm.attribute import GABMAttributeID
 from gabm.abm.agent import AgentID, Agent, Person
 from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
+from gabm.abm.attributes.gender import GENDER_DESCRIPTIONS, GenderID
 from gabm.abm.attributes.income import INCOME_DESCRIPTIONS, IncomeID
 from gabm.abm.group import GroupID, Group
 from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionValueMap, Opinion
@@ -42,6 +43,29 @@ class FullySurveyedNation(Nation[SurveyEducationID, SurveyIncomeID]):
         income: dict[SurveyIncomeID, str],
     ):
         super().__init__(education_descriptions=education, income_descriptions=income)
+
+
+def test_gender_descriptions_defaults_and_custom_mappings():
+    first = Environment()
+    second = Environment()
+    assert first.gender_descriptions == GENDER_DESCRIPTIONS
+    assert first.gender_descriptions is not GENDER_DESCRIPTIONS
+    assert first.gender_descriptions is not second.gender_descriptions
+    assert isinstance(first.gender_descriptions, dict)
+    first.gender_descriptions[GenderID.FEMALE] = "changed"
+    assert second.gender_descriptions[GenderID.FEMALE] == "female"
+    assert GENDER_DESCRIPTIONS[GenderID.FEMALE] == "female"
+    assert not hasattr(first, "gender_map")
+
+    custom = {GenderID.MALE: "custom"}
+    nation = Nation(gender_descriptions=custom)
+    assert nation.gender_descriptions is custom
+    custom[GenderID.MALE] = "updated"
+    assert nation.gender_descriptions[GenderID.MALE] == "updated"
+    replacement = {}
+    nation.gender_descriptions = replacement
+    assert nation.gender_descriptions is replacement
+    assert Environment(gender_descriptions=replacement).gender_descriptions is replacement
 
 
 if TYPE_CHECKING:

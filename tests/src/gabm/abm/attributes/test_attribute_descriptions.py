@@ -4,7 +4,7 @@ import pytest
 
 from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
 from gabm.abm.attributes.employment import EMPLOYMENT_DESCRIPTIONS, EmploymentID, EmploymentMap
-from gabm.abm.attributes.gender import GENDER_DESCRIPTIONS, GenderID, GenderMap
+from gabm.abm.attributes.gender import GenderID
 from gabm.abm.attributes.health import HEALTH_DESCRIPTIONS, HealthID, HealthMap
 from gabm.abm.attributes.region import REGION_DESCRIPTIONS, RegionID, RegionMap
 from gabm.abm.attributes.wealth import WEALTH_DESCRIPTIONS, WealthID, WealthMap
@@ -18,10 +18,6 @@ from gabm.abm.attributes.wealth import WEALTH_DESCRIPTIONS, WealthID, WealthMap
             ("EMPLOYED_PART_TIME", "employed part time"), ("UNEMPLOYED", "unemployed"),
             ("STUDENT", "student"), ("RETIRED", "retired"),
             ("ECONOMICALLY_INACTIVE", "economically inactive"),
-        ]),
-        (GenderID, GENDER_DESCRIPTIONS, GenderMap, [
-            ("UNKNOWN", "unknown"), ("FEMALE", "female"), ("MALE", "male"),
-            ("NON_BINARY", "non-binary"),
         ]),
         (HealthID, HEALTH_DESCRIPTIONS, HealthMap, [
             ("UNKNOWN", "unknown"), ("VERY_GOOD", "very good"), ("GOOD", "good"),

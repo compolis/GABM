@@ -273,28 +273,18 @@ class Person(Agent):
         """
         super().__init__(agent_id=person_id, environment=environment)
         self.gender_id = gender_id
-        # Robust gender_map checking for mocks and real objects
-        gender_map = getattr(environment, 'gender_map', None)
-        if self.gender_id is not None and gender_map is None:
-            message = f"Gender value {self.gender_id} is provided but no gender map is provided. Cannot interpret gender value."
+        gender_descriptions = getattr(environment, "gender_descriptions", None)
+        if self.gender_id is not None and gender_descriptions is None:
+            message = f"Gender value {self.gender_id} is provided but no gender descriptions are available."
             logging.warning(message)
             raise ValueError(message)
-        # Only check for key if gender_map is a real dict-like object
-        if self.gender_id is not None and gender_map is not None:
-            try:
-                # Try to check if gender_id is in gender_map (works for dict, GenderMap, but not for Mock)
-                if hasattr(gender_map, '__contains__') and not self.gender_id in gender_map:
-                    debug_info = (
-                        f"DEBUG: gender_id={self.gender_id!r} (type={type(self.gender_id)}), "
-                        f"environment_map keys={[ (k, type(k)) for k in getattr(gender_map, 'keys', lambda: [])() ]}"
-                    )
-                    print(debug_info)
-                    message = f"Gender value {self.gender_id} is not in the gender map. Valid gender values are: {list(getattr(gender_map, 'keys', lambda: [])())}. Setting gender to None."
-                    logging.warning(message)
-                    raise ValueError(message)
-            except TypeError:
-                # If gender_map is a Mock or not iterable, skip this check
-                pass
+        if self.gender_id is not None and self.gender_id not in gender_descriptions:
+            message = (
+                f"Gender value {self.gender_id} is not in the gender descriptions. "
+                f"Valid gender values are: {list(gender_descriptions.keys())}."
+            )
+            logging.warning(message)
+            raise ValueError(message)
         self.date_of_birth = date_of_birth
         self.year_of_birth, self.age_min, self.age_max = self._resolve_birth_and_age_inputs(
             year_of_birth=year_of_birth,
@@ -657,19 +647,11 @@ class Person(Agent):
         """
         if self.gender_id is None:
             return "none"
-        gender_map = getattr(self.environment, 'gender_map', None)
-        if gender_map is None:
+        gender_descriptions = getattr(self.environment, "gender_descriptions", None)
+        if gender_descriptions is None:
             return str(self.gender_id)
-        # Try to get the gender string, fallback to str(self.gender_id)
-        try:
-            gender = gender_map.get(self.gender_id)
-            if hasattr(gender, 'description'):
-                return gender.description
-            if gender is not None:
-                return str(gender)
-        except Exception:
-            pass
-        return str(self.gender_id)
+        gender = gender_descriptions.get(self.gender_id)
+        return gender if gender is not None else str(self.gender_id)
 
     def get_interest(self, interest_id: InterestTopicID) -> 'Interest':
         """

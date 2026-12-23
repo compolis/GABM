@@ -56,7 +56,7 @@ ID = TypeVar("ID", bound=GABMID)
 
 class GABMAttribute(Generic[ID]):
     """
-    Generic base class for attributes (e.g., Gender, Health).
+    Generic base class for attributes (e.g., Health).
 
     Attributes:
         id: Unique identifier object (e.g., GenderID, HealthID).
@@ -85,7 +85,7 @@ Attribute = TypeVar("Attribute", bound=GABMAttribute[Any])
 
 class GABMAttributeMap(Generic[ID, Attribute]):
     """
-    Generic base class for attribute maps (e.g., GenderMap, HealthMap).
+    Generic base class for attribute maps (e.g., HealthMap).
 
     Subclasses should pair their ID and attribute types. Iteration yields
     attribute values, and the supplied dictionary remains the backing store.
@@ -186,7 +186,7 @@ class GABMAttributeMap(Generic[ID, Attribute]):
         Add an attribute to the map.
 
         Args:
-            attr: An instance of an attribute (e.g., Gender, Health).
+            attr: An instance of an attribute (e.g., Health).
         """
         if not isinstance(attr, GABMAttribute):
             raise TypeError(f"Value must be an GABMAttribute, got {type(attr)}")

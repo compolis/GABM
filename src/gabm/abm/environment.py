@@ -10,11 +10,10 @@ from pathlib import Path
 from datetime import date, timedelta
 # Local imports
 from gabm.abm.agent import Agent
-from gabm.abm.attributes.gender import GenderID
+from gabm.abm.attributes.gender import GENDER_DESCRIPTIONS, GenderID
 from gabm.abm.attributes.interest import InterestTopicID, InterestValue, InterestValueMap, Interest
 from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionValueMap, Opinion
 from gabm.abm.group import Group
-from gabm.abm.attributes.gender import GenderMap
 from gabm.abm.attributes.region import RegionMap
 from gabm.abm.attribute import GABMAttributeID
 from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
@@ -39,8 +38,8 @@ class Environment():
             A dictionary of active groups in the environment.
         groups_inactive (Dict[GroupID, Group]):
             A dictionary of inactive groups in the environment.
-        gender_map (GenderMap):
-            A map for gender attribute lookups.
+        gender_descriptions (Mapping[GenderID, str]):
+            Gender IDs mapped to descriptions.
         interests (Dict[InterestTopicID, InterestValue]):
             A dictionary of interests.
             The key is an InterestTopicID, the value is an InterestValue object.
@@ -51,7 +50,7 @@ class Environment():
 
     def __init__(self, year: int = 2026, name: str = "Earth",
         current_date: date = None,
-        gender_map: GenderMap = None,
+        gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
         opinions: Dict[OpinionTopicID, OpinionValue] = None):
         """
@@ -64,8 +63,9 @@ class Environment():
                 Optional simulation calendar date for sub-year stepping.
             name (str):
                 The name of the environment.
-            gender_map (GenderMap):
-                A GenderMap instance for gender attribute lookups.
+            gender_descriptions (Mapping[GenderID, str]):
+                Gender descriptions. Supplied mappings remain live; defaults
+                are copied per environment.
             interests (Dict[InterestTopicID, InterestValue]):
                 A dictionary of interests, where the key is an InterestTopicID and the value is an InterestValue object.
                 This allows the environment to have an overview of interests of Persons and InterestGroups.
@@ -84,7 +84,10 @@ class Environment():
         self.agents_inactive: Dict = {}
         self.groups_active: Dict = {}
         self.groups_inactive: Dict = {}
-        self.gender_map = gender_map if gender_map is not None else GenderMap()
+        self.gender_descriptions = (
+            gender_descriptions if gender_descriptions is not None
+            else GENDER_DESCRIPTIONS.copy()
+        )
         self.interests = interests if interests is not None else {}
         self.opinions = opinions if opinions is not None else {}
 
@@ -139,7 +142,7 @@ class Environment():
         return f"{class_name}: year={self.year}, name='{self.name}', " \
                f"agents_active={len(self.agents_active)}, agents_inactive={len(self.agents_inactive)}, " \
                f"groups_active={len(self.groups_active)}, groups_inactive={len(self.groups_inactive)}, " \
-               f"gender_map={self.gender_map}, " \
+               f"gender_descriptions={self.gender_descriptions}, " \
                f"interests={len(self.interests)}, " \
                f"opinions={len(self.opinions)}"
 
@@ -261,7 +264,7 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
     
     @overload
     def __init__(self: "Nation[EducationID, IncomeID]", year: int = 2026, name: str = "Earth",
-        gender_map: GenderMap = None,
+        gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
         opinions: Dict[OpinionTopicID, OpinionValue] = None,
         region_map: RegionMap = None,
@@ -271,7 +274,7 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
 
     @overload
     def __init__(self: "Nation[EducationIDType, IncomeID]", year: int = 2026, name: str = "Earth",
-        gender_map: GenderMap = None,
+        gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
         opinions: Dict[OpinionTopicID, OpinionValue] = None,
         region_map: RegionMap = None, *,
@@ -281,7 +284,7 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
 
     @overload
     def __init__(self: "Nation[EducationID, IncomeIDType]", year: int = 2026, name: str = "Earth",
-        gender_map: GenderMap = None,
+        gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
         opinions: Dict[OpinionTopicID, OpinionValue] = None,
         region_map: RegionMap = None,
@@ -291,7 +294,7 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
 
     @overload
     def __init__(self: "Nation[EducationIDType, IncomeIDType]", year: int = 2026, name: str = "Earth",
-        gender_map: GenderMap = None,
+        gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
         opinions: Dict[OpinionTopicID, OpinionValue] = None,
         region_map: RegionMap = None, *,
@@ -300,7 +303,7 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
         income_descriptions: Mapping[IncomeIDType, str]): ...
 
     def __init__(self, year: int = 2026, name: str = "Earth",
-        gender_map: GenderMap = None,
+        gender_descriptions: Mapping[GenderID, str] | None = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
         opinions: Dict[OpinionTopicID, OpinionValue] = None,
         region_map: RegionMap = None,
@@ -314,8 +317,8 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
                 The current year in the simulation.
             interests (Dict[InterestTopicID, InterestValue]):
                 A dictionary of interests in the nation.
-            gender_map (GenderMap):
-                A GenderMap instance for gender attribute lookups.
+            gender_descriptions (Mapping[GenderID, str]):
+                Gender descriptions retained by reference if supplied.
             region_map (RegionMap):
                 A RegionMap instance for region attribute lookups.
             education_descriptions (Mapping):
@@ -331,7 +334,7 @@ class Nation(Environment, Generic[EducationIDType, IncomeIDType]):
         super().__init__(
             year=year,
             name=name,
-            gender_map=gender_map,
+            gender_descriptions=gender_descriptions,
             interests=interests,
             opinions=opinions,
         )

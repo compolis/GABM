@@ -9,7 +9,6 @@ import pytest
 # Local imports
 from gabm.abm.environment import Environment
 from gabm.abm.agent import PersonID, Person
-from gabm.abm.attributes.gender import GenderMap
 from gabm.abm.attributes.interest import InterestTopicID, InterestTopic, Interest, InterestValue, InterestValueMap
 from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
 from gabm.abm.attributes.values import ValueTopicID, ValueStrengthMap, Values
@@ -45,7 +44,7 @@ def test_person_traits_are_optional_and_deep_copied():
     """
     Test that Person traits are optional and deep copied.
     """
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     openness = _make_trait(0, 2, "very high")
     traits = {TraitTopicID(0): openness}
 
@@ -60,7 +59,7 @@ def test_generate_interests_from_traits_reproducible_with_global_seed():
     """
     Test that generating interests from traits is reproducible with a global seed.
     """
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     traits = {TraitTopicID(0): _make_trait(0, 2, "very high")}
 
     person_a = Person(person_id=PersonID(11), environment=environment, year_of_birth=None, gender_id=None, traits=traits)
@@ -82,7 +81,7 @@ def test_generate_interests_from_traits_openness_affects_interest_count():
     """
     Test that higher openness trait values lead to more generated interests.
     """
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     high_traits = {TraitTopicID(0): _make_trait(0, 2, "very high")}
     low_traits = {TraitTopicID(0): _make_trait(0, -1, "low")}
 
@@ -103,7 +102,7 @@ def test_generate_interests_from_traits_does_not_overwrite_existing_by_default()
     """
     Test that generating interests from traits does not overwrite existing interests by default.
     """
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     existing = {InterestTopicID(8): _make_interest(8, 1, "interested")}
     traits = {TraitTopicID(0): _make_trait(0, 2, "very high")}
 
@@ -118,7 +117,7 @@ def test_generate_interests_from_traits_reproducible_with_seed_argument():
     """
     Test that generating interests from traits is reproducible with a seed argument.
     """
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     traits = {TraitTopicID(0): _make_trait(0, 1, "high")}
 
     person_a = Person(person_id=PersonID(16), environment=environment, year_of_birth=None, gender_id=None, traits=traits)
@@ -137,7 +136,7 @@ def test_generate_interests_from_traits_reproducible_with_seed_argument():
 
 def test_generate_interests_from_traits_can_use_custom_interest_topics():
     """Test generating interests from a caller-provided topic catalog."""
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     traits = {TraitTopicID(0): _make_trait(0, 1, "high")}
     person = Person(person_id=PersonID(27), environment=environment, year_of_birth=None, gender_id=None, traits=traits)
 
@@ -156,7 +155,7 @@ def test_generate_interests_from_traits_can_use_custom_interest_topics():
 
 def test_generate_default_interests_uses_default_topic_catalog():
     """Test Person convenience wrapper for default trait-guided interest generation."""
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     traits = {TraitTopicID(0): _make_trait(0, 1, "high")}
     person = Person(person_id=PersonID(28), environment=environment, year_of_birth=None, gender_id=None, traits=traits)
 
@@ -169,7 +168,7 @@ def test_generate_default_interests_uses_default_topic_catalog():
 
 def test_with_random_traits_reproducible_with_seed():
     """Test Person factory for random traits is deterministic when seeded."""
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     seed = 42
     person_a = Person.with_random_traits(
         person_id=PersonID(29),
@@ -194,7 +193,7 @@ def test_with_random_traits_reproducible_with_seed():
 
 def test_with_random_traits_can_generate_default_interests():
     """Test Person factory can optionally generate trait-guided default interests."""
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     seed = 42
     intersest_seed = seed + 1
     person = Person.with_random_traits(
@@ -213,7 +212,7 @@ def test_with_random_traits_can_generate_default_interests():
 
 def test_get_interests_summary_all_neutral_message():
     """Test summary for all-neutral interests."""
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     person = Person(person_id=PersonID(34), environment=environment, year_of_birth=None, gender_id=None)
     person.interests = {
         InterestTopicID(1): _make_interest(1, 0, "neutral"),
@@ -227,7 +226,7 @@ def test_get_interests_summary_all_neutral_message():
 
 def test_get_interests_summary_prioritizes_strongest_like_and_dislike():
     """Test summary highlights strongest interests and disinterests."""
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     person = Person(person_id=PersonID(32), environment=environment, year_of_birth=None, gender_id=None)
     person.interests = {
         InterestTopicID(3): _make_interest(3, 2, "very interested"),
@@ -243,7 +242,7 @@ def test_get_interests_summary_prioritizes_strongest_like_and_dislike():
 
 def test_get_interests_summary_falls_back_to_interested_and_disliked():
     """Test summary fallback when no very interested/disinterested values exist."""
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     person = Person(person_id=PersonID(33), environment=environment, year_of_birth=None, gender_id=None)
     person.interests = {
         InterestTopicID(3): _make_interest(3, 1, "interested"),
@@ -258,7 +257,7 @@ def test_get_interests_summary_falls_back_to_interested_and_disliked():
 
 def test_get_interests_summary_only_disinterests():
     """Test summary when only disinterests are present."""
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     person = Person(person_id=PersonID(35), environment=environment, year_of_birth=None, gender_id=None)
     person.interests = {
         InterestTopicID(4): _make_interest(4, -2, "strongly dislike"),
@@ -273,7 +272,7 @@ def test_get_interests_summary_only_disinterests():
 
 def test_get_interests_summary_only_interests():
     """Test summary when only interests are present."""
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     person = Person(person_id=PersonID(36), environment=environment, year_of_birth=None, gender_id=None)
     person.interests = {
         InterestTopicID(3): _make_interest(3, 1, "interested"),
@@ -288,7 +287,7 @@ def test_get_interests_summary_only_interests():
 
 def test_person_values_auto_generated_by_default():
     """Test that values are generated when none are provided."""
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     person = Person(person_id=PersonID(37), environment=environment, year_of_birth=1996, gender_id=None)
 
     assert len(person.values) == 10
@@ -297,7 +296,7 @@ def test_person_values_auto_generated_by_default():
 
 def test_person_values_can_be_provided_and_deep_copied():
     """Test provided values are deep copied and retained."""
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     provided_values = Values.default_profile(seed=42, stochastic=False)
     person = Person(
         person_id=PersonID(38),
@@ -313,7 +312,7 @@ def test_person_values_can_be_provided_and_deep_copied():
 
 def test_generate_values_profile_reproducible_with_seed():
     """Test regenerating values profile is reproducible with seed."""
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     person_a = Person(person_id=PersonID(39), environment=environment, year_of_birth=1995, gender_id=None)
     person_b = Person(person_id=PersonID(40), environment=environment, year_of_birth=1995, gender_id=None)
 
@@ -326,7 +325,7 @@ def test_generate_values_profile_reproducible_with_seed():
 
 def test_get_values_summary_highlights_top_and_low_priorities():
     """Test values summary highlights highest and lowest-priority domains."""
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     person = Person(person_id=PersonID(41), environment=environment, year_of_birth=1990, gender_id=None)
     person.values = {
         ValueTopicID(0): _make_value(0, 5, "core priority"),
@@ -341,7 +340,7 @@ def test_get_values_summary_highlights_top_and_low_priorities():
 
 def test_get_values_summary_balanced_message_for_flat_profile():
     """Test values summary when priorities are equal across domains."""
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     person = Person(person_id=PersonID(42), environment=environment, year_of_birth=1990, gender_id=None)
     person.values = {
         ValueTopicID(0): _make_value(0, 3, "important"),
@@ -355,7 +354,7 @@ def test_get_values_summary_balanced_message_for_flat_profile():
 
 def test_get_values_summary_no_profile_message():
     """Test values summary when no values profile exists."""
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     person = Person(person_id=PersonID(43), environment=environment, year_of_birth=1990, gender_id=None)
     person.values = {}
 
@@ -368,7 +367,7 @@ def test_person_has_immutable_initial_big_five_values():
     """
     Test that a Person has immutable initial Big Five trait values.
     """
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     person = Person(person_id=PersonID(18), environment=environment, year_of_birth=None, gender_id=None)
 
     for trait_topic in range(5):
@@ -383,7 +382,7 @@ def test_base_traits_can_change_without_changing_initial_values():
     """
     Test that changing a Person's base trait values does not change the initial values.
     """
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     traits = {TraitTopicID(0): _make_trait(0, 2, "very high")}
     person = Person(person_id=PersonID(19), environment=environment, year_of_birth=None, gender_id=None, traits=traits)
 
@@ -398,7 +397,7 @@ def test_self_and_other_trait_opinions_support_higher_order():
     """
     Test that a Person can have self and other trait opinions with higher order values.
     """
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     person = Person(person_id=PersonID(20), environment=environment, year_of_birth=None, gender_id=None)
 
     openness = TraitTopicID(0)
@@ -419,7 +418,7 @@ def test_trait_state_export_import_roundtrip():
     """
     Test that exporting and importing a Person's trait state preserves the trait values and opinions.
     """
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     source = Person(person_id=PersonID(22), environment=environment, year_of_birth=None, gender_id=None)
 
     openness = TraitTopicID(0)
@@ -442,7 +441,7 @@ def test_reflect_on_traits_moves_towards_self_opinion_reproducibly():
     """
     Test that reflecting on traits moves the base trait values towards the self-opinion values reproducibly.
     """
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     person_a = Person(person_id=PersonID(24), environment=environment, year_of_birth=None, gender_id=None)
     person_b = Person(person_id=PersonID(25), environment=environment, year_of_birth=None, gender_id=None)
 
@@ -464,7 +463,7 @@ def test_reflect_on_traits_rejects_negative_learning_rate():
     """
     Test that reflect_on_traits raises a ValueError for negative learning rates.
     """
-    environment = Environment(year=2026, name="Earth", gender_map=GenderMap())
+    environment = Environment(year=2026, name="Earth")
     person = Person(person_id=PersonID(26), environment=environment, year_of_birth=None, gender_id=None)
 
     with pytest.raises(ValueError):

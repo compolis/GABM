@@ -3,6 +3,13 @@
 A summary of changes are documented in this file.
 
 ## [Unreleased]
+- **Breaking: gender description mappings.** Removed `Gender` and `GenderMap`.
+  `Environment` and `Nation` take `gender_descriptions` instead of `gender_map`.
+  Replace `environment.gender_map[id].description` with
+  `environment.gender_descriptions[id]`. Supplied mappings remain live and
+  defaults are copied per environment. `Person` still validates gender IDs on
+  construction and falls back to the ID string if its description is missing
+  later; mapping errors are no longer silently suppressed.
 - **Breaking: income description mappings.** Removed `Income` and `IncomeMap`.
   `Nation` now takes `income_descriptions` instead of `income_map` and exposes
   income IDs directly mapped to strings. Replace

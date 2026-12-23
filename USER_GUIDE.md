@@ -398,7 +398,8 @@ print(Nation().education_descriptions[education_id])  # primary
 ```
 
 Default descriptions are available in the module's `*_DESCRIPTIONS` dictionary.
-Each nation starts with independent copies of the default education and income
+Each environment starts with an independent copy of the default gender
+descriptions, and each nation also copies the default education and income
 descriptions. An injected `Mapping` is retained by reference, allowing
 applications to supply their own distinct ID types and codebooks. Direct lookup
 of an unmapped ID raises `KeyError`. Unknown numeric IDs can still be
@@ -406,6 +407,11 @@ constructed, but have no name or default entry. To retain custom ID types in a
 subclass, declare it as `Nation[YourEducationID, YourIncomeID]` and pass its
 codebooks as `education_descriptions` and `income_descriptions`.
 `WealthMap` retains its existing `wealth_map` dictionary interface.
+
+`Person` checks that a non-`None` gender ID is present during construction.
+If the mapping later loses that ID, `get_gender()` falls back to the ID's string;
+for `None`, it returns `"none"`. Gender descriptions still influence name
+selection, value generation and similarity calculations.
 
 Other categorical attribute maps use type annotations to associate the map's
 ID and attribute types. These annotations help static type checkers; runtime

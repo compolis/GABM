@@ -8,7 +8,7 @@ import pytest
 
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
-from gabm.abm.attributes.gender import Gender, GenderID, GenderMap
+from gabm.abm.attributes.gender import GenderID
 from gabm.abm.attributes.wealth import Wealth, WealthID, WealthMap
 
 
@@ -21,10 +21,8 @@ class DemoAttribute(GABMAttribute):
 
 
 if TYPE_CHECKING:
-    gender_map = GenderMap()
-    assert_type(gender_map[GenderID.FEMALE], Gender)
-    assert_type(gender_map[GenderID.FEMALE].id, GenderID)
-    assert_type(gender_map.get(GenderID.FEMALE), Gender | None)
+    demo_map = GABMAttributeMap({DemoAttributeID(1): GABMAttribute(DemoAttributeID(1), "demo")})
+    assert_type(demo_map.get(DemoAttributeID(1)), GABMAttribute[DemoAttributeID] | None)
     assert_type(GABMAttribute(DemoAttributeID(1), "demo").id, DemoAttributeID)
 
 
@@ -103,9 +101,9 @@ def test_attribute_map_preserves_lookup_and_iteration_contract():
     values[second] = DemoAttribute(second, "two")
     assert amap[second] is values[second]
     assert amap.get(GenderID.UNKNOWN) is None
-    gender = Gender(GenderID.FEMALE, "female")
-    amap.add(gender)
-    assert amap[GenderID.FEMALE] is gender
+    other = GABMAttribute(GenderID.FEMALE, "female")
+    amap.add(other)
+    assert amap[GenderID.FEMALE] is other
 
 
 def test_wealth_map_legacy_and_inherited_interfaces_share_storage():
