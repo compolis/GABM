@@ -20,7 +20,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="gabm.abm.attributes.values module" href="gabm.abm.attributes.values.html" />
-    <link rel="prev" title="gabm.abm.attributes.region module" href="gabm.abm.attributes.region.html" /> 
+    <link rel="prev" title="gabm.abm.attributes.opinion module" href="gabm.abm.attributes.opinion.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -124,178 +124,43 @@
              
   <section id="module-gabm.abm.attributes.trait">
 <span id="gabm-abm-attributes-trait-module"></span><h1>gabm.abm.attributes.trait module<a class="headerlink" href="#module-gabm.abm.attributes.trait" title="Link to this heading"></a></h1>
-<p>Trait module for GABM.</p>
-<p>For attributing personal traits to agents, which can influence their behavior and interactions within the simulation.</p>
-<dl class="simple">
-<dt>Five personality traits from (<a class="reference external" href="https://en.wikipedia.org/wiki/Personality">https://en.wikipedia.org/wiki/Personality</a>) are:</dt><dd><dl class="simple">
-<dt>Openness to experience</dt><dd><p>People high in this tend to be imaginative, insightful, have a broad range of interests, and are curious about the world around them.</p>
-</dd>
-<dt>Conscientiousness</dt><dd><p>People high in this tend to be thoughtful, have good impulse control, and exhibit goal-directed behaviors. They tend to be organized and mindful of details.</p>
-</dd>
-<dt>Extraversion</dt><dd><p>People high in this tend to be excitable, sociable, talkative, assertive, and have high amounts of emotional expressiveness. They tend to be outgoing and tend to gain energy in social situations. Being around other people helps them feel energized and excited.</p>
-</dd>
-<dt>Agreeableness </dt><dd><p>People high in this tend to be trustworthy, altruistic, kind, and affectionate. They tend to be more cooperative while those low in this trait tend to be more competitive and sometimes manipulative.</p>
-</dd>
-<dt>Neuroticism</dt><dd><p>People high in this tend to be sad, moody, and emotionally unstable. They tend to experience mood swings, anxiety, irritability, and sadness. Those low in this trait tend to be more stable and emotionally resilient.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<p>Trait topics, descriptive catalogs and mutable trait state.</p>
+<p>Traits are relatively stable dispositional tendencies, distinct from values
+(priorities) and interests (topics of engagement). Stability is a modelling
+assumption, not immutability: a person’s base traits can change. A person’s
+perception of a trait is separate from the represented trait itself.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="gabm.abm.attributes.trait.TraitTopicID">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.trait.</span></span><span class="sig-name descname"><span class="pre">TraitTopicID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trait_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.trait.TraitTopicID" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttributeID" title="gabm.abm.attribute.GABMAttributeID"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code></a></p>
-<p>A unique identifier for a trait topic.</p>
-<dl class="simple">
-<dt>Attributes:</dt><dd><p>id (int): The unique identifier for the trait.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="gabm.abm.attributes.trait.TraitTopic">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.trait.</span></span><span class="sig-name descname"><span class="pre">TraitTopic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trait_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.trait.TraitTopicID" title="gabm.abm.attributes.trait.TraitTopicID"><span class="pre">TraitTopicID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">trait_topic</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.trait.TraitTopic" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>A trait topic.</p>
-<dl class="simple">
-<dt>Attributes:</dt><dd><p>trait_topic_id (TraitTopicID): The unique identifier for the trait.
-trait_topic (str): The trait topic.
-description (str): A description of the trait.</p>
-</dd>
-<dt>Examples:</dt><dd><p>trait_topic_id = 0, trait_topic = “Openness to experience”, description = “A trait that features characteristics such as imagination and insight. People high in this trait also tend to have a broad range of interests.”
-trait_topic_id = 1, trait_topic = “Conscientiousness”, description = “A trait that features high levels of thoughtfulness, good impulse control, and goal-directed behaviors. Those high in conscientiousness tend to be organized and mindful of details.”
-trait_topic_id = 2, trait_topic = “Extraversion”, description = “A trait that features characteristics such as excitability, sociability, talkativeness, assertiveness, and high amounts of emotional expressiveness. People high in extraversion are outgoing and tend to gain energy in social situations. Being around other people helps them feel energized and excited.”
-trait_topic_id = 3, trait_topic = “Agreeableness”, description = “A trait that features attributes such as trust, altruism, kindness, affection, and other prosocial behaviors. People high in agreeableness tend to be more cooperative while those low in this trait tend to be more competitive and sometimes manipulative.”
-trait_topic_id = 4, trait_topic = “Neuroticism”, description = “A trait that features characteristics such as sadness, moodiness, and emotional instability. Individuals high in this trait tend to experience mood swings, anxiety, irritability, and sadness. Those low in this trait tend to be more stable and emotionally resilient.”</p>
-</dd>
-</dl>
-<dl class="py method">
-<dt class="sig sig-object py" id="gabm.abm.attributes.trait.TraitTopic.default_topics">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">default_topics</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gabm.abm.attributes.trait.TraitTopicID" title="gabm.abm.attributes.trait.TraitTopicID"><span class="pre">TraitTopicID</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#gabm.abm.attributes.trait.TraitTopic" title="gabm.abm.attributes.trait.TraitTopic"><span class="pre">TraitTopic</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#gabm.abm.attributes.trait.TraitTopic.default_topics" title="Link to this definition"></a></dt>
-<dd><p>Return the canonical Big Five trait topic catalog.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="gabm.abm.attributes.trait.TraitTopic.default_topic_ids">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">default_topic_ids</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gabm.abm.attributes.trait.TraitTopicID" title="gabm.abm.attributes.trait.TraitTopicID"><span class="pre">TraitTopicID</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#gabm.abm.attributes.trait.TraitTopic.default_topic_ids" title="Link to this definition"></a></dt>
-<dd><p>Return default Big Five topic IDs in deterministic order.</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="gabm.abm.attributes.trait.TraitValue">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.trait.</span></span><span class="sig-name descname"><span class="pre">TraitValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trait_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.trait.TraitTopicID" title="gabm.abm.attributes.trait.TraitTopicID"><span class="pre">TraitTopicID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.trait.TraitValue" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>A value for a trait.</p>
-<dl class="simple">
-<dt>Attributes:</dt><dd><dl class="simple">
-<dt>trait_topic_id (TraitTopicID):</dt><dd><p>The unique identifier for the trait topic.</p>
-</dd>
-<dt>value (int):</dt><dd><p>An integer value of the trait. This can be used as a key in a
-dictionary to map to the description. This could be a number mapped to a
-bipolar Likert scale (<a class="reference external" href="https://en.wikipedia.org/wiki/Likert_scale">https://en.wikipedia.org/wiki/Likert_scale</a>) survey
-response option. It is left to the user to decide how to interpret the
-value, and what it maps onto.</p>
-</dd>
-<dt>description (str):</dt><dd><p>A description of the trait value.</p>
-</dd>
-</dl>
-</dd>
-</dl>
-<p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;Very low&quot;</span>
-<span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Low&quot;</span>
- <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;Neither high nor low&quot;</span>
- <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;High&quot;</span>
- <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;Very high&quot;</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="gabm.abm.attributes.trait.TraitValueMap">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.trait.</span></span><span class="sig-name descname"><span class="pre">TraitValueMap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gabm.abm.attributes.trait.TraitTopicID" title="gabm.abm.attributes.trait.TraitTopicID"><span class="pre">TraitTopicID</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#gabm.abm.attributes.trait.TraitValue" title="gabm.abm.attributes.trait.TraitValue"><span class="pre">TraitValue</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.trait.TraitValueMap" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>A dictionary of TraitValue objects.</p>
-<p>The key is a TraitTopicID, the value is a TraitValue object.</p>
-<p>This can be used to map from a TraitTopicID and value to a description of the trait value.
-For example, if the trait is “neuroticism”, then valid values might be -2, -1, 0, 1, 2, where -2 is “Very low neuroticism” and 2 is “Very high neuroticism”.
-The user can choose to enforce valid values or allow for more flexible representations of traits.
-The description of the trait value can be retrieved using the get_description() method, which looks up the description based on the trait TopicID and value in the trait_values dictionary.
-If the value is not found in the trait_values, None will be returned.
-This allows for a clear mapping between numerical values and their corresponding descriptions, which can be useful for interpreting and analyzing traits in the simulation.</p>
-<dl class="simple">
-<dt>Attributes:</dt><dd><p>values (Dict[TraitTopicID, TraitValue]): A dictionary mapping TraitTopicID objects to TraitValue objects.</p>
-</dd>
-</dl>
-<dl class="py method">
-<dt class="sig sig-object py" id="gabm.abm.attributes.trait.TraitValueMap.default_for_topic">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">default_for_topic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trait_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.trait.TraitTopicID" title="gabm.abm.attributes.trait.TraitTopicID"><span class="pre">TraitTopicID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'neither</span> <span class="pre">high</span> <span class="pre">nor</span> <span class="pre">low'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#gabm.abm.attributes.trait.TraitValueMap" title="gabm.abm.attributes.trait.TraitValueMap"><span class="pre">TraitValueMap</span></a></span></span><a class="headerlink" href="#gabm.abm.attributes.trait.TraitValueMap.default_for_topic" title="Link to this definition"></a></dt>
-<dd><p>Build a default value map for one trait topic.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="gabm.abm.attributes.trait.TraitValueMap.default_for_topics">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">default_for_topics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">topic_ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gabm.abm.attributes.trait.TraitTopicID" title="gabm.abm.attributes.trait.TraitTopicID"><span class="pre">TraitTopicID</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'neither</span> <span class="pre">high</span> <span class="pre">nor</span> <span class="pre">low'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#gabm.abm.attributes.trait.TraitValueMap" title="gabm.abm.attributes.trait.TraitValueMap"><span class="pre">TraitValueMap</span></a></span></span><a class="headerlink" href="#gabm.abm.attributes.trait.TraitValueMap.default_for_topics" title="Link to this definition"></a></dt>
-<dd><p>Build default values for multiple trait topics.</p>
-</dd></dl>
-
+<p>A distinct identifier for a trait topic.</p>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="gabm.abm.attributes.trait.Trait">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.trait.</span></span><span class="sig-name descname"><span class="pre">Trait</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trait_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.trait.TraitTopicID" title="gabm.abm.attributes.trait.TraitTopicID"><span class="pre">TraitTopicID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">trait_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.trait.TraitValueMap" title="gabm.abm.attributes.trait.TraitValueMap"><span class="pre">TraitValueMap</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.trait.Trait" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.trait.</span></span><span class="sig-name descname"><span class="pre">Trait</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trait_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.trait.TraitTopicID" title="gabm.abm.attributes.trait.TraitTopicID"><span class="pre">TraitTopicID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.trait.Trait" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>A Trait can belong to a Person, TraitGroup, or Environment.</p>
-<dl class="simple">
-<dt>Attributes:</dt><dd><p>trait_topic_id (TraitTopicID): The unique identifier for the trait topic.
-trait_values (TraitValueMap): The trait values for the trait topic.
-value (int): The value of the trait.</p>
-</dd>
-</dl>
+<p>A trait about a topic, represented by a numeric value.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="gabm.abm.attributes.trait.Trait.get_description">
-<span class="sig-name descname"><span class="pre">get_description</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#gabm.abm.attributes.trait.Trait.get_description" title="Link to this definition"></a></dt>
-<dd><p>Get the description of the trait value.</p>
-<dl class="simple">
-<dt>Returns:</dt><dd><p>str: The description of the trait value, or None if not found.</p>
-</dd>
-</dl>
+<span class="sig-name descname"><span class="pre">get_description</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">descriptions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#gabm.abm.attributes.trait.Trait.get_description" title="Link to this definition"></a></dt>
+<dd><p>Return the exact value’s description, if one is supplied.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="gabm.abm.attributes.trait.Trait.get_value">
-<span class="sig-name descname"><span class="pre">get_value</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#gabm.abm.attributes.trait.Trait.get_value" title="Link to this definition"></a></dt>
-<dd><p>Get the value of the trait.</p>
-<dl class="simple">
-<dt>Returns:</dt><dd><p>int: The value of the trait.</p>
-</dd>
-</dl>
-</dd></dl>
+<span class="sig-name descname"><span class="pre">get_value</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span></span></span><a class="headerlink" href="#gabm.abm.attributes.trait.Trait.get_value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="gabm.abm.attributes.trait.Trait.set_value">
-<span class="sig-name descname"><span class="pre">set_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.trait.Trait.set_value" title="Link to this definition"></a></dt>
-<dd><p>Set the value of the trait.</p>
-<dl class="simple">
-<dt>Args:</dt><dd><p>value: The new value of the trait.</p>
-</dd>
-</dl>
-</dd></dl>
+<span class="sig-name descname"><span class="pre">set_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.trait.Trait.set_value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="gabm.abm.attributes.trait.Trait.random_profile">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">random_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topic_ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gabm.abm.attributes.trait.TraitTopicID" title="gabm.abm.attributes.trait.TraitTopicID"><span class="pre">TraitTopicID</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_choices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gabm.abm.attributes.trait.TraitTopicID" title="gabm.abm.attributes.trait.TraitTopicID"><span class="pre">TraitTopicID</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#gabm.abm.attributes.trait.Trait" title="gabm.abm.attributes.trait.Trait"><span class="pre">Trait</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#gabm.abm.attributes.trait.Trait.random_profile" title="Link to this definition"></a></dt>
-<dd><p>Build a random trait profile (default: Big Five topics).</p>
-<dl class="simple">
-<dt>Args:</dt><dd><p>seed: Optional deterministic seed.
-topic_ids: Optional trait topics to generate. Defaults to Big Five.
-value_choices: Optional allowed values. Defaults to [-2, -1, 0, 1, 2].</p>
-</dd>
-<dt>Returns:</dt><dd><p>Dictionary of TraitTopicID -&gt; Trait.</p>
-</dd>
-</dl>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">random_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topic_ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gabm.abm.attributes.trait.TraitTopicID" title="gabm.abm.attributes.trait.TraitTopicID"><span class="pre">TraitTopicID</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_choices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gabm.abm.attributes.trait.TraitTopicID" title="gabm.abm.attributes.trait.TraitTopicID"><span class="pre">TraitTopicID</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#gabm.abm.attributes.trait.Trait" title="gabm.abm.attributes.trait.Trait"><span class="pre">Trait</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#gabm.abm.attributes.trait.Trait.random_profile" title="Link to this definition"></a></dt>
+<dd><p>Generate a reproducible profile, using Big Five topics by default.</p>
 </dd></dl>
 
 </dd></dl>
@@ -306,7 +171,7 @@ value_choices: Optional allowed values. Defaults to [-2, -1, 0, 1, 2].</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="gabm.abm.attributes.region.html" class="btn btn-neutral float-left" title="gabm.abm.attributes.region module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="gabm.abm.attributes.opinion.html" class="btn btn-neutral float-left" title="gabm.abm.attributes.opinion module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="gabm.abm.attributes.values.html" class="btn btn-neutral float-right" title="gabm.abm.attributes.values module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

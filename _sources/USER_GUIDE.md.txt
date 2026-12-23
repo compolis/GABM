@@ -7,6 +7,7 @@
 - [Run the Main Program](#run-the-main-program)
 - [Advanced Guides](#advanced-guides)
 - [Categorical Attribute Descriptions](#categorical-attribute-descriptions)
+- [Agent Concepts and Future Directions](#agent-concepts-and-future-directions)
 - [Trait State Modeling](#trait-state-modeling)
 - [Managing Logs and Caches](#managing-logs-and-caches)
 - [Using LLM Modules](#using-llm-modules)
@@ -47,7 +48,7 @@ There are two main ways: Using Conda, and using Python (venv + pip):
 conda create -n gabm -y
 conda activate gabm
 conda install python=3.12 -y
-pip install gabm==0.8.0
+pip install gabm==0.9.0
 ```
 
 You can then check all installed dependencies and create your own requirements file with:
@@ -65,7 +66,7 @@ As an alternative to using Conda, you can create a new Python environment called
 python3 -m venv gabm-venv
 source gabm-venv/bin/activate  # On Windows: gabm-venv\\Scripts\\activate
 pip install --upgrade pip
-pip install gabm==0.8.0
+pip install gabm==0.9.0
 ```
 
 Once installed you can check installed dependencies and create a requirements file:
@@ -388,23 +389,82 @@ names are code-friendly identifiers; their human-readable descriptions are
 defined separately in each attribute module. For example:
 
 ```python
-from gabm.abm.attributes.education import EducationID, EducationMap
+from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
+from gabm.abm.environment import Nation
 
 education_id = EducationID.PRIMARY
-print(education_id.name)                         # PRIMARY
-print(EducationMap()[education_id].description)  # primary
+print(education_id.name)                               # PRIMARY
+print(EDUCATION_DESCRIPTIONS[education_id])           # primary
+print(Nation().education_descriptions[education_id])  # primary
 ```
 
 Default descriptions are available in the module's `*_DESCRIPTIONS` dictionary.
-Each new map constructs its own attribute objects from the descriptions. Unknown
-numeric IDs can still be constructed, but have no name or default map entry.
-`WealthMap` supports the same lookup interface and retains its existing
-`wealth_map` dictionary interface.
+Each environment starts with an independent copy of the default gender
+descriptions, and each nation also copies the default education and income
+descriptions. An injected `Mapping` is retained by reference, allowing
+applications to supply their own distinct ID types and codebooks. Direct lookup
+of an unmapped ID raises `KeyError`. Unknown numeric IDs can still be
+constructed, but have no name or default entry. To retain custom ID types in a
+subclass, declare it as `Nation[YourEducationID, YourIncomeID]` and pass its
+codebooks as `education_descriptions` and `income_descriptions`. Health and
+wealth descriptions can be looked up directly in `HEALTH_DESCRIPTIONS` and
+`WEALTH_DESCRIPTIONS` respectively.
 
-Attribute maps use type annotations to associate the map's ID and attribute
-types. For example, an `EducationMap` accepts `EducationID` keys and returns
-`Education[EducationID]` values. These annotations help static type checkers;
-runtime checks still accept other `GABMID` types for compatibility.
+Regions are application-specific: define region identifiers, descriptions and
+citizen fields in the application rather than using a generic GABM codebook.
+
+`Person` checks that a non-`None` gender ID is present during construction.
+If the mapping later loses that ID, `get_gender()` falls back to the ID's string;
+for `None`, it returns `"none"`. Gender descriptions still influence name
+selection, value generation and similarity calculations.
+
+Other categorical attribute maps use type annotations to associate the map's
+ID and attribute types. These annotations help static type checkers; runtime
+checks still accept other `GABMID` types for compatibility.
+
+
+## Agent Concepts and Future Directions
+
+The following are working modelling distinctions, not universal or mutually
+exclusive psychological categories. Applications should define their own
+constructs and scales rather than assuming that similar names are equivalent.
+
+- **Traits** are relatively stable dispositional tendencies. Stability need
+  not mean that a trait is immutable.
+- **Interests** concern preferences for or engagement with topics or activities.
+- **Values** are guiding priorities about what is important or desirable.
+- **Attitudes** are evaluations or orientations toward an object, group or
+  issue. Some attitude measures combine several items into an index.
+- **Opinions** are positions or judgments about a topic, potentially including
+  judgments about other agents or their attributes.
+- **Beliefs** concern what an agent takes to be true, whether or not it is
+  actually true. A belief can be uncertain or mistaken.
+- **Moods** are affective states that can change over time and need not have
+  a specific target.
+- **Desires or wants** concern outcomes an agent would like to bring about or
+  obtain. They may extend beyond needs, but can also relate to them.
+
+These concepts may overlap: a particular opinion, for example, may express a
+belief or an attitude. A model should distinguish an **estimate** (such as
+"I think Alex's openness is 4") from an **evaluation** (such as "I like Alex's
+openness"), and specify what the numbers and scales mean.
+
+GABM currently provides trait, interest, value and opinion representations.
+`Person` also has trait-specific self and other perceptions in
+`TraitBeliefState`. These are stored separately from base trait state, although
+reflection can update a base trait using a self-perception. Higher-order trait
+perceptions use an integer order associated with one other agent ID and a
+trait ID; they are not a general representation of a chain of distinct agents.
+The current `Opinion` is a numeric topic value, not a general nested belief
+structure. There are no general-purpose attitude, belief, mood or desire
+modules yet.
+
+A possible future direction is to represent agents' beliefs or opinions about
+their own and others' traits, interests, values, attitudes or moods, and about
+other agents' beliefs or opinions. Such a model would need explicit holders,
+subjects and targets, meaning and scales for estimates versus evaluations, and
+a strategy for nesting and cycles. This is a design direction, not implemented
+general recursion or a commitment to a particular API.
 
 
 ## Trait State Modeling
@@ -417,6 +477,27 @@ runtime checks still accept other `GABMID` types for compatibility.
     - self-trait opinions;
     - first-order opinions about others' traits;
     - higher-order opinions (e.g., another person's opinion of traits).
+
+Trait values are numeric state; descriptions are supplied separately and do not
+restrict updates. The default Big Five topic names and descriptions are
+available in `TRAIT_TOPIC_NAMES` and `TRAIT_TOPIC_DESCRIPTIONS`, and the
+standard value descriptions in `TRAIT_VALUE_DESCRIPTIONS`:
+
+```python
+from gabm.abm.attributes.trait import (
+    TRAIT_VALUE_DESCRIPTIONS, Trait, TraitTopicID,
+)
+
+trait = Trait(TraitTopicID(0), 1)
+assert trait.get_description(TRAIT_VALUE_DESCRIPTIONS) == "high"
+trait.set_value(1.5)
+assert trait.get_description(TRAIT_VALUE_DESCRIPTIONS) is None
+assert trait.get_description({1.5: "moderately high"}) == "moderately high"
+```
+
+Lookups match values exactly; fractional or custom values need their own
+descriptions. Callers may maintain topic-specific mappings when different
+traits or applications use different scales.
 
 ### Reflection updates
 

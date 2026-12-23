@@ -66,21 +66,22 @@
 <li class="toctree-l1"><a class="reference internal" href="documentation/planning/ROADMAP.html">Roadmap</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Change Log</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#unreleased">[Unreleased]</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id1">[0.8.0] 2026-12-22</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id2">[0.7.0] 2026-12-07</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id3">[0.6.2] - 2026-11-15</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id4">[0.6.1] - 2026-11-15</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id5">[0.6.0] - 2026-11-15</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id6">[0.5.0] - 2026-11-09</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id7">[0.4.1] - 2026-11-09</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id8">[0.4.0] - 2026-11-09</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id9">[0.3.0] - 2026-10-23</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id10">[0.2.6] - 2026-02-20</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id11">[0.2.5] - 2026-02-19</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id12">[0.2.2] - 2026-02-18</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id13">[0.2.0] - 2026-02-17</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id14">[0.1.1] - 2026-02-11</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id15">[0.1.0] - 2026-02-06</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id1">[0.9.0] 2026-12-23</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">[0.8.0] 2026-12-22</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">[0.7.0] 2026-12-07</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">[0.6.2] - 2026-11-15</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">[0.6.1] - 2026-11-15</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">[0.6.0] - 2026-11-15</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">[0.5.0] - 2026-11-09</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">[0.4.1] - 2026-11-09</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">[0.4.0] - 2026-11-09</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">[0.3.0] - 2026-10-23</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id11">[0.2.6] - 2026-02-20</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id12">[0.2.5] - 2026-02-19</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id13">[0.2.2] - 2026-02-18</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id14">[0.2.0] - 2026-02-17</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id15">[0.1.1] - 2026-02-11</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id16">[0.1.0] - 2026-02-06</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="documentation/history/DEVELOPMENT_HISTORY.html">Development History</a></li>
@@ -129,15 +130,70 @@
 <p>A summary of changes are documented in this file.</p>
 <section id="unreleased">
 <h2>[Unreleased]<a class="headerlink" href="#unreleased" title="Link to this heading"></a></h2>
+</section>
+<section id="id1">
+<h2>[0.9.0] 2026-12-23<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <ul class="simple">
+<li><p><strong>Breaking: removed empty core environment module.</strong>
+<code class="docutils literal notranslate"><span class="pre">gabm.core.environment</span></code> was a docstring-only placeholder and can no longer be
+imported. The simulation environment remains in <code class="docutils literal notranslate"><span class="pre">gabm.abm.environment</span></code>.</p></li>
+<li><p><strong>Breaking: trait state and descriptions.</strong> Removed <code class="docutils literal notranslate"><span class="pre">TraitTopic</span></code>,
+<code class="docutils literal notranslate"><span class="pre">TraitValue</span></code> and <code class="docutils literal notranslate"><span class="pre">TraitValueMap</span></code>. Construct <code class="docutils literal notranslate"><span class="pre">Trait(topic_id,</span> <span class="pre">value)</span></code> and pass
+an external value-description mapping to <code class="docutils literal notranslate"><span class="pre">trait.get_description(mapping)</span></code>.
+Mappings describe exact values and do not restrict updates. Use
+<code class="docutils literal notranslate"><span class="pre">TRAIT_TOPIC_NAMES</span></code>, <code class="docutils literal notranslate"><span class="pre">TRAIT_TOPIC_DESCRIPTIONS</span></code> and
+<code class="docutils literal notranslate"><span class="pre">TRAIT_VALUE_DESCRIPTIONS</span></code> for the Big Five metadata and standard levels.
+<code class="docutils literal notranslate"><span class="pre">Person.set_base_trait_value</span></code> no longer accepts a description. Previously
+attached custom and generated descriptions must be maintained externally;
+unmatched values now have no description instead of a generated label.
+Old pickles containing removed wrappers or the old trait layout need migration.</p></li>
+<li><p><strong>Breaking: opinion state and descriptions.</strong> Removed <code class="docutils literal notranslate"><span class="pre">OpinionTopic</span></code>,
+<code class="docutils literal notranslate"><span class="pre">OpinionValue</span></code> and <code class="docutils literal notranslate"><span class="pre">OpinionValueMap</span></code>. Construct an opinion as
+<code class="docutils literal notranslate"><span class="pre">Opinion(topic_id,</span> <span class="pre">value)</span></code> and keep topic metadata and value-description
+mappings separately. <code class="docutils literal notranslate"><span class="pre">get_description(mapping)</span></code> uses exact lookup and returns
+<code class="docutils literal notranslate"><span class="pre">None</span></code> for an undescribed value; mappings do not validate or restrict values.
+<code class="docutils literal notranslate"><span class="pre">Person.add_opinion</span></code> now accepts only the opinion, and <code class="docutils literal notranslate"><span class="pre">set_opinion</span></code> accepts a
+numeric value. Integer and fractional values are supported. Historical
+pickles of removed classes or the previous opinion state need migration.</p></li>
+<li><p><strong>Breaking: application-owned regions.</strong> Removed the generic
+<code class="docutils literal notranslate"><span class="pre">gabm.abm.attributes.region</span></code> codebook, <code class="docutils literal notranslate"><span class="pre">Nation.region_map</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">Citizen.region_id</span></code>. Applications can define their own region identifiers,
+descriptions and citizen fields. Parameters after the removed positional
+slots in <code class="docutils literal notranslate"><span class="pre">Nation</span></code> and <code class="docutils literal notranslate"><span class="pre">Citizen</span></code> must now be passed by keyword.</p></li>
+<li><p><strong>Breaking: health and wealth descriptions.</strong> Removed <code class="docutils literal notranslate"><span class="pre">Health</span></code>, <code class="docutils literal notranslate"><span class="pre">HealthMap</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Wealth</span></code> and <code class="docutils literal notranslate"><span class="pre">WealthMap</span></code>, including the <code class="docutils literal notranslate"><span class="pre">wealth_map</span></code> compatibility property.
+Look up <code class="docutils literal notranslate"><span class="pre">HealthID</span></code> and <code class="docutils literal notranslate"><span class="pre">WealthID</span></code> directly in <code class="docutils literal notranslate"><span class="pre">HEALTH_DESCRIPTIONS</span></code> and
+<code class="docutils literal notranslate"><span class="pre">WEALTH_DESCRIPTIONS</span></code>. Copy a dictionary before customizing it if changes
+should not affect the shared defaults.</p></li>
+<li><p><strong>Breaking: gender description mappings.</strong> Removed <code class="docutils literal notranslate"><span class="pre">Gender</span></code> and <code class="docutils literal notranslate"><span class="pre">GenderMap</span></code>.
+<code class="docutils literal notranslate"><span class="pre">Environment</span></code> and <code class="docutils literal notranslate"><span class="pre">Nation</span></code> take <code class="docutils literal notranslate"><span class="pre">gender_descriptions</span></code> instead of <code class="docutils literal notranslate"><span class="pre">gender_map</span></code>.
+Replace <code class="docutils literal notranslate"><span class="pre">environment.gender_map[id].description</span></code> with
+<code class="docutils literal notranslate"><span class="pre">environment.gender_descriptions[id]</span></code>. Supplied mappings remain live and
+defaults are copied per environment. <code class="docutils literal notranslate"><span class="pre">Person</span></code> still validates gender IDs on
+construction and falls back to the ID string if its description is missing
+later; mapping errors are no longer silently suppressed.</p></li>
+<li><p><strong>Breaking: income description mappings.</strong> Removed <code class="docutils literal notranslate"><span class="pre">Income</span></code> and <code class="docutils literal notranslate"><span class="pre">IncomeMap</span></code>.
+<code class="docutils literal notranslate"><span class="pre">Nation</span></code> now takes <code class="docutils literal notranslate"><span class="pre">income_descriptions</span></code> instead of <code class="docutils literal notranslate"><span class="pre">income_map</span></code> and exposes
+income IDs directly mapped to strings. Replace
+<code class="docutils literal notranslate"><span class="pre">nation.income_map[id].description</span></code> with <code class="docutils literal notranslate"><span class="pre">nation.income_descriptions[id]</span></code>.
+Supplied mappings remain live; defaults are copied for each nation. Custom
+subclasses should use <code class="docutils literal notranslate"><span class="pre">Nation[EducationIDType,</span> <span class="pre">IncomeIDType]</span></code> and pass their
+codebooks to the parent constructor.</p></li>
+<li><p><strong>Breaking: education description mappings.</strong> Removed <code class="docutils literal notranslate"><span class="pre">Education</span></code> and
+<code class="docutils literal notranslate"><span class="pre">EducationMap</span></code>. <code class="docutils literal notranslate"><span class="pre">Nation</span></code> now takes <code class="docutils literal notranslate"><span class="pre">education_descriptions</span></code> instead of
+<code class="docutils literal notranslate"><span class="pre">education_map</span></code> and exposes one mapping of education IDs directly to strings.
+Replace <code class="docutils literal notranslate"><span class="pre">nation.education_map[id].description</span></code> with
+<code class="docutils literal notranslate"><span class="pre">nation.education_descriptions[id]</span></code>. Supplied mappings remain live; defaults
+are copied for each nation. Custom subclasses must pass their own typed
+education descriptions and update their parent constructor call.</p></li>
 <li><p><strong>Release workflow.</strong> Clarified version, tag, GitHub Release, and PyPI
 publishing steps. The release tag command now reports missing branches and
 conflicting tags, reuses matching local tags, and checks both remotes before
 pushing. Added an explicit target for creating draft GitHub Releases.</p></li>
 </ul>
 </section>
-<section id="id1">
-<h2>[0.8.0] 2026-12-22<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section id="id2">
+<h2>[0.8.0] 2026-12-22<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><strong>Categorical attribute descriptions.</strong> Defined explicit ID-to-description
 catalogs and construct the default education, employment, gender, health,
@@ -155,8 +211,8 @@ lookup and iteration work on <code class="docutils literal notranslate"><span cl
 descriptions, map typing, compatibility, and undefined enum IDs.</p></li>
 </ul>
 </section>
-<section id="id2">
-<h2>[0.7.0] 2026-12-07<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<h2>[0.7.0] 2026-12-07<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><strong>Safer branch cleanup workflow.</strong> Added Makefile preview targets
 <code class="docutils literal notranslate"><span class="pre">git-prune-local-preview</span></code> and <code class="docutils literal notranslate"><span class="pre">git-prune-origin-preview</span></code> so merged-branch
@@ -211,15 +267,15 @@ generated docs preserve declaration order. Added contributor guidance in
 enum-backed in-class declarations.</p></li>
 </ul>
 </section>
-<section id="id3">
-<h2>[0.6.2] - 2026-11-15<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<section id="id4">
+<h2>[0.6.2] - 2026-11-15<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>Fixed <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">gabm</span> <span class="pre">--mode</span> <span class="pre">example</span></code> crash by supplying required
 <code class="docutils literal notranslate"><span class="pre">gender_id</span></code> when creating demo <code class="docutils literal notranslate"><span class="pre">Person</span></code> agents in <code class="docutils literal notranslate"><span class="pre">gabm.__main__.run_example</span></code>.</p></li>
 </ul>
 </section>
-<section id="id4">
-<h2>[0.6.1] - 2026-11-15<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="id5">
+<h2>[0.6.1] - 2026-11-15<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>Fixed installed-runtime defaults for ONS-backed person naming by packaging
 <code class="docutils literal notranslate"><span class="pre">gabm.abm.data</span></code> CSV resources and resolving default ONS paths from package
@@ -250,8 +306,8 @@ LLM credentials or <code class="docutils literal notranslate"><span class="pre">
 backward-compatible alias for <code class="docutils literal notranslate"><span class="pre">chat_opinion</span></code> instead of a placeholder error.</p></li>
 </ul>
 </section>
-<section id="id5">
-<h2>[0.6.0] - 2026-11-15<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<section id="id6">
+<h2>[0.6.0] - 2026-11-15<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>Added optional <code class="docutils literal notranslate"><span class="pre">execute_two_stage_question</span></code> and immutable
 <code class="docutils literal notranslate"><span class="pre">TwoStageSurveyResult</span></code> in <code class="docutils literal notranslate"><span class="pre">gabm.abm.survey</span></code>, with injected chat, exact prompt
@@ -297,22 +353,22 @@ duration, stage-out duration, and total elapsed time for performance
 comparisons against non-flash runs.</p></li>
 </ul>
 </section>
-<section id="id6">
-<h2>[0.5.0] - 2026-11-09<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<section id="id7">
+<h2>[0.5.0] - 2026-11-09<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>Version bump release (<code class="docutils literal notranslate"><span class="pre">0.4.1</span></code> → <code class="docutils literal notranslate"><span class="pre">0.5.0</span></code>) with no additional functional
 changes recorded in the changelog.</p></li>
 </ul>
 </section>
-<section id="id7">
-<h2>[0.4.1] - 2026-11-09<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<section id="id8">
+<h2>[0.4.1] - 2026-11-09<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>Version bump release (<code class="docutils literal notranslate"><span class="pre">0.4.0</span></code> → <code class="docutils literal notranslate"><span class="pre">0.4.1</span></code>) with no additional functional
 changes recorded in the changelog.</p></li>
 </ul>
 </section>
-<section id="id8">
-<h2>[0.4.0] - 2026-11-09<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<section id="id9">
+<h2>[0.4.0] - 2026-11-09<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>Added generic seeded network builders, structural diagnostics, and
 connectivity repair in <code class="docutils literal notranslate"><span class="pre">gabm.abm.networks</span></code>. Declared their runtime
@@ -320,8 +376,8 @@ dependencies and documented the API; downstream CAG wiring remains pending
 publication of a new GABM release.</p></li>
 </ul>
 </section>
-<section id="id9">
-<h2>[0.3.0] - 2026-10-23<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<section id="id10">
+<h2>[0.3.0] - 2026-10-23<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>Added layered trait state in <code class="docutils literal notranslate"><span class="pre">Person</span></code>:</p>
 <ul>
@@ -360,22 +416,22 @@ publication of a new GABM release.</p></li>
 <li><p>Reorganized HPC operational scripts under <code class="docutils literal notranslate"><span class="pre">scripts/hpc/</span></code> with compatibility wrapper retained at repository root for existing workflows.</p></li>
 </ul>
 </section>
-<section id="id10">
-<h2>[0.2.6] - 2026-02-20<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<section id="id11">
+<h2>[0.2.6] - 2026-02-20<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference external" href="https://pypi.org/project/gabm/0.2.6/">Public release on PyPI</a></p></li>
 <li><p>Major ABM improvements.</p></li>
 </ul>
 </section>
-<section id="id11">
-<h2>[0.2.5] - 2026-02-19<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<section id="id12">
+<h2>[0.2.5] - 2026-02-19<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference external" href="https://pypi.org/project/gabm/0.2.5/">Public release on PyPI</a></p></li>
 <li><p>Major ABM improvements.</p></li>
 </ul>
 </section>
-<section id="id12">
-<h2>[0.2.2] - 2026-02-18<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
+<section id="id13">
+<h2>[0.2.2] - 2026-02-18<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference external" href="https://pypi.org/project/gabm/0.2.2/">Public release on PyPI</a></p></li>
 <li><p>ABM running and outputs graphs showing change of opinion over time.</p></li>
@@ -385,8 +441,8 @@ publication of a new GABM release.</p></li>
 <li><p>Extended and improved the test suite to cover all LLM service classes.</p></li>
 </ul>
 </section>
-<section id="id13">
-<h2>[0.2.0] - 2026-02-17<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<section id="id14">
+<h2>[0.2.0] - 2026-02-17<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference external" href="https://pypi.org/project/gabm/0.2.0/">Public release on PyPI</a></p></li>
 <li><p>Implemented class architecture for LLM services.</p></li>
@@ -395,8 +451,8 @@ publication of a new GABM release.</p></li>
 <li><p>New scripts to compile <a class="reference external" href="https://github.com/compolis/GABM/blob/main/README-pypi.md">PyPI specific README</a>.</p></li>
 </ul>
 </section>
-<section id="id14">
-<h2>[0.1.1] - 2026-02-11<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
+<section id="id15">
+<h2>[0.1.1] - 2026-02-11<a class="headerlink" href="#id15" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference external" href="https://pypi.org/project/gabm/0.1.1/">Public release on PyPI</a></p></li>
 <li><p>Builds are platform agnostic.</p></li>
@@ -405,8 +461,8 @@ publication of a new GABM release.</p></li>
 <li><p><a class="reference external" href="https://compolis.github.io/GABM/">Sphinx documentation released on GitHub Pages</a>.</p></li>
 </ul>
 </section>
-<section id="id15">
-<h2>[0.1.0] - 2026-02-06<a class="headerlink" href="#id15" title="Link to this heading"></a></h2>
+<section id="id16">
+<h2>[0.1.0] - 2026-02-06<a class="headerlink" href="#id16" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>Documentation added:</p>
 <ul>

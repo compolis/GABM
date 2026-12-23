@@ -19,7 +19,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="gabm.abm.attributes.region module" href="gabm.abm.attributes.region.html" />
+    <link rel="next" title="gabm.abm.attributes.trait module" href="gabm.abm.attributes.trait.html" />
     <link rel="prev" title="gabm.abm.attributes.interest module" href="gabm.abm.attributes.interest.html" /> 
 </head>
 
@@ -124,124 +124,39 @@
              
   <section id="module-gabm.abm.attributes.opinion">
 <span id="gabm-abm-attributes-opinion-module"></span><h1>gabm.abm.attributes.opinion module<a class="headerlink" href="#module-gabm.abm.attributes.opinion" title="Link to this heading"></a></h1>
-<p>Opinion module for GABM.</p>
-<p>For attributing opinions to agents, which can influence their behavior and interactions within the simulation.</p>
+<p>Opinion topics and mutable opinion state.</p>
+<p>An opinion is a position or judgment about a topic. It can overlap with a
+belief (what an agent takes to be true) or an attitude (an evaluation or
+orientation). These are working modelling distinctions, not fixed categories.
+The current <code class="docutils literal notranslate"><span class="pre">Opinion</span></code> stores a numeric value for a topic; it does not
+represent a holder, a subject agent, or recursively nested opinions itself.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="gabm.abm.attributes.opinion.OpinionTopicID">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.opinion.</span></span><span class="sig-name descname"><span class="pre">OpinionTopicID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opinion_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.opinion.OpinionTopicID" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="gabm.abm.attribute.html#gabm.abm.attribute.GABMAttributeID" title="gabm.abm.attribute.GABMAttributeID"><code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code></a></p>
-<p>A unique identifier for an opinion topic attribute.</p>
-<dl class="simple">
-<dt>Attributes:</dt><dd><p>id (int): The unique identifier for the opinion topic.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="gabm.abm.attributes.opinion.OpinionTopic">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.opinion.</span></span><span class="sig-name descname"><span class="pre">OpinionTopic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opinion_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.opinion.OpinionTopicID" title="gabm.abm.attributes.opinion.OpinionTopicID"><span class="pre">OpinionTopicID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">topic</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.opinion.OpinionTopic" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>A topic for an opinion.</p>
-<dl class="simple">
-<dt>Examples:</dt><dd><p>id = 0, topic = “assisted dying”, description = “An opinion on assisted dying.”
-id = 1, topic = “abortion”, description = “An opinion on abortion.”
-id = 2, topic = “immigration”, description = “An opinion on immigration.”</p>
-</dd>
-<dt>Attributes:</dt><dd><p>opinion_topic_id (OpinionTopicID): The unique identifier for the opinion topic.
-topic (str): The topic of the opinion.
-description (str): A description of the opinion topic.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="gabm.abm.attributes.opinion.OpinionValue">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.opinion.</span></span><span class="sig-name descname"><span class="pre">OpinionValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opinion_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.opinion.OpinionTopicID" title="gabm.abm.attributes.opinion.OpinionTopicID"><span class="pre">OpinionTopicID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.opinion.OpinionValue" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>A value for an opinion.</p>
-<dl class="simple">
-<dt>Attributes:</dt><dd><dl class="simple">
-<dt>opinion_topic_id (OpinionTopicID):</dt><dd><p>The unique identifier for the opinion.</p>
-</dd>
-<dt>value (int):</dt><dd><p>An integer value of the opinion. This can be used as a key in a
-dictionary to map to the description. This could be a number mapped to a
-bipolar Likert scale (<a class="reference external" href="https://en.wikipedia.org/wiki/Likert_scale">https://en.wikipedia.org/wiki/Likert_scale</a>) survey
-response option. It is left to the user to decide how to interpret the
-value, and what it maps onto.</p>
-</dd>
-<dt>description (str):</dt><dd><p>A description of the opinion value.</p>
-</dd>
-</dl>
-</dd>
-</dl>
-<p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;Strongly disagree&quot;</span>
-<span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Disagree&quot;</span>
- <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;Neutral&quot;</span>
- <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Agree&quot;</span>
- <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;Strongly agree&quot;</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="gabm.abm.attributes.opinion.OpinionValueMap">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.opinion.</span></span><span class="sig-name descname"><span class="pre">OpinionValueMap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gabm.abm.attributes.opinion.OpinionTopicID" title="gabm.abm.attributes.opinion.OpinionTopicID"><span class="pre">OpinionTopicID</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#gabm.abm.attributes.opinion.OpinionValue" title="gabm.abm.attributes.opinion.OpinionValue"><span class="pre">OpinionValue</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.opinion.OpinionValueMap" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>A dictionary of OpinionValue objects.</p>
-<p>The key is an OpinionTopicID, the value is an OpinionValue object.</p>
-<p>This can be used to map from an OpinionTopicID and value to a description of the opinion value.
-For example, if the opinion topic is “positive”, then valid values might be -2, -1, 0, 1, 2, where -2 is “Strongly negative” and 2 is “Strongly positive”.
-The user can choose to enforce valid values or allow for more flexible representations of opinions.
-The description of the opinion value can be retrieved using the get_description() method, which looks up the description based on the opinion topic ID and value in the opinion_values dictionary.
-If the value is not found in the opinion_values, None will be returned.
-This allows for a clear mapping between numerical values and their corresponding descriptions, which can be useful for interpreting and analyzing opinions in the simulation.</p>
-<dl class="simple">
-<dt>Attributes:</dt><dd><p>values (Dict[OpinionTopicID, OpinionValue]): A dictionary mapping OpinionTopicID objects to OpinionValue objects.</p>
-</dd>
-</dl>
+<p>A distinct identifier for an opinion topic.</p>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="gabm.abm.attributes.opinion.Opinion">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.opinion.</span></span><span class="sig-name descname"><span class="pre">Opinion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opinion_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.opinion.OpinionTopicID" title="gabm.abm.attributes.opinion.OpinionTopicID"><span class="pre">OpinionTopicID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">opinion_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.opinion.OpinionValueMap" title="gabm.abm.attributes.opinion.OpinionValueMap"><span class="pre">OpinionValueMap</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.opinion.Opinion" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gabm.abm.attributes.opinion.</span></span><span class="sig-name descname"><span class="pre">Opinion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opinion_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gabm.abm.attributes.opinion.OpinionTopicID" title="gabm.abm.attributes.opinion.OpinionTopicID"><span class="pre">OpinionTopicID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.opinion.Opinion" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>An Opinion can belong to a Person, OpinionatedGroup, or OpinionatedEnvironment.</p>
-<dl class="simple">
-<dt>Attributes:</dt><dd><p>opinion_id (OpinionTopicID): The unique identifier for the opinion.
-opinion_values (OpinionValueMap): The opinion values for the opinion.
-value (int): The value of the opinion.</p>
-</dd>
-</dl>
+<p>An opinion about a topic, represented by a numeric value.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="gabm.abm.attributes.opinion.Opinion.get_description">
-<span class="sig-name descname"><span class="pre">get_description</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#gabm.abm.attributes.opinion.Opinion.get_description" title="Link to this definition"></a></dt>
-<dd><p>Get the description of the opinion value.</p>
-<dl class="simple">
-<dt>Returns:</dt><dd><p>str: The description of the opinion value, or None if not found.</p>
-</dd>
-</dl>
+<span class="sig-name descname"><span class="pre">get_description</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">descriptions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#gabm.abm.attributes.opinion.Opinion.get_description" title="Link to this definition"></a></dt>
+<dd><p>Return the exact value’s description, if one is supplied.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="gabm.abm.attributes.opinion.Opinion.get_value">
-<span class="sig-name descname"><span class="pre">get_value</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#gabm.abm.attributes.opinion.Opinion.get_value" title="Link to this definition"></a></dt>
-<dd><p>Get the value of the opinion.</p>
-<dl class="simple">
-<dt>Returns:</dt><dd><p>int: The value of the opinion.</p>
-</dd>
-</dl>
-</dd></dl>
+<span class="sig-name descname"><span class="pre">get_value</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span></span></span><a class="headerlink" href="#gabm.abm.attributes.opinion.Opinion.get_value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="gabm.abm.attributes.opinion.Opinion.set_value">
-<span class="sig-name descname"><span class="pre">set_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.opinion.Opinion.set_value" title="Link to this definition"></a></dt>
-<dd><p>Set the value of the opinion.</p>
-<dl class="simple">
-<dt>Args:</dt><dd><p>value: The new value of the opinion.</p>
-</dd>
-</dl>
-</dd></dl>
+<span class="sig-name descname"><span class="pre">set_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gabm.abm.attributes.opinion.Opinion.set_value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 </dd></dl>
 
@@ -252,7 +167,7 @@ value (int): The value of the opinion.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="gabm.abm.attributes.interest.html" class="btn btn-neutral float-left" title="gabm.abm.attributes.interest module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="gabm.abm.attributes.region.html" class="btn btn-neutral float-right" title="gabm.abm.attributes.region module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="gabm.abm.attributes.trait.html" class="btn btn-neutral float-right" title="gabm.abm.attributes.trait module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

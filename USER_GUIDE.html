@@ -81,6 +81,7 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#categorical-attribute-descriptions">Categorical Attribute Descriptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#agent-concepts-and-future-directions">Agent Concepts and Future Directions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#trait-state-modeling">Trait State Modeling</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#reflection-updates">Reflection updates</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#reproducible-trait-snapshots">Reproducible trait snapshots</a></li>
@@ -160,6 +161,7 @@
 <li><p><a class="reference internal" href="#run-the-main-program">Run the Main Program</a></p></li>
 <li><p><a class="reference internal" href="#advanced-guides">Advanced Guides</a></p></li>
 <li><p><a class="reference internal" href="#categorical-attribute-descriptions">Categorical Attribute Descriptions</a></p></li>
+<li><p><a class="reference internal" href="#agent-concepts-and-future-directions">Agent Concepts and Future Directions</a></p></li>
 <li><p><a class="reference internal" href="#trait-state-modeling">Trait State Modeling</a></p></li>
 <li><p><a class="reference internal" href="#managing-logs-and-caches">Managing Logs and Caches</a></p></li>
 <li><p><a class="reference internal" href="#using-llm-modules">Using LLM Modules</a></p></li>
@@ -200,7 +202,7 @@
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>gabm<span class="w"> </span>-y
 conda<span class="w"> </span>activate<span class="w"> </span>gabm
 conda<span class="w"> </span>install<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12<span class="w"> </span>-y
-pip<span class="w"> </span>install<span class="w"> </span><span class="nv">gabm</span><span class="o">==</span><span class="m">0</span>.8.0
+pip<span class="w"> </span>install<span class="w"> </span><span class="nv">gabm</span><span class="o">==</span><span class="m">0</span>.9.0
 </pre></div>
 </div>
 <p>You can then check all installed dependencies and create your own requirements file with:</p>
@@ -214,7 +216,7 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="nv">gabm<
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>gabm-venv
 <span class="nb">source</span><span class="w"> </span>gabm-venv/bin/activate<span class="w">  </span><span class="c1"># On Windows: gabm-venv\\Scripts\\activate</span>
 pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
-pip<span class="w"> </span>install<span class="w"> </span><span class="nv">gabm</span><span class="o">==</span><span class="m">0</span>.8.0
+pip<span class="w"> </span>install<span class="w"> </span><span class="nv">gabm</span><span class="o">==</span><span class="m">0</span>.9.0
 </pre></div>
 </div>
 <p>Once installed you can check installed dependencies and create a requirements file:</p>
@@ -526,22 +528,76 @@ operational guidance, use:</p>
 <p>Categorical IDs have distinct enum types and stable numeric values. Their enum
 names are code-friendly identifiers; their human-readable descriptions are
 defined separately in each attribute module. For example:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">gabm.abm.attributes.education</span><span class="w"> </span><span class="kn">import</span> <span class="n">EducationID</span><span class="p">,</span> <span class="n">EducationMap</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">gabm.abm.attributes.education</span><span class="w"> </span><span class="kn">import</span> <span class="n">EDUCATION_DESCRIPTIONS</span><span class="p">,</span> <span class="n">EducationID</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gabm.abm.environment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Nation</span>
 
 <span class="n">education_id</span> <span class="o">=</span> <span class="n">EducationID</span><span class="o">.</span><span class="n">PRIMARY</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">education_id</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>                         <span class="c1"># PRIMARY</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">EducationMap</span><span class="p">()[</span><span class="n">education_id</span><span class="p">]</span><span class="o">.</span><span class="n">description</span><span class="p">)</span>  <span class="c1"># primary</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">education_id</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>                               <span class="c1"># PRIMARY</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">EDUCATION_DESCRIPTIONS</span><span class="p">[</span><span class="n">education_id</span><span class="p">])</span>           <span class="c1"># primary</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Nation</span><span class="p">()</span><span class="o">.</span><span class="n">education_descriptions</span><span class="p">[</span><span class="n">education_id</span><span class="p">])</span>  <span class="c1"># primary</span>
 </pre></div>
 </div>
 <p>Default descriptions are available in the module’s <code class="docutils literal notranslate"><span class="pre">*_DESCRIPTIONS</span></code> dictionary.
-Each new map constructs its own attribute objects from the descriptions. Unknown
-numeric IDs can still be constructed, but have no name or default map entry.
-<code class="docutils literal notranslate"><span class="pre">WealthMap</span></code> supports the same lookup interface and retains its existing
-<code class="docutils literal notranslate"><span class="pre">wealth_map</span></code> dictionary interface.</p>
-<p>Attribute maps use type annotations to associate the map’s ID and attribute
-types. For example, an <code class="docutils literal notranslate"><span class="pre">EducationMap</span></code> accepts <code class="docutils literal notranslate"><span class="pre">EducationID</span></code> keys and returns
-<code class="docutils literal notranslate"><span class="pre">Education[EducationID]</span></code> values. These annotations help static type checkers;
-runtime checks still accept other <code class="docutils literal notranslate"><span class="pre">GABMID</span></code> types for compatibility.</p>
+Each environment starts with an independent copy of the default gender
+descriptions, and each nation also copies the default education and income
+descriptions. An injected <code class="docutils literal notranslate"><span class="pre">Mapping</span></code> is retained by reference, allowing
+applications to supply their own distinct ID types and codebooks. Direct lookup
+of an unmapped ID raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code>. Unknown numeric IDs can still be
+constructed, but have no name or default entry. To retain custom ID types in a
+subclass, declare it as <code class="docutils literal notranslate"><span class="pre">Nation[YourEducationID,</span> <span class="pre">YourIncomeID]</span></code> and pass its
+codebooks as <code class="docutils literal notranslate"><span class="pre">education_descriptions</span></code> and <code class="docutils literal notranslate"><span class="pre">income_descriptions</span></code>. Health and
+wealth descriptions can be looked up directly in <code class="docutils literal notranslate"><span class="pre">HEALTH_DESCRIPTIONS</span></code> and
+<code class="docutils literal notranslate"><span class="pre">WEALTH_DESCRIPTIONS</span></code> respectively.</p>
+<p>Regions are application-specific: define region identifiers, descriptions and
+citizen fields in the application rather than using a generic GABM codebook.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Person</span></code> checks that a non-<code class="docutils literal notranslate"><span class="pre">None</span></code> gender ID is present during construction.
+If the mapping later loses that ID, <code class="docutils literal notranslate"><span class="pre">get_gender()</span></code> falls back to the ID’s string;
+for <code class="docutils literal notranslate"><span class="pre">None</span></code>, it returns <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>. Gender descriptions still influence name
+selection, value generation and similarity calculations.</p>
+<p>Other categorical attribute maps use type annotations to associate the map’s
+ID and attribute types. These annotations help static type checkers; runtime
+checks still accept other <code class="docutils literal notranslate"><span class="pre">GABMID</span></code> types for compatibility.</p>
+</section>
+<section id="agent-concepts-and-future-directions">
+<h2>Agent Concepts and Future Directions<a class="headerlink" href="#agent-concepts-and-future-directions" title="Link to this heading"></a></h2>
+<p>The following are working modelling distinctions, not universal or mutually
+exclusive psychological categories. Applications should define their own
+constructs and scales rather than assuming that similar names are equivalent.</p>
+<ul class="simple">
+<li><p><strong>Traits</strong> are relatively stable dispositional tendencies. Stability need
+not mean that a trait is immutable.</p></li>
+<li><p><strong>Interests</strong> concern preferences for or engagement with topics or activities.</p></li>
+<li><p><strong>Values</strong> are guiding priorities about what is important or desirable.</p></li>
+<li><p><strong>Attitudes</strong> are evaluations or orientations toward an object, group or
+issue. Some attitude measures combine several items into an index.</p></li>
+<li><p><strong>Opinions</strong> are positions or judgments about a topic, potentially including
+judgments about other agents or their attributes.</p></li>
+<li><p><strong>Beliefs</strong> concern what an agent takes to be true, whether or not it is
+actually true. A belief can be uncertain or mistaken.</p></li>
+<li><p><strong>Moods</strong> are affective states that can change over time and need not have
+a specific target.</p></li>
+<li><p><strong>Desires or wants</strong> concern outcomes an agent would like to bring about or
+obtain. They may extend beyond needs, but can also relate to them.</p></li>
+</ul>
+<p>These concepts may overlap: a particular opinion, for example, may express a
+belief or an attitude. A model should distinguish an <strong>estimate</strong> (such as
+“I think Alex’s openness is 4”) from an <strong>evaluation</strong> (such as “I like Alex’s
+openness”), and specify what the numbers and scales mean.</p>
+<p>GABM currently provides trait, interest, value and opinion representations.
+<code class="docutils literal notranslate"><span class="pre">Person</span></code> also has trait-specific self and other perceptions in
+<code class="docutils literal notranslate"><span class="pre">TraitBeliefState</span></code>. These are stored separately from base trait state, although
+reflection can update a base trait using a self-perception. Higher-order trait
+perceptions use an integer order associated with one other agent ID and a
+trait ID; they are not a general representation of a chain of distinct agents.
+The current <code class="docutils literal notranslate"><span class="pre">Opinion</span></code> is a numeric topic value, not a general nested belief
+structure. There are no general-purpose attitude, belief, mood or desire
+modules yet.</p>
+<p>A possible future direction is to represent agents’ beliefs or opinions about
+their own and others’ traits, interests, values, attitudes or moods, and about
+other agents’ beliefs or opinions. Such a model would need explicit holders,
+subjects and targets, meaning and scales for estimates versus evaluations, and
+a strategy for nesting and cycles. This is a design direction, not implemented
+general recursion or a commitment to a particular API.</p>
 </section>
 <section id="trait-state-modeling">
 <h2>Trait State Modeling<a class="headerlink" href="#trait-state-modeling" title="Link to this heading"></a></h2>
@@ -557,6 +613,24 @@ runtime checks still accept other <code class="docutils literal notranslate"><sp
 </ul>
 </li>
 </ul>
+<p>Trait values are numeric state; descriptions are supplied separately and do not
+restrict updates. The default Big Five topic names and descriptions are
+available in <code class="docutils literal notranslate"><span class="pre">TRAIT_TOPIC_NAMES</span></code> and <code class="docutils literal notranslate"><span class="pre">TRAIT_TOPIC_DESCRIPTIONS</span></code>, and the
+standard value descriptions in <code class="docutils literal notranslate"><span class="pre">TRAIT_VALUE_DESCRIPTIONS</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">gabm.abm.attributes.trait</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">TRAIT_VALUE_DESCRIPTIONS</span><span class="p">,</span> <span class="n">Trait</span><span class="p">,</span> <span class="n">TraitTopicID</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">trait</span> <span class="o">=</span> <span class="n">Trait</span><span class="p">(</span><span class="n">TraitTopicID</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">trait</span><span class="o">.</span><span class="n">get_description</span><span class="p">(</span><span class="n">TRAIT_VALUE_DESCRIPTIONS</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;high&quot;</span>
+<span class="n">trait</span><span class="o">.</span><span class="n">set_value</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">trait</span><span class="o">.</span><span class="n">get_description</span><span class="p">(</span><span class="n">TRAIT_VALUE_DESCRIPTIONS</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="k">assert</span> <span class="n">trait</span><span class="o">.</span><span class="n">get_description</span><span class="p">({</span><span class="mf">1.5</span><span class="p">:</span> <span class="s2">&quot;moderately high&quot;</span><span class="p">})</span> <span class="o">==</span> <span class="s2">&quot;moderately high&quot;</span>
+</pre></div>
+</div>
+<p>Lookups match values exactly; fractional or custom values need their own
+descriptions. Callers may maintain topic-specific mappings when different
+traits or applications use different scales.</p>
 <section id="reflection-updates">
 <h3>Reflection updates<a class="headerlink" href="#reflection-updates" title="Link to this heading"></a></h3>
 <p>Use <code class="docutils literal notranslate"><span class="pre">reflect_on_traits()</span></code> to move mutable base traits toward self-perceived trait values:</p>

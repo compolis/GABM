@@ -50,7 +50,11 @@
 <li class="toctree-l1"><a class="reference internal" href="USER_GUIDE.html">User Guide</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Developer Guide</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#opinion-state-and-descriptions">Opinion state and descriptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#trait-migration">Trait migration</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#hosted-documentation">Hosted Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#planning-and-active-workstreams">Planning and Active Workstreams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#contributing-and-communicating">Contributing and Communicating</a></li>
@@ -191,6 +195,51 @@
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
 <p>The GABM developer guide provides guidance for developers and maintainers.</p>
 <p>Please follow the <a class="reference internal" href="DEV_QUICKSTART.html"><span class="std std-doc">Developer Quick Start Guide</span></a> to get set up to contribute as a developer.</p>
+<p>For the working distinctions between agent concepts and potential future
+directions, see <a class="reference internal" href="USER_GUIDE.html#agent-concepts-and-future-directions"><span class="std std-ref">Agent Concepts and Future Directions</span></a>
+in the User Guide.</p>
+<section id="opinion-state-and-descriptions">
+<h3>Opinion state and descriptions<a class="headerlink" href="#opinion-state-and-descriptions" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">OpinionTopicID</span></code> identifies the topic; <code class="docutils literal notranslate"><span class="pre">Opinion</span></code> holds its current numeric
+value. Keep topic names and descriptions separately, and pass an optional
+value-description mapping when rendering an opinion:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">gabm.abm.attributes.opinion</span><span class="w"> </span><span class="kn">import</span> <span class="n">Opinion</span><span class="p">,</span> <span class="n">OpinionTopicID</span>
+
+<span class="n">topic_id</span> <span class="o">=</span> <span class="n">OpinionTopicID</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">topic_descriptions</span> <span class="o">=</span> <span class="p">{</span><span class="n">topic_id</span><span class="p">:</span> <span class="s2">&quot;Support for a proposal&quot;</span><span class="p">}</span>
+<span class="n">value_descriptions</span> <span class="o">=</span> <span class="p">{</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span> <span class="s2">&quot;oppose&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span> <span class="s2">&quot;neutral&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s2">&quot;support&quot;</span><span class="p">}</span>
+<span class="n">opinion</span> <span class="o">=</span> <span class="n">Opinion</span><span class="p">(</span><span class="n">topic_id</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">opinion</span><span class="o">.</span><span class="n">get_description</span><span class="p">(</span><span class="n">value_descriptions</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="n">opinion</span><span class="o">.</span><span class="n">set_value</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">opinion</span><span class="o">.</span><span class="n">get_description</span><span class="p">(</span><span class="n">value_descriptions</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;support&quot;</span>
+</pre></div>
+</div>
+<p>Mappings describe exact values; they do not validate or constrain opinion
+updates. Previously, constructible <code class="docutils literal notranslate"><span class="pre">OpinionTopic</span></code>, <code class="docutils literal notranslate"><span class="pre">OpinionValue</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">OpinionValueMap</span></code> wrappers were removed. Replace
+<code class="docutils literal notranslate"><span class="pre">Opinion(topic_id,</span> <span class="pre">opinion_values,</span> <span class="pre">value)</span></code> with <code class="docutils literal notranslate"><span class="pre">Opinion(topic_id,</span> <span class="pre">value)</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">person.add_opinion(opinion,</span> <span class="pre">value)</span></code> with <code class="docutils literal notranslate"><span class="pre">person.add_opinion(opinion)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">person.set_opinion(topic_id,</span> <span class="pre">value)</span></code> now takes a numeric value. Existing
+pickles containing removed wrappers or the old <code class="docutils literal notranslate"><span class="pre">Opinion</span></code> layout require
+migration; there is no compatibility adapter.</p>
+</section>
+<section id="trait-migration">
+<h3>Trait migration<a class="headerlink" href="#trait-migration" title="Link to this heading"></a></h3>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">Trait(topic_id,</span> <span class="pre">trait_values,</span> <span class="pre">value)</span></code> with <code class="docutils literal notranslate"><span class="pre">Trait(topic_id,</span> <span class="pre">value)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">TraitTopic</span></code>, <code class="docutils literal notranslate"><span class="pre">TraitValue</span></code> and <code class="docutils literal notranslate"><span class="pre">TraitValueMap</span></code> were removed; use
+<code class="docutils literal notranslate"><span class="pre">TRAIT_TOPIC_NAMES</span></code> and <code class="docutils literal notranslate"><span class="pre">TRAIT_TOPIC_DESCRIPTIONS</span></code> for the existing Big Five
+catalog and <code class="docutils literal notranslate"><span class="pre">TRAIT_VALUE_DESCRIPTIONS</span></code> for standard level labels. To describe
+a trait, pass a value-to-string mapping to <code class="docutils literal notranslate"><span class="pre">trait.get_description(mapping)</span></code>.
+Lookup is exact and returns <code class="docutils literal notranslate"><span class="pre">None</span></code> when missing, including for previously
+generated custom-value labels. Mappings are descriptive, not validators.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Person.set_base_trait_value(topic_id,</span> <span class="pre">value)</span></code> no longer accepts a description,
+and supplied trait descriptions are no longer carried by trait state. Maintain
+custom mappings outside the trait and supply them when rendering. Topic IDs,
+seeded profile values, trait beliefs and numeric snapshot format are unchanged.
+Existing pickles containing removed wrappers or the old <code class="docutils literal notranslate"><span class="pre">Trait</span></code> layout require
+migration; there is no compatibility adapter. CAG must migrate its adapter
+before using this API.</p>
+</section>
 </section>
 <section id="hosted-documentation">
 <h2>Hosted Documentation<a class="headerlink" href="#hosted-documentation" title="Link to this heading"></a></h2>
@@ -726,13 +775,15 @@ WARNING: Field list ends without a blank line; unexpected unindent. [docutils]
 <li><p>Keep existing numeric ID values stable and declare a distinct enum-backed ID
 type. Add an explicit entry for each declared member to the module’s
 <code class="docutils literal notranslate"><span class="pre">*_DESCRIPTIONS</span></code> dictionary; descriptions may contain spaces and punctuation.</p></li>
-<li><p>Construct the default map from that dictionary and specialize
-<code class="docutils literal notranslate"><span class="pre">GABMAttributeMap</span></code> with the matching ID and attribute types. For example,
-<code class="docutils literal notranslate"><span class="pre">EducationMap</span></code> uses <code class="docutils literal notranslate"><span class="pre">GABMAttributeMap[EducationID,</span> <span class="pre">Education[EducationID]]</span></code>.
-Reusable attribute classes can be generic over their ID type when an
-application has a separate codebook.</p></li>
+<li><p>Gender, education, income, health and wealth use their descriptions
+dictionaries directly:
+<code class="docutils literal notranslate"><span class="pre">Environment</span></code> accepts <code class="docutils literal notranslate"><span class="pre">gender_descriptions</span></code>, while <code class="docutils literal notranslate"><span class="pre">Nation</span></code> also accepts
+<code class="docutils literal notranslate"><span class="pre">education_descriptions</span></code> and <code class="docutils literal notranslate"><span class="pre">income_descriptions</span></code> and preserves their
+independent ID types. Employment currently constructs a default map from
+its dictionary and specializes <code class="docutils literal notranslate"><span class="pre">GABMAttributeMap</span></code> with the matching ID and
+attribute types. Applications define their own region codebooks.</p></li>
 <li><p>Update the tests to check the declared IDs, description coverage and
-ordering, map lookups, and separation from other ID types. Preserve existing
+ordering, description lookups, and separation from other ID types. Preserve existing
 descriptions and undefined-ID behavior unless a behavior change is intended.</p></li>
 </ul>
 <p>The generic annotations help static type checkers; they do not enforce a
