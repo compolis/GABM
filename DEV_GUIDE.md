@@ -514,13 +514,13 @@ When adding or changing a fixed categorical attribute:
 - Keep existing numeric ID values stable and declare a distinct enum-backed ID
   type. Add an explicit entry for each declared member to the module's
   `*_DESCRIPTIONS` dictionary; descriptions may contain spaces and punctuation.
-- Construct the default map from that dictionary and specialize
-  `GABMAttributeMap` with the matching ID and attribute types. For example,
-  `EducationMap` uses `GABMAttributeMap[EducationID, Education[EducationID]]`.
-  Reusable attribute classes can be generic over their ID type when an
-  application has a separate codebook.
+- Education uses the descriptions dictionary directly: `Nation` accepts an
+  `education_descriptions` mapping and preserves the ID type of a supplied
+  codebook. Other categorical attributes currently construct default maps from
+  their dictionaries and specialize `GABMAttributeMap` with the matching ID and
+  attribute types.
 - Update the tests to check the declared IDs, description coverage and
-  ordering, map lookups, and separation from other ID types. Preserve existing
+  ordering, description lookups, and separation from other ID types. Preserve existing
   descriptions and undefined-ID behavior unless a behavior change is intended.
 
 The generic annotations help static type checkers; they do not enforce a

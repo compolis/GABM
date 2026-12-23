@@ -3,6 +3,13 @@
 A summary of changes are documented in this file.
 
 ## [Unreleased]
+- **Breaking: education description mappings.** Removed `Education` and
+  `EducationMap`. `Nation` now takes `education_descriptions` instead of
+  `education_map` and exposes one mapping of education IDs directly to strings.
+  Replace `nation.education_map[id].description` with
+  `nation.education_descriptions[id]`. Supplied mappings remain live; defaults
+  are copied for each nation. Custom subclasses must pass their own typed
+  education descriptions and update their parent constructor call.
 - **Release workflow.** Clarified version, tag, GitHub Release, and PyPI
   publishing steps. The release tag command now reports missing branches and
   conflicting tags, reuses matching local tags, and checks both remotes before

@@ -388,23 +388,27 @@ names are code-friendly identifiers; their human-readable descriptions are
 defined separately in each attribute module. For example:
 
 ```python
-from gabm.abm.attributes.education import EducationID, EducationMap
+from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
+from gabm.abm.environment import Nation
 
 education_id = EducationID.PRIMARY
-print(education_id.name)                         # PRIMARY
-print(EducationMap()[education_id].description)  # primary
+print(education_id.name)                               # PRIMARY
+print(EDUCATION_DESCRIPTIONS[education_id])           # primary
+print(Nation().education_descriptions[education_id])  # primary
 ```
 
 Default descriptions are available in the module's `*_DESCRIPTIONS` dictionary.
-Each new map constructs its own attribute objects from the descriptions. Unknown
-numeric IDs can still be constructed, but have no name or default map entry.
-`WealthMap` supports the same lookup interface and retains its existing
-`wealth_map` dictionary interface.
+Each nation starts with an independent copy of the default education descriptions.
+An injected `Mapping` is retained by reference, allowing applications to supply
+their own distinct ID type and codebook. Direct lookup of an unmapped ID raises
+`KeyError`. Unknown numeric IDs can still be constructed, but have no name or
+default entry. To retain the custom ID type in a subclass, declare it as
+`Nation[YourEducationID]` and pass its codebook as `education_descriptions`.
+`WealthMap` retains its existing `wealth_map` dictionary interface.
 
-Attribute maps use type annotations to associate the map's ID and attribute
-types. For example, an `EducationMap` accepts `EducationID` keys and returns
-`Education[EducationID]` values. These annotations help static type checkers;
-runtime checks still accept other `GABMID` types for compatibility.
+Other categorical attribute maps use type annotations to associate the map's
+ID and attribute types. These annotations help static type checkers; runtime
+checks still accept other `GABMID` types for compatibility.
 
 
 ## Trait State Modeling

@@ -23,7 +23,7 @@ from gabm.abm.attributes.gender import GenderID
 from gabm.abm.attributes.interest import InterestTopicID, InterestTopic, Interest, InterestValue, InterestValueMap
 from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionValueMap, Opinion
 from gabm.abm.attributes.region import RegionID, RegionMap
-from gabm.abm.attributes.education import EducationID, Education, EducationMap
+from gabm.abm.attributes.education import EducationID
 from gabm.abm.attributes.employment import EmploymentID, EmploymentMap
 from gabm.abm.attributes.health import HealthID, HealthMap
 from gabm.abm.attributes.income import IncomeID, IncomeMap

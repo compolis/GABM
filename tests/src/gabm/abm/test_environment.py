@@ -5,14 +5,69 @@ Tests for the environment module.
 
 # Standard library imports
 import pytest
+from enum import Enum
 from datetime import date
+from typing import TYPE_CHECKING, assert_type
 # Local imports
 from gabm.abm.environment import Environment, Nation
+from gabm.abm.attribute import GABMAttributeID
 from gabm.abm.agent import AgentID, Agent, Person
+from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
 from gabm.abm.group import GroupID, Group
 from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionValueMap, Opinion
 from gabm.abm.attributes.interest import InterestTopicID, InterestValue, InterestValueMap, Interest
 from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
+
+
+class SurveyEducationID(GABMAttributeID, Enum):
+    UNKNOWN = 0
+    DEGREE = 1
+
+
+class SurveyNation(Nation[SurveyEducationID]):
+    def __init__(self, descriptions: dict[SurveyEducationID, str]):
+        super().__init__(education_descriptions=descriptions)
+
+
+if TYPE_CHECKING:
+    default_nation = Nation()
+    assert_type(default_nation.education_descriptions[EducationID.PRIMARY], str)
+    survey_nation = Nation(education_descriptions={SurveyEducationID.DEGREE: "degree"})
+    assert_type(survey_nation.education_descriptions[SurveyEducationID.DEGREE], str)
+    assert_type(SurveyNation({}).education_descriptions[SurveyEducationID.DEGREE], str)
+
+
+def test_nation_education_default_descriptions_are_independent():
+    first = Nation()
+    second = Nation()
+    assert first.education_descriptions == EDUCATION_DESCRIPTIONS
+    assert first.education_descriptions is not EDUCATION_DESCRIPTIONS
+    assert first.education_descriptions is not second.education_descriptions
+    assert first.education_descriptions[EducationID.PRIMARY] == "primary"
+    assert not hasattr(first, "education_map")
+    with pytest.raises(KeyError):
+        first.education_descriptions[EducationID(999)]
+    with pytest.raises(KeyError):
+        first.education_descriptions[SurveyEducationID.UNKNOWN]
+
+
+def test_nation_custom_education_descriptions_remain_live():
+    descriptions = {SurveyEducationID.DEGREE: "degree"}
+    nation = SurveyNation(descriptions)
+    assert nation.education_descriptions is descriptions
+    descriptions[SurveyEducationID.DEGREE] = "custom degree"
+    assert nation.education_descriptions[SurveyEducationID.DEGREE] == "custom degree"
+    with pytest.raises(KeyError):
+        nation.education_descriptions[SurveyEducationID.UNKNOWN]
+
+    replacement = {SurveyEducationID.UNKNOWN: "not stated"}
+    nation.education_descriptions = replacement
+    assert nation.education_descriptions is replacement
+    assert nation.education_descriptions[SurveyEducationID.UNKNOWN] == "not stated"
+
+    empty_descriptions = {}
+    assert SurveyNation(empty_descriptions).education_descriptions is empty_descriptions
+
 
 def test_environment_add_agent_and_group():
     """

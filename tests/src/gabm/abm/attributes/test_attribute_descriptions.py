@@ -2,7 +2,7 @@
 
 import pytest
 
-from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID, EducationMap
+from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
 from gabm.abm.attributes.employment import EMPLOYMENT_DESCRIPTIONS, EmploymentID, EmploymentMap
 from gabm.abm.attributes.gender import GENDER_DESCRIPTIONS, GenderID, GenderMap
 from gabm.abm.attributes.health import HEALTH_DESCRIPTIONS, HealthID, HealthMap
@@ -14,10 +14,6 @@ from gabm.abm.attributes.wealth import WEALTH_DESCRIPTIONS, WealthID, WealthMap
 @pytest.mark.parametrize(
     ("id_type", "descriptions", "map_type", "expected"),
     [
-        (EducationID, EDUCATION_DESCRIPTIONS, EducationMap, [
-            ("UNKNOWN", "unknown"), ("PRIMARY", "primary"), ("SECONDARY", "secondary"),
-            ("COLLEGE", "college"), ("UNIVERSITY", "university"), ("DOCTORATE", "doctorate"),
-        ]),
         (EmploymentID, EMPLOYMENT_DESCRIPTIONS, EmploymentMap, [
             ("UNKNOWN", "unknown"), ("EMPLOYED_FULL_TIME", "employed full time"),
             ("EMPLOYED_PART_TIME", "employed part time"), ("UNEMPLOYED", "unemployed"),
@@ -92,4 +88,4 @@ def test_distinct_id_domains_remain_unequal():
     assert EducationID.UNKNOWN != GenderID.UNKNOWN
     assert GenderID.UNKNOWN != EducationID.UNKNOWN
     with pytest.raises(KeyError):
-        EducationMap()[GenderID.UNKNOWN]
+        EDUCATION_DESCRIPTIONS[GenderID.UNKNOWN]

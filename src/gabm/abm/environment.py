@@ -3,8 +3,9 @@ Environment module for GABM.
 """
 
 # Standard library imports
+from collections.abc import Mapping
 import random
-from typing import Callable, Dict
+from typing import Callable, Dict, Generic, TypeVar, cast, overload
 from pathlib import Path
 from datetime import date, timedelta
 # Local imports
@@ -15,7 +16,8 @@ from gabm.abm.attributes.opinion import OpinionTopicID, OpinionValue, OpinionVal
 from gabm.abm.group import Group
 from gabm.abm.attributes.gender import GenderMap
 from gabm.abm.attributes.region import RegionMap
-from gabm.abm.attributes.education import EducationMap
+from gabm.abm.attribute import GABMAttributeID
+from gabm.abm.attributes.education import EDUCATION_DESCRIPTIONS, EducationID
 from gabm.abm.attributes.employment import EmploymentMap
 from gabm.abm.attributes.income import IncomeMap
 from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
@@ -228,7 +230,10 @@ class Environment():
 
         return people
 
-class Nation(Environment):
+EducationIDType = TypeVar("EducationIDType", bound=GABMAttributeID)
+
+
+class Nation(Environment, Generic[EducationIDType]):
     """
     An Environment representing a nation.
     Can be extended with nation-specific attributes and methods.
@@ -243,8 +248,8 @@ class Nation(Environment):
             A group of Person agents representing the visitors in the nation.
         region_map (UKRegionMap):
             A UKRegionMap instance for region attribute lookups.
-        education_map (SurveyEducationMap):
-            A SurveyEducationMap instance for education attribute lookups.
+        education_descriptions (Mapping):
+            Education IDs mapped directly to descriptions.
         employment_map (SurveyEmploymentMap):
             A SurveyEmploymentMap instance for employment attribute lookups.
         income_map (SurveyIncomeMap):
@@ -253,12 +258,32 @@ class Nation(Environment):
             The name of the nation.
     """
     
-    def __init__(self, year: int = 2026, name: str = "Earth", 
+    @overload
+    def __init__(self: "Nation[EducationID]", year: int = 2026, name: str = "Earth",
         gender_map: GenderMap = None,
         interests: Dict[InterestTopicID, InterestValue] = None,
         opinions: Dict[OpinionTopicID, OpinionValue] = None,
         region_map: RegionMap = None,
-        education_map: EducationMap = None,
+        education_descriptions: None = None,
+        employment_map: EmploymentMap = None,
+        income_map: IncomeMap = None): ...
+
+    @overload
+    def __init__(self: "Nation[EducationIDType]", year: int = 2026, name: str = "Earth",
+        gender_map: GenderMap = None,
+        interests: Dict[InterestTopicID, InterestValue] = None,
+        opinions: Dict[OpinionTopicID, OpinionValue] = None,
+        region_map: RegionMap = None, *,
+        education_descriptions: Mapping[EducationIDType, str],
+        employment_map: EmploymentMap = None,
+        income_map: IncomeMap = None): ...
+
+    def __init__(self, year: int = 2026, name: str = "Earth",
+        gender_map: GenderMap = None,
+        interests: Dict[InterestTopicID, InterestValue] = None,
+        opinions: Dict[OpinionTopicID, OpinionValue] = None,
+        region_map: RegionMap = None,
+        education_descriptions: Mapping[EducationIDType, str] | None = None,
         employment_map: EmploymentMap = None,
         income_map: IncomeMap = None):
         """
@@ -272,8 +297,9 @@ class Nation(Environment):
                 A GenderMap instance for gender attribute lookups.
             region_map (RegionMap):
                 A RegionMap instance for region attribute lookups.
-            education_map (EducationMap):
-                An EducationMap instance for education attribute lookups.
+            education_descriptions (Mapping):
+                Education IDs mapped to descriptions. Supplied mappings are
+                retained by reference; defaults are copied per nation.
             opinions (Dict[OpinionTopicID, Opinion]):
                 A dictionary of opinions, where the key is an OpinionTopicID and the value is an Opinion object.
                 This allows the environment to have an overview of opinions of Persons and OpinionatedGroups.
@@ -286,7 +312,11 @@ class Nation(Environment):
             opinions=opinions,
         )
         self.region_map = region_map if region_map is not None else RegionMap()
-        self.education_map = education_map if education_map is not None else EducationMap()
+        if education_descriptions is None:
+            education_descriptions = cast(
+                Mapping[EducationIDType, str], EDUCATION_DESCRIPTIONS.copy()
+            )
+        self.education_descriptions = education_descriptions
         self.employment_map = employment_map if employment_map is not None else EmploymentMap()
         self.income_map = income_map if income_map is not None else IncomeMap()
         from gabm.abm.group import Group, GroupID
